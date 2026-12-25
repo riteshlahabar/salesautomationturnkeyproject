@@ -13,6 +13,14 @@ return [
         'timeout_seconds' => 12,
         'total_seconds' => 90,
         'pause_seconds' => 1,
+
+        // Pages on these websites are not the business's own website, so they are never read.
+        'not_own' => [
+            'facebook.com', 'fb.com', 'instagram.com', 'linkedin.com', 'youtube.com', 'youtu.be', 'twitter.com', 'x.com',
+            'whatsapp.com', 'wa.me', 'google.com', 'google.co.in', 'goo.gl', 'g.page', 'linktr.ee',
+            'justdial.com', 'indiamart.com', 'tradeindia.com', 'exportersindia.com', 'sulekha.com',
+            'zomato.com', 'swiggy.com', 'amazon.in', 'amazon.com', 'flipkart.com', 'meesho.com',
+        ],
     ],
 
     'score' => [
@@ -41,6 +49,6 @@ return [
             'low_priority' => 25,
         ],
 
-        'qualify' => (int) env('RESEARCH_QUALIFY_SCORE', 60),
+        'qualify' => env('RESEARCH_QUALIFY_SCORE', 60),
     ],
 ];

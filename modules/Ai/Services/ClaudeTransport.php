@@ -3,6 +3,7 @@
 namespace Modules\Ai\Services;
 
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
@@ -42,6 +43,9 @@ class ClaudeTransport
                 $this->wait($retries, null);
 
                 continue;
+            } catch (RequestException $exception) {
+                // An error answer that broke off half way is handled like a complete one.
+                $response = $exception->response;
             }
 
             if ($response->successful()) {

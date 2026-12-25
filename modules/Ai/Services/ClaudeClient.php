@@ -27,6 +27,7 @@ class ClaudeClient implements AiClient
         private readonly SpendingLedger $ledger,
         private readonly ClaudeTransport $transport,
         private readonly SchemaValidator $validator,
+        private readonly EnumCasing $casing,
     ) {}
 
     public function structured(AiRequest $request): AiResult
@@ -115,10 +116,11 @@ class ClaudeClient implements AiClient
             return [AiCallStatus::Invalid, null, 'answer is not JSON'];
         }
 
+        $answer = $this->casing->restore($answer, $schema);
         $error = $this->validator->firstError($answer, $schema);
 
         return $error === null
-            ? [AiCallStatus::Succeeded, (array) json_decode($reply->text, true), null]
+            ? [AiCallStatus::Succeeded, (array) json_decode(json_encode($answer, JSON_THROW_ON_ERROR), true), null]
             : [AiCallStatus::Invalid, null, $error];
     }
 

@@ -2,6 +2,7 @@
 
 namespace Modules\Research\Web;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
@@ -13,8 +14,14 @@ use Illuminate\Support\Facades\Http;
 class PinnedHttp
 {
     /** @throws PageNotRead */
-    public function get(SafeTarget $target): WebResponse
+    public function get(SafeTarget $target, CarbonImmutable $deadline): WebResponse
     {
+        $secondsLeft = now()->diffInMilliseconds($deadline) / 1000;
+
+        if ($secondsLeft <= 0) {
+            throw new PageNotRead('Reading the website took too long.');
+        }
+
         $limit = config('research.website.max_bytes');
         $ip = str_contains($target->ip, ':') ? "[{$target->ip}]" : $target->ip;
 
@@ -22,7 +29,7 @@ class PinnedHttp
             $response = Http::withUserAgent(config('research.website.user_agent'))
                 ->withHeaders(['Accept' => 'text/html,text/plain;q=0.8', 'Accept-Encoding' => 'identity'])
                 ->connectTimeout(config('research.website.connect_timeout_seconds'))
-                ->timeout(config('research.website.timeout_seconds'))
+                ->timeout(min($secondsLeft, config('research.website.timeout_seconds')))
                 ->withOptions([
                     'allow_redirects' => false,
                     'decode_content' => false,

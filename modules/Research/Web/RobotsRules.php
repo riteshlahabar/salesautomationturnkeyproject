@@ -48,7 +48,7 @@ class RobotsRules
         $agents = [];
         $isReadingAgents = false;
 
-        foreach (preg_split('/\R/', $file) ?: [] as $line) {
+        foreach (preg_split('/\R/', preg_replace('/^\xEF\xBB\xBF/', '', $file)) ?: [] as $line) {
             [$name, $value] = array_map('trim', explode(':', explode('#', $line, 2)[0], 2)) + [1 => ''];
             $name = strtolower($name);
 

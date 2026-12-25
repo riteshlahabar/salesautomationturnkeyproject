@@ -2,6 +2,7 @@
 
 namespace Modules\Research\Web;
 
+use Carbon\CarbonImmutable;
 use Closure;
 use GuzzleHttp\Psr7\Exception\MalformedUriException;
 use GuzzleHttp\Psr7\Uri;
@@ -20,12 +21,12 @@ class RedirectFollower
      *
      * @throws PageNotRead
      */
-    public function get(string $url, ?Closure $beforeEach = null): WebResponse
+    public function get(string $url, CarbonImmutable $deadline, ?Closure $beforeEach = null): WebResponse
     {
         for ($redirects = 0; $redirects <= config('research.website.max_redirects'); $redirects++) {
             $target = $this->guard->check($url);
             $beforeEach?->__invoke($target);
-            $response = $this->http->get($target);
+            $response = $this->http->get($target, $deadline);
 
             if ($response->status < 300 || $response->status > 399 || $response->location === null) {
                 return $response;
