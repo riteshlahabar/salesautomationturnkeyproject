@@ -25,7 +25,7 @@ class ClientTimelineTest extends DashboardTestCase
 
         $this->travelTo('2026-12-20 05:00:00');
         $this->proposal = $this->proposal($this->business(createdAt: '2026-12-19 05:00:00'), [1 => 100_000]);
-        $this->proposal->versions()->sole()->update(['decided_by' => User::factory()->superAdministrator()->create(['name' => 'Meera'])->id]);
+        $this->proposal->versions()->toBase()->update(['decided_by' => User::factory()->superAdministrator()->create(['name' => 'Meera'])->id]);
         $this->sent = $this->sentProposal($this->proposal->id, [1 => '2026-12-21 05:00:00']);
         $this->event($this->sent, 'page_opened', '2026-12-22 05:00:00');
         $this->event($this->sent, 'time_spent', '2026-12-22 05:01:00');
