@@ -8,13 +8,13 @@ Updated: 25/12/2026. Details are in each module file.
 | [catalogue](modules/catalogue.md) | 1 | done | enter the real services and components |
 | [audit](modules/audit.md) | 1, then 2-4 | log done | sales history |
 | [shared](modules/shared.md) | 1 | done | - |
-| [leads](modules/leads.md) | 2 | in progress | core done; screens |
-| [research](modules/research.md) | 2 | in progress | core done; screens, real API try, competitors |
+| [leads](modules/leads.md) | 2 | done | business id, lifecycle status |
+| [research](modules/research.md) | 2 | done | real API try, competitors |
 | [solution-pricing](modules/solution-pricing.md) | 3 | in progress | core done; screens, confirm cost values |
-| [demo](modules/demo.md) | 3 | in progress | HTML demo, testing, repair |
+| [demo](modules/demo.md) | 3 | in progress | core done; screens, real browser tests |
 | [proposal](modules/proposal.md) | 3 | in progress | content, versions, approval |
 | [intentscore](modules/intentscore.md) | 4 | in progress | core done; token, cron, queue worker on live |
-| [dashboard](modules/dashboard.md) | 5 | pending | numbers, briefing, pilot |
+| [dashboard](modules/dashboard.md) | 5 | in progress | numbers, briefing; pilot |
 | [deployment](modules/deployment.md) | before pilot | base install done | VPS check, Redis, HTTPS, backups |
 | [outreach](modules/outreach.md) | 6 | later | email, official WhatsApp |
 | [monitoring](modules/monitoring.md) | 6 | later | watch clients for changes |
@@ -27,4 +27,5 @@ Updated: 25/12/2026. Details are in each module file.
 - [ ] IntentScore live update: token and cPanel command
 - [ ] VPS RAM and disk output
 - [ ] Confirm the cost values used for prices
+- [ ] May a business be deleted when only its own research uses it?
 - [ ] Services list
