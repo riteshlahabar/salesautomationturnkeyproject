@@ -2,6 +2,84 @@
 
 Read `docs/index.md` first: decisions, phases and current scope. Feature code lives in `modules/<Name>` (namespace `Modules\\<Name>`), one ServiceProvider per module.
 
+Update the matching `docs/modules/<name>.md` and `docs/pending.md` in the same change as the work.
+
+# Global Development Standards
+
+## STRICT: every answer must be short
+- Every answer, plan, question and final report: a few short lines, in simple English.
+- Give the result first. No long background, tables or extra detail unless I ask.
+- Follow this always, in every project, without being reminded.
+
+## Architecture
+- Follow SOLID principles throughout. One class, one responsibility.
+- Use MVC with a service/action layer: controllers validate and delegate,
+  business logic lives in Actions/Services, queries in Repositories, models stay thin.
+- Structure projects as a modular monolith. Group code by feature, then by function.
+- Keep every file under 300 lines. Split by responsibility, not convenience.
+- Do not generate speculative code, fields, or tables that no requirement needs.
+
+## Laravel
+- Modular monolith using PSR-4 modules with one ServiceProvider per module.
+- Form Requests for validation, Actions for use cases, Repositories for queries.
+- Filament for admin panels; Blade + Livewire for customer-facing pages.
+
+## Flutter
+- Pick one of Riverpod, BLoC or GetX per project and use it consistently.
+  (BLoC is Flutter-only and does not apply to backend code.)
+
+## Localisation
+- Timezone is always Asia/Kolkata. Store UTC, display IST.
+- Date format is always dd/mm/yyyy; time is 12-hour; date-time dd/mm/yyyy hh:mm AM/PM.
+- Money is stored as integer paise. Never use floats for currency.
+
+## Forms and validation
+- Mark required fields with a red asterisk (*).
+- Validate per field with field-specific messages.
+- On failure, scroll to and highlight the first invalid field, showing its message inline.
+
+## Tables and data
+- Highlighted header row, server-side pagination, sortable columns.
+- Every list screen supports import and export in CSV, XLSX and XLS.
+- Every row in an admin list has an edit icon, a delete icon and an Active/Inactive
+  toggle. Delete is guarded: a record still in use (e.g. on an order) is refused with
+  a message to switch it off instead.
+
+## Security
+- Before completing any task, scan changed code for SQL injection, raw or
+  string-interpolated queries, mass assignment without $fillable, missing endpoint
+  authorization, committed credentials or keys, unvalidated uploads, and IDOR on
+  /{id} routes.
+
+
+Every time standard address format, address, area/locality, city/village, landmark, district, state, pincode
+
+## How the user works (global docs)
+Read and follow these in every project. Update them only as docs/index.md says.
+
+@docs/index.md
+@docs/how-i-work.md
+
+VPS notes stay in the user's global docs, not in this project.
+
+## Free disk space when work finishes
+- Once an agent's work is merged and pushed, delete its worktree, its copied vendor or
+  node_modules and its test database folders straight away.
+- Keep the history: git branches and commits stay, and the project notes are updated
+  before anything is deleted.
+- Never delete a worktree with unsaved changes or unmerged commits.
+
+## STRICT: do only what I tell you
+- Do exactly what I asked, nothing more. No extra fields, options, pages or admin changes.
+- Do not touch the admin panel unless I say so.
+- If I say "stop" or "don't", stop at once.
+
+## Browser for project testing
+- For project testing in every project, use my "ritesh" Chrome profile: deviceId
+  `e1b3d8d2-68a6-4b20-8786-7d346595a126` (listed as "Browser 2" or "TURNKEY").
+- Select it by deviceId, not by name. If it is not connected, ask me; never use another.
+- This is only for project testing, not for resume or Naukri work.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
