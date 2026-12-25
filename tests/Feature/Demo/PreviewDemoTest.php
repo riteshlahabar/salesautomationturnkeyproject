@@ -32,7 +32,7 @@ class PreviewDemoTest extends DemoTestCase
 
         $policy = $response->headers->get('Content-Security-Policy');
         $this->assertStringContainsString("default-src 'none'", $policy);
-        $this->assertStringEndsWith('sandbox allow-scripts', $policy);
+        $this->assertStringEndsWith("frame-ancestors 'self'; sandbox allow-scripts", $policy);
         $this->assertStringNotContainsString('unsafe', $policy);
         $response->assertHeader('X-Robots-Tag', 'noindex, nofollow')->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));

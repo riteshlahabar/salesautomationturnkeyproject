@@ -16,8 +16,14 @@
 
     /* Menu */
 
+    /** On a phone the menu hangs under the top bar, wherever the page is scrolled to. */
     function openMenu(isOpen) {
-        document.getElementById('menu').classList.toggle('open', isOpen);
+        var menu = document.getElementById('menu');
+
+        if (isOpen) {
+            menu.style.top = document.querySelector('.top').getBoundingClientRect().bottom + 6 + 'px';
+        }
+        menu.classList.toggle('open', isOpen);
         document.querySelector('[data-do="menu"]').setAttribute('aria-expanded', String(isOpen));
     }
 
@@ -46,9 +52,11 @@
 
     function showStatus(row, known) {
         var status = row.querySelector('[data-status]');
+        var place = status ? known.indexOf(status.textContent) : 0;
 
         if (status) {
-            row.querySelector('[data-do="next-status"]').disabled = known.indexOf(status.textContent) === known.length - 1;
+            status.dataset.place = place === known.length - 1 ? 'last' : (place > 0 ? 'middle' : 'first');
+            row.querySelector('[data-do="next-status"]').disabled = place === known.length - 1;
         }
     }
 
@@ -216,14 +224,24 @@
     document.addEventListener('click', function (event) {
         var button = event.target.closest('button');
 
+        if (!event.target.closest('#menu, [data-do="menu"]')) {
+            openMenu(false);
+        }
         if (button && button.dataset.go) {
             go(button.dataset.go);
+            // "See the entry" also goes to the table, which can be far down the same screen.
+            if (button.closest('form')) {
+                document.getElementById(button.closest('form').dataset.addsTo).scrollIntoView({ block: 'start' });
+            }
         } else if (button && button.dataset.do) {
             actions[button.dataset.do](button);
         }
     });
     document.addEventListener('submit', function (event) { event.preventDefault(); });
     document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            openMenu(false);
+        }
         if (event.key === 'Enter' && event.target.matches('form input')) {
             event.preventDefault();
             send(event.target.closest('form'));

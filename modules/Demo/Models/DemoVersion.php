@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 /** One answer of the AI, first or repaired, with its file. */
@@ -58,5 +59,11 @@ class DemoVersion extends Model
     public function tests(): HasMany
     {
         return $this->hasMany(DemoTest::class);
+    }
+
+    /** @return HasOne<DemoTest, $this> */
+    public function latestTest(): HasOne
+    {
+        return $this->hasOne(DemoTest::class)->latestOfMany();
     }
 }
