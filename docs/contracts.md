@@ -1,6 +1,6 @@
 # How the modules connect
 
-Modules talk only through these. Update this file with each change.
+Modules talk only through these.
 
 | Owner | Contract | Used by |
 |---|---|---|
@@ -22,10 +22,11 @@ Modules talk only through these. Update this file with each change.
 | Proposal | `ProposalStates::newest($proposal)`: the status people see | all |
 | IntentScore app | `/api/v1` with its own token; prices in whole rupees | IntentScore module |
 | IntentScore | `ProposalSource`: Proposal gives only approved, newest, up-to-date versions | Proposal |
+| Proposal | `Proposal::result`: changed only by `RecordResult` | Dashboard |
 | IntentScore | `SentProposal`: link, numbers, events | Proposal, Dashboard |
 | IntentScore | events `MeetingBooked`, `HighInterestReached` (inside a transaction) | Dashboard |
 
 - A module adds its own migrations; it never edits another module's table.
 - Tests use `FakeAiClient`; they never call the paid API.
-- Never call the AI inside a database transaction.
+- No AI call inside a transaction.
 - Access rights use the menu list in the Access module.
