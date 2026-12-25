@@ -10,6 +10,8 @@ use Modules\Demo\Enums\DemoStatus;
 use Modules\Demo\Models\Demo;
 use Modules\Leads\Enums\ImportRowStatus;
 use Modules\Leads\Models\LeadImportRow;
+use Modules\Proposal\Enums\VersionStatus;
+use Modules\Proposal\Models\Proposal;
 use Modules\Research\Enums\DossierStatus;
 use Modules\Research\Models\ResearchDossier;
 use Modules\Research\Repositories\DossierRepository;
@@ -45,6 +47,11 @@ class WorkRepository
     public function demos(DemoStatus $status): int
     {
         return $this->newestDemos()->where('status', $status)->count();
+    }
+
+    public function proposals(VersionStatus $status): int
+    {
+        return Proposal::query()->whereRelation('latestVersion', 'status', $status)->count();
     }
 
     /** @return Collection<int, Solution> With the business; oldest first */
@@ -92,8 +99,8 @@ class WorkRepository
         return LeadImportRow::query()->where('status', ImportRowStatus::Review);
     }
 
-    /** @return Builder<Solution> */
-    private function newestSolutions(): Builder
+    /** @return Builder<Solution> The newest of each business */
+    public function newestSolutions(): Builder
     {
         return Solution::query()->whereNotExists(fn (QueryBuilder $newer) => $newer
             ->from('solutions as newer')

@@ -15,7 +15,10 @@ class AiSettings
     {
         $key = trim((string) config('ai.api_key'));
 
-        return $key !== '' ? $key : throw new AiNotConfigured('ANTHROPIC_API_KEY is missing in .env.');
+        // A key that cannot be sent as a header would come back in full in the error message.
+        return preg_match('/\A[\x21-\x7E]+\z/', $key) === 1
+            ? $key
+            : throw new AiNotConfigured('ANTHROPIC_API_KEY is missing or wrong in .env.');
     }
 
     public function monthlyLimitNanoUsd(): int

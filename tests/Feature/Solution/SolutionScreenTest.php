@@ -3,6 +3,7 @@
 namespace Tests\Feature\Solution;
 
 use Filament\Actions\Testing\TestAction;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 use Modules\Access\Menus\Menu;
 use Modules\Access\Models\User;
@@ -19,7 +20,7 @@ class SolutionScreenTest extends SolutionTestCase
 {
     /** Cost, margin, target, lowest price and minimum of the solution in priced(), as shown and as stored. */
     private const array INTERNAL = [
-        '₹70,000', '7000000', '₹40,000', '4000000', '₹65,000', '6500000', '48.14', '4814',
+        '₹70,000', '7000000', '₹40,000', '4000000', '₹65,000', '6500000', '48.14',
         '₹1,29,000', '12900000', '₹1,22,000', '12200000', '₹1,00,000', '10000000', '₹80,000', '8000000',
         'CRM / ERP', 'Gross margin', 'Target close', 'Negotiation', 'Price history', 'Payment with the order',
         'cost_paise', 'gross_margin', 'minimum_price_paise', 'not realistic',
@@ -65,6 +66,9 @@ class SolutionScreenTest extends SolutionTestCase
         foreach (self::INTERNAL as $text) {
             $this->assertStringNotContainsString($text, $answer);
         }
+
+        // The margin as stored. On its own only: a random token or checksum in the page can hold these four digits.
+        $this->assertDoesNotMatchRegularExpression('/(?<![0-9a-z])4814(?![0-9a-z])/i', $answer);
     }
 
     public function test_the_page_shows_the_design_and_marks_what_is_internal(): void
@@ -142,16 +146,17 @@ class SolutionScreenTest extends SolutionTestCase
     {
         $solution = $this->priced();
         $evil = '<script>alert(1)</script>';
-        $solution->update([
+        // Straight into the tables, because the models refuse to change a finished version.
+        DB::table('solutions')->update([
             'title' => $evil, 'summary' => $evil, 'complexity_reason' => $evil, 'status_reason' => $evil,
-            'needs' => [[...$solution->needs[0], 'title' => $evil, 'description' => $evil]],
-            'flags' => [['kind' => 'left_out', 'text' => $evil]],
-            'risks' => [['kind' => 'risk', 'text' => $evil]],
+            'needs' => json_encode([[...$solution->needs[0], 'title' => $evil, 'description' => $evil]]),
+            'flags' => json_encode([['kind' => 'left_out', 'text' => $evil]]),
+            'risks' => json_encode([['kind' => 'risk', 'text' => $evil]]),
         ]);
-        $solution->modules()->update(['name' => $evil, 'description' => $evil, 'fit_note' => $evil]);
+        DB::table('solution_modules')->update(['name' => $evil, 'description' => $evil, 'fit_note' => $evil]);
         $source = $this->dossier->sources()->create(['url' => 'javascript:alert(2)', 'title' => $evil, 'content' => $evil, 'fetched_at' => now()]);
-        $this->claim->update(['statement' => $evil, 'source_id' => $source->id]);
-        $this->opportunity->update(['title' => $evil]);
+        DB::table('research_claims')->update(['statement' => $evil, 'source_id' => $source->id]);
+        DB::table('technology_opportunities')->update(['title' => $evil]);
         Business::query()->update(['business_name' => $evil, 'city_village' => $evil]);
         $this->signInAsAdministrator();
 

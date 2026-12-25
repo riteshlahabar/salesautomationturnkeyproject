@@ -2,6 +2,8 @@
 
 namespace Modules\Research\Actions;
 
+use Modules\Leads\Actions\ReportBusinessStep;
+use Modules\Leads\Enums\BusinessStatus;
 use Modules\Research\Events\OpportunityQualified;
 use Modules\Research\Models\ResearchDossier;
 use Modules\Research\Services\ScoreSettings;
@@ -15,6 +17,7 @@ class RunResearch
         private readonly ExtractFacts $extractFacts,
         private readonly AnalyseBusiness $analyseBusiness,
         private readonly ScoreOpportunity $scoreOpportunity,
+        private readonly ReportBusinessStep $step,
     ) {}
 
     public function handle(int $dossierId): void
@@ -55,7 +58,13 @@ class RunResearch
     {
         $score = $dossier->score()->first();
 
-        if ($score !== null && $score->is_qualified && $score->announced_at === null) {
+        if ($score === null) {
+            return;
+        }
+
+        $this->step->handle($dossier->business_id, $score->is_qualified ? BusinessStatus::Qualified : BusinessStatus::NotQualified);
+
+        if ($score->is_qualified && $score->announced_at === null) {
             event(new OpportunityQualified($dossier->business_id));
             $score->update(['announced_at' => now()]);
         }

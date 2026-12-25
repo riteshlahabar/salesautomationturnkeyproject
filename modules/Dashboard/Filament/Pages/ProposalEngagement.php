@@ -6,6 +6,7 @@ use Filament\Pages\Page;
 use Livewire\Attributes\Locked;
 use Modules\Dashboard\Enums\Area;
 use Modules\Dashboard\Repositories\EngagementRepository;
+use Modules\Dashboard\Services\ClientTimeline;
 use Modules\Dashboard\Services\DashboardAccess;
 use Modules\Dashboard\Support\ProposalName;
 use Modules\IntentScore\Models\EngagementEvent;
@@ -65,6 +66,7 @@ class ProposalEngagement extends Page
 
         return [
             'proposal' => $proposal,
+            'timeline' => app(ClientTimeline::class)->of($proposal),
             'sections' => $sections,
             'meetings' => $engagement->events($proposal, EngagementEvent::MEETING_BOOKED),
             'clicks' => $engagement->events($proposal, EngagementRepository::CLICKS),

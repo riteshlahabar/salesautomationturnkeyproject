@@ -2,6 +2,8 @@
 
 namespace Modules\Solution\Actions;
 
+use Modules\Leads\Actions\ReportBusinessStep;
+use Modules\Leads\Enums\BusinessStatus;
 use Modules\Solution\Enums\SolutionStatus;
 use Modules\Solution\Events\SolutionReady;
 use Modules\Solution\Models\Solution;
@@ -14,6 +16,7 @@ class RunSolution
         private readonly PricingSettingRepository $settings,
         private readonly DesignSolution $design,
         private readonly PriceSolution $price,
+        private readonly ReportBusinessStep $step,
     ) {}
 
     public function handle(int $solutionId): void
@@ -36,6 +39,7 @@ class RunSolution
     private function announce(Solution $solution): void
     {
         if ($solution->status === SolutionStatus::Ready && $solution->announced_at === null) {
+            $this->step->handle($solution->business_id, BusinessStatus::SolutionReady);
             event(new SolutionReady($solution->id));
             $solution->update(['announced_at' => now()]);
         }

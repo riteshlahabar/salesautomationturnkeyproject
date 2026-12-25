@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Modules\Ai\Contracts\AiClient;
+use Modules\Audit\Services\AuditRecorder;
 use Modules\Research\Enums\ClaimKind;
 use Modules\Research\Enums\Confidence;
 use Modules\Research\Enums\Topic;
@@ -24,23 +25,26 @@ class ExtractFacts
         private readonly AiClient $ai,
         private readonly QuoteChecker $quotes,
         private readonly InjectionFilter $filter,
+        private readonly AuditRecorder $audit,
     ) {}
 
     public function handle(ResearchDossier $dossier): void
     {
         $sources = $dossier->sources()->orderBy('id')->get()->filter(fn (ResearchSource $source): bool => $source->content !== '');
-        $facts = $sources->isEmpty()
-            ? []
-            : $this->ai->structured(ExtractPrompt::request($dossier->business, $sources))->data['facts'];
+        $answer = $sources->isEmpty() ? null : $this->ai->structured(ExtractPrompt::request($dossier->business, $sources));
 
-        DB::transaction(function () use ($dossier, $sources, $facts): void {
-            foreach (array_slice($facts, 0, self::MOST_FACTS) as $fact) {
+        DB::transaction(function () use ($dossier, $sources, $answer): void {
+            foreach (array_slice($answer->data['facts'] ?? [], 0, self::MOST_FACTS) as $fact) {
                 if (trim($this->filter->clean($fact['statement'])) !== '') {
                     $dossier->claims()->create($this->claim($fact, $sources));
                 }
             }
 
             $dossier->update(['facts_extracted_at' => now()]);
+
+            if ($answer !== null) {
+                $this->audit->madeByAi($dossier, 'Facts', $answer->usageId);
+            }
         });
     }
 

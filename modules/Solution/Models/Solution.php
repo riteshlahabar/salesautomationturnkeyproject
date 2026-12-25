@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Audit\Concerns\KeepsHistory;
 use Modules\Audit\Contracts\Auditable;
 use Modules\Leads\Models\Business;
 use Modules\Research\Models\ResearchDossier;
@@ -20,6 +21,8 @@ use Modules\Solution\Policies\SolutionPolicy;
 #[UsePolicy(SolutionPolicy::class)]
 class Solution extends Model implements Auditable
 {
+    use KeepsHistory;
+
     protected $fillable = [
         'business_id',
         'dossier_id',
@@ -100,6 +103,14 @@ class Solution extends Model implements Auditable
     public function auditValues(array $values): array
     {
         return $values;
+    }
+
+    /** A design stays as it was made; its status, price choice and announcement go on. */
+    protected function openFields(): array
+    {
+        return $this->getOriginal('designed_at') === null
+            ? array_diff($this->getFillable(), ['business_id', 'dossier_id', 'version'])
+            : ['status', 'status_reason', 'chosen_minimum_price_id', 'announced_at'];
     }
 
     protected function casts(): array

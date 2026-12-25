@@ -82,4 +82,10 @@ class SolutionRepository
     {
         return Solution::query()->where('business_id', $businessId)->count();
     }
+
+    /** @return list<int> Business ids */
+    public function businessesWithReadyOne(): array
+    {
+        return Solution::query()->where('status', SolutionStatus::Ready)->distinct()->pluck('business_id')->all();
+    }
 }

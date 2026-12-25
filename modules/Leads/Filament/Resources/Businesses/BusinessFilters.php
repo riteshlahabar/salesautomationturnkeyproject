@@ -6,6 +6,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Leads\Data\BusinessFilter;
+use Modules\Leads\Enums\BusinessStatus;
 use Modules\Leads\Repositories\BusinessRepository;
 
 final class BusinessFilters
@@ -16,6 +17,7 @@ final class BusinessFilters
     public static function make(): array
     {
         return [
+            SelectFilter::make('status')->options(BusinessStatus::class),
             self::select('business_type', 'Business type', fn (string $value) => new BusinessFilter(businessType: $value)),
             self::select('city_village', 'City/Village', fn (string $value) => new BusinessFilter(city: $value)),
             self::select('state', 'State', fn (string $value) => new BusinessFilter(state: $value)),

@@ -100,6 +100,7 @@ class UploadScreenTest extends LeadsScreenTestCase
         $this->assertDatabaseCount('businesses', 0);
         Queue::assertPushed(fn (ReadUploadedBusinesses $job): bool => Storage::disk('local')->exists($job->path)
             && $job->timeout < config('queue.connections.database.retry_after'));
+        Queue::assertPushedOn('uploads', ReadUploadedBusinesses::class);
         $this->assertCount(1, Storage::disk('local')->allFiles());
     }
 
@@ -171,7 +172,7 @@ class UploadScreenTest extends LeadsScreenTestCase
         $this->upload(self::CSV_HEADINGS."\nAsha,9000000001,Pune,,");
         DB::table('jobs')->update(['attempts' => 1, 'reserved_at' => now()->subSeconds(1900)->getTimestamp()]);
 
-        $this->artisan('queue:work', ['--once' => true, '--sleep' => 0]);
+        $this->artisan('queue:work', ['--queue' => 'uploads,default', '--once' => true, '--sleep' => 0]);
 
         $this->assertSame(ImportStatus::Failed, LeadImportBatch::query()->sole()->status);
         $this->assertDatabaseCount('jobs', 0);

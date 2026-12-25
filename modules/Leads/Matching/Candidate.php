@@ -18,6 +18,12 @@ final class Candidate
         public readonly ?int $rowNumber = null,
     ) {}
 
+    /** The number of its row while that waits for review, so it is no business yet. */
+    public function waitingRow(): ?int
+    {
+        return $this->businessId === null ? $this->rowNumber : null;
+    }
+
     public function label(): string
     {
         return '"'.$this->name.'"'.($this->rowNumber === null ? '' : " (row {$this->rowNumber} of this file)");

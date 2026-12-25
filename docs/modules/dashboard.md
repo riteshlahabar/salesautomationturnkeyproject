@@ -1,26 +1,27 @@
 # Dashboard
 
-Phase 5. First part built and tested: dashboard, briefing, alerts, engagement page. Then the pilot
+Phase 5. Built and tested. Next is the pilot
 (5-10 businesses a day). Each user sees only numbers of menus their role has.
 
 ## Leads and research
 - [x] New, unique and duplicate businesses (DASH-001, DASH-002)
 - [x] Research done (DASH-003)
-- [ ] Industries (DASH-005)
-- [ ] Scores, top opportunities, solution types, value (DASH-006 to DASH-009)
+- [x] Industries (DASH-005)
+- [x] Scores, top opportunities, solution types, value (DASH-006 to DASH-009)
 
 ## Proposals
-- [ ] Made (DASH-010, after the Proposal module)
+- [x] Made (DASH-010); waiting for approval is shown
 - [x] Delivered (DASH-011)
-- [ ] First-time proposal value (DASH-012)
-- [ ] Rs 5 lakh daily target and progress (DASH-013, DASH-014)
-- [ ] Value by industry and solution (DASH-015, DASH-016)
+- [x] First-time proposal value (DASH-012)
+- [x] Rs 5 lakh daily target and progress (DASH-013, DASH-014),
+  set by `DASHBOARD_DAILY_TARGET_RUPEES`
+- [x] Value by industry and solution (DASH-015, DASH-016)
 
 ## Sales
 - [x] High-interest clients and meetings (DASH-017, DASH-019)
 - [x] Next action (SALE-012)
-- [ ] Client timeline (SALE-008)
-- [ ] Won / lost, deal value, advance, lost reason (DASH-020, SALE-013 to SALE-015)
+- [x] Client timeline (SALE-008)
+- [x] Won / lost, deal value, advance, lost reason (DASH-020, SALE-013 to SALE-015)
 
 ## AI work
 - [x] AI job status, failed jobs (DASH-021, DASH-022)

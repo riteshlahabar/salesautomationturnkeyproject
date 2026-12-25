@@ -4,12 +4,14 @@ namespace Modules\IntentScore\Services;
 
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Support\Facades\Cache;
+use Modules\IntentScore\Actions\ReportProposalStep;
 use Modules\IntentScore\Data\ProposalToPublish;
 use Modules\IntentScore\Data\PublishedProposal;
 use Modules\IntentScore\Exceptions\PortalException;
 use Modules\IntentScore\Exceptions\PortalUnavailable;
 use Modules\IntentScore\Exceptions\VersionOutdated;
 use Modules\IntentScore\Repositories\SentProposalRepository;
+use Modules\Leads\Enums\BusinessStatus;
 
 /**
  * Puts a proposal in the portal, or replaces it there by a newer version. Sending the same
@@ -21,6 +23,7 @@ class ProposalPublisher
     public function __construct(
         private readonly PortalClient $portal,
         private readonly SentProposalRepository $proposals,
+        private readonly ReportProposalStep $step,
     ) {}
 
     /** @throws PortalException */
@@ -46,6 +49,7 @@ class ProposalPublisher
 
         $published = $this->portal->publish($proposal, $sent->external_id);
         $this->proposals->saveSending($sent, $proposal->version, $published);
+        $this->step->handle($proposal->proposalId, BusinessStatus::ProposalSent);
 
         return $published;
     }
