@@ -9,9 +9,9 @@ private API. Phase 4, being built.
 - [ ] List of APIs it has and lacks (PORT-007)
 
 ## Private API
-- [ ] API contract (PORT-008)
-- [ ] Secure API login (PORT-009)
-- [ ] Safe retry, no duplicate proposals (PORT-017)
+- [~] API contract (PORT-008)
+- [~] Secure API login (PORT-009)
+- [~] Safe retry, no duplicate proposals (PORT-017)
 
 ## Publish and link
 - [ ] Register the client (PORT-010)
