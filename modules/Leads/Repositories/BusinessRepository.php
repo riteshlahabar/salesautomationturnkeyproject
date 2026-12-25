@@ -64,6 +64,12 @@ class BusinessRepository
         return $query->when($filter->isActive !== null, fn (Builder $query) => $query->where('is_active', $filter->isActive));
     }
 
+    /** @return list<int> */
+    public function idsFromUpload(int $batchId): array
+    {
+        return Business::query()->where('source_upload_id', $batchId)->orderBy('id')->pluck('id')->all();
+    }
+
     /**
      * What a list can be filtered on. "Pune" and "pune" are one choice.
      *

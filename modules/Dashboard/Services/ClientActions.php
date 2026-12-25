@@ -67,7 +67,7 @@ class ClientActions
             ->map(fn (SentProposal $proposal): NextAction => new NextAction(
                 'Send '.ProposalName::of($proposal).' again',
                 'It was not sent: '.$proposal->failure_reason,
-                $this->links->engagement($proposal->proposal_id),
+                $this->links->proposal($proposal->proposal_id),
             ))
             ->all();
     }

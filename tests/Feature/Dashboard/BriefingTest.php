@@ -46,6 +46,7 @@ class BriefingTest extends DashboardTestCase
             'Continue the research that failed' => 'Research stopped for 1 business, so no solution can be made.',
             'Read the research of Best Prospect' => 'New and qualified, score 90 of 100. Orders are written in a book.',
         ], array_column($actions, 'reason', 'title'));
+        $this->assertStringEndsWith('/admin/proposals/2', $actions[3]->url);
         $this->assertStringContainsString("/admin/uploads/{$upload->id}", $actions[7]->url);
 
         $this->get($actions[7]->url)->assertOk();

@@ -6,6 +6,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Modules\Leads\Actions\MarkUploadFailed;
 use Modules\Leads\Actions\ReadUpload;
+use Modules\Leads\Repositories\BusinessRepository;
+use Modules\Leads\Services\BusinessAnnouncer;
 use Modules\Leads\Support\UploadStore;
 use Throwable;
 
@@ -43,5 +45,8 @@ class ReadUploadedBusinesses implements ShouldQueue
         UploadStore::disk()->delete($this->path);
 
         app(MarkUploadFailed::class)->handle($this->batchId, $error);
+
+        // The worker can die after saving a part and before telling about it. Telling twice does no harm.
+        app(BusinessAnnouncer::class)->added(...app(BusinessRepository::class)->idsFromUpload($this->batchId));
     }
 }

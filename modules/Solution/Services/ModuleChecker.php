@@ -17,7 +17,10 @@ class ModuleChecker
     /** For one role in one module; more than this is a mistake. */
     private const int MOST_HOURS = 1000;
 
-    public function __construct(private readonly ClientText $text) {}
+    public function __construct(
+        private readonly ClientText $text,
+        private readonly ClientName $name,
+    ) {}
 
     /**
      * @param  array<string, mixed>  $answer
@@ -27,7 +30,7 @@ class ModuleChecker
      */
     public function check(array $answer, string $fallbackName, array $needKeys, ActiveCatalogue $catalogue, Flags $flags): array
     {
-        $name = $this->text->clean($answer['name'], 150) ?: $fallbackName;
+        $name = $this->name->clean($answer['name'], 150) ?: $fallbackName;
         $serviceId = $this->knownId('S', $answer['service'], $catalogue->services->has(...), $name, $flags);
         $componentId = $this->knownId('K', $answer['component'], $catalogue->components->has(...), $name, $flags);
         [$fit, $note] = $this->fit(Fit::from($answer['fit']), $catalogue->components->get($componentId));

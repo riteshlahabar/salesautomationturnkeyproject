@@ -30,8 +30,8 @@ class SolutionHistoryTest extends SolutionTestCase
 
         $this->assertSame($before, $this->allOf($first->fresh()));
         $this->assertSame([[1, 'First design'], [2, 'Second design']], Solution::query()->orderBy('version')->get()->map(fn (Solution $solution): array => [$solution->version, $solution->title])->all());
-        $this->assertMadeByAi($first, ['Solution' => ['solution', 'solution-v1']]);
-        $this->assertMadeByAi($this->solution(), ['Solution' => ['solution', 'solution-v1']]);
+        $this->assertMadeByAi($first, ['Solution' => ['solution', 'solution-v2']]);
+        $this->assertMadeByAi($this->solution(), ['Solution' => ['solution', 'solution-v2']]);
         $this->assertCannotBeChanged($first, ['title' => 'x']);
         $this->assertCannotBeChanged($first->modules()->first(), ['name' => 'x']);
     }

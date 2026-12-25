@@ -32,6 +32,12 @@ class Links
         return $this->screen(Area::Research, 'research.view', ['business' => $businessId]);
     }
 
+    /** The proposal itself, with its buttons. */
+    public function proposal(int $proposalId): ?string
+    {
+        return $this->screen(Area::Proposals, 'proposals.view', ['record' => $proposalId]);
+    }
+
     public function engagement(int $proposalId): ?string
     {
         return $this->access->allows(Area::Proposals) ? ProposalEngagement::getUrl(['proposal' => $proposalId]) : null;
