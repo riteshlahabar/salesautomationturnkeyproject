@@ -1,12 +1,12 @@
 # Demo
 
 An HTML demo made for each business. Phase 3. Core and screens built and tested.
-The AI writes only words and sample data; our own page, style and script show them. About $0.06
-to $0.11 for each demo (estimate). No logo, no amounts of money in a demo.
+The AI writes only words and sample data. Code chooses the look: 5 styles, colours from the
+client website or by trade, saved with each version. About $0.06 to $0.11 for each demo (estimate). No logo, no amounts of money in a demo.
 
 ## HTML demo
 - [x] Requirements from the solution design (PRO-001)
-- [ ] Client branding and design settings (PRO-002, PRO-003)
+- [x] Client branding and design settings (PRO-002, PRO-003)
 - [x] Screens and sample data (PRO-004, PRO-005)
 - [x] Build HTML, CSS, JavaScript (PRO-006 to PRO-008)
 - [x] Menus, forms, sample workflows, dashboards (PRO-009 to PRO-011)
@@ -28,7 +28,7 @@ to $0.11 for each demo (estimate). No logo, no amounts of money in a demo.
 - [ ] Desktop and mobile layouts (QA-002, QA-003)
 - [x] Links, buttons, forms (QA-004 to QA-006)
 - [x] Sample data, workflows, files, loading (QA-007 to QA-009)
-- [ ] Spelling, price and scope match (QA-010, QA-011)
+- [x] Text quality, price, scope, promises, business name (QA-010, QA-011); no spelling check
 - [x] No exposed secrets (QA-012)
 
 ## Repair

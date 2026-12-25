@@ -12,10 +12,10 @@ Modules talk only through these.
 | Audit | `AuditRecorder::madeByAi()`, `KeepsHistory`, `TechnicalRecords` | all |
 | Ai | `AiClient::structured()`, monthly limit, usage log | Research, Pricing, Demo, Proposal |
 | Research | event `OpportunityQualified` with business id | Pricing |
+| Research | `WebsiteColours::ofBusiness()`: may be empty | Demo |
 | Solution | event `SolutionReady` with solution id (can repeat) | Demo |
 | Solution | `ClientView::forSolution()`: `ClientSolution`, nothing confidential | Proposal |
 | Demo | `DemoSpec`, and `DemoSpecSource` which Solution implements | Solution, Demo |
-| Demo | `DemoChecker::check(string $html, ?DemoSpec $spec): DemoReport` | Demo |
 | Demo | `PublishableDemos::latestFor(int $solutionId)` | Proposal |
 | Demo | event `DemoReady` with solution id (can repeat) | Proposal |
 | IntentScore | `RequestSending::handle(proposalId, version)` | Proposal |
