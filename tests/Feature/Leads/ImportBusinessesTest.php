@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Leads;
 
-use App\Models\User;
 use Generator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
@@ -24,7 +23,7 @@ class ImportBusinessesTest extends TestCase
 
     public function test_new_businesses_are_added_with_all_thirteen_fields(): void
     {
-        $user = User::factory()->create();
+        $user = config('auth.providers.users.model')::factory()->create();
 
         $batch = app(ImportBusinesses::class)->handle([
             ['Business name*', 'Contact person', 'Mobile*', 'Email', 'Website', 'Business type', 'Address', 'Area/Locality', 'City/Village*', 'Landmark', 'District', 'State', 'Pincode'],

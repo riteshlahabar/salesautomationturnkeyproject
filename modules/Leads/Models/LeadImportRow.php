@@ -2,12 +2,12 @@
 
 namespace Modules\Leads\Models;
 
-use Modules\Leads\Factories\LeadImportRowFactory;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\Leads\Enums\ImportRowStatus;
+use Modules\Leads\Factories\LeadImportRowFactory;
 
 #[UseFactory(LeadImportRowFactory::class)]
 class LeadImportRow extends Model
