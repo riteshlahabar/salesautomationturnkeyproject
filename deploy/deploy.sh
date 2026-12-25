@@ -24,7 +24,8 @@ finish() {
         say "The code and the database were not changed."
     else
         say "Visitors may see 'Service Unavailable' until this is put right."
-        say "Go back to the old code:  deploy/rollback.sh $previous"
+        say "Put the error right and run deploy/deploy.sh again, or go back to the old code:"
+        say "  deploy/rollback.sh $previous"
         say "Only if the old code does not work with the database after that, and only then:"
         say "  deploy/restore-database.sh $backup"
         say "That also removes all work done since the backup."
@@ -62,12 +63,14 @@ main() {
     paused=yes
     stop_visitors
     git pull --ff-only --quiet
-    # Kept when the same code is deployed again after an error, so "back" is still the last good code.
+    git log --oneline "$previous..HEAD"
     if [ "$(git rev-parse HEAD)" != "$previous" ]; then
         changed=yes
         printf '%s\n' "$previous" >"$STATE_DIR/previous-commit"
+    elif [ -f "$STATE_DIR/previous-commit" ]; then
+        # The same code again, for example after an error: "back" is still the code from before it.
+        previous="$(cat "$STATE_DIR/previous-commit")"
     fi
-    git log --oneline "$previous..HEAD"
 
     install_code
     step "Change the database"
