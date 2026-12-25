@@ -16,6 +16,7 @@ Modules talk only through these. Do not change one without updating this file.
 | Demo | `DemoChecker::check(string $html, ?DemoSpec $spec): DemoReport` | Demo |
 | Demo | `PublishableDemos::latestFor(int $solutionId)` | Proposal |
 | Demo | `RequestDemo::handle(demoId, newRound)`: a person starts or continues a demo | screens |
+| Dashboard | listens to `MeetingBooked` and `HighInterestReached`; reads only | - |
 | Solution | `RequestSolution::handle(user, solutionId)`: design again; `PriceRights::allows(user)`: may see cost | screens |
 | IntentScore app | `/api/v1` with its own token; prices in whole rupees | IntentScore module |
 | IntentScore | `ProposalSource` (Proposal implements it), job `SendProposal(id, version)` | Proposal |

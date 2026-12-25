@@ -14,7 +14,7 @@ Updated: 25/12/2026. Details are in each module file.
 | [demo](modules/demo.md) | 3 | built | real API try, automatic browser tests, separate host |
 | [proposal](modules/proposal.md) | 3 | in progress | content, versions, approval |
 | [intentscore](modules/intentscore.md) | 4 | in progress | core done; token, cron, queue worker on live |
-| [dashboard](modules/dashboard.md) | 5 | in progress | numbers, briefing; pilot |
+| [dashboard](modules/dashboard.md) | 5 | in progress | first part done; proposal values, won/lost, pilot |
 | [deployment](modules/deployment.md) | before pilot | base install done | VPS check, Redis, HTTPS, backups |
 | [outreach](modules/outreach.md) | 6 | later | email, official WhatsApp |
 | [monitoring](modules/monitoring.md) | 6 | later | watch clients for changes |
