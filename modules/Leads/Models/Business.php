@@ -2,10 +2,20 @@
 
 namespace Modules\Leads\Models;
 
+use Database\Factories\Leads\BusinessFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Leads\Observers\BusinessObserver;
 
+#[ObservedBy(BusinessObserver::class)]
+#[UseFactory(BusinessFactory::class)]
 class Business extends Model
 {
+    /** @use HasFactory<BusinessFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'business_name',
         'contact_person',
