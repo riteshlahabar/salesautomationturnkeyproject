@@ -11,6 +11,7 @@ enum Menu: string
 {
     case Businesses = 'businesses';
     case Research = 'research';
+    case Solutions = 'solutions';
     case Users = 'users';
     case Roles = 'roles';
     case Services = 'services';
@@ -25,6 +26,7 @@ enum Menu: string
         return match ($this) {
             self::Businesses => 'Businesses',
             self::Research => 'Research',
+            self::Solutions => 'Solutions',
             self::Users => 'Users',
             self::Roles => 'Roles',
             self::Services => 'Services',
@@ -41,6 +43,7 @@ enum Menu: string
         return match ($this) {
             self::Businesses => Heroicon::OutlinedBuildingOffice2,
             self::Research => Heroicon::OutlinedLightBulb,
+            self::Solutions => Heroicon::OutlinedRectangleStack,
             self::Users => Heroicon::OutlinedUsers,
             self::Roles => Heroicon::OutlinedShieldCheck,
             self::Services => Heroicon::OutlinedBriefcase,

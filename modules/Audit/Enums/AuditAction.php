@@ -17,6 +17,7 @@ enum AuditAction: string implements HasLabel
     case PriceChanged = 'price_changed';
     case Imported = 'imported';
     case ResearchStarted = 'research_started';
+    case DemoStarted = 'demo_started';
     case Approved = 'approved';
     case SentBack = 'sent_back';
     case SendingStarted = 'sending_started';
