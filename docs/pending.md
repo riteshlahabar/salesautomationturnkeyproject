@@ -21,7 +21,6 @@ Updated: 25/12/2026. Details are in each module file.
 
 ## Waiting for the user
 - [x] Yes to create the database
-- [ ] Make the GitHub repository private (it holds minimum prices)
 - [ ] Claude API key and monthly limit in `.env`
 - [ ] Confirm: the user approves each pilot proposal
 - [ ] Correct PostgreSQL password: the saved one is refused on this PC
