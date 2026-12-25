@@ -22,7 +22,7 @@ use Modules\Access\Http\Middleware\AuthenticateActiveUser;
 class AdminPanelProvider extends PanelProvider
 {
     /** Modules with admin screens in Filament/Resources. */
-    private const array MODULES = ['Leads', 'Research', 'Access', 'Catalogue', 'Audit'];
+    private const array MODULES = ['Leads', 'Research', 'Demo', 'Access', 'Catalogue', 'Audit'];
 
     public function panel(Panel $panel): Panel
     {
