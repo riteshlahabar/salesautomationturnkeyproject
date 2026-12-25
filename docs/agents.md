@@ -35,4 +35,4 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Full flow test | merged and pushed |
 
 ## Next
-The answers in [pending](pending.md), then [deployment](modules/deployment.md) and the [pilot](pilot.md).
+The answers in [pending](pending.md), then the [pilot](pilot.md). The app is live since 25/12/2026.

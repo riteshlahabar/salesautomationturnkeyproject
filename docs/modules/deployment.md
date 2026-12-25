@@ -11,20 +11,20 @@ Redis and server backups are not in Phase 1.
 - [x] GitHub link
 
 ## VPS check
-- [ ] System, CPU, RAM, disk (INF-001 to INF-004, waiting for the output)
+- [~] System, RAM, disk seen and enough; CPU not looked at (INF-001 to INF-004)
 - [ ] Apps and ports already in use (INF-005)
 - [ ] IntentScore hosting (INF-006)
 - [ ] DNS, SSL and backup options (INF-008, INF-009)
 - [ ] Short readiness report (INF-010)
 
 ## Server setup
-Files are ready in `deploy/`, steps in [deploy-steps.md](../deploy-steps.md). `[~]` = tested on this PC
-where possible, still to be done on the server by the user.
-- [~] Nginx, HTTPS (INF-013, INF-014): not testable on this PC
+Live since 25/12/2026, health check all ok. Files in `deploy/`, steps in [deploy-steps.md](../deploy-steps.md).
+`[~]` = a part is not tried on the server yet.
+- [x] Nginx, HTTPS (INF-013, INF-014)
 - [~] Secrets only in `.env`, logs (INF-015, INF-016, GOV-018)
-- [~] Deploy and rollback scripts, staging copy (INF-018 to INF-020)
-- [~] Queue worker with systemd, not PM2; cron for the scheduler (CORE-015)
-- [~] Daily backup, weekly restore test (INF-017, PILOT-015)
+- [~] Deploy script done; rollback and staging copy not tried (INF-018 to INF-020)
+- [x] Queue worker with systemd, not PM2; cron for the scheduler (CORE-015)
+- [~] First backup made; nightly run and restore test not seen yet (INF-017, PILOT-015)
 - [x] `php artisan health:check`: queue, worker, failed jobs, database, disk, backup (PDF 28)
 - [x] Retry of failed jobs without paying or sending twice (PDF 28)
 - [x] Own queue for uploads

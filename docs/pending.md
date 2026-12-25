@@ -15,7 +15,7 @@ Updated: 25/12/2026. Details are in each module file.
 | [proposal](modules/proposal.md) | 3 | built | portal wording, price rule, real API try |
 | [intentscore](modules/intentscore.md) | 4 | in progress | core done; token, cron, queue worker on live |
 | [dashboard](modules/dashboard.md) | 5 | built | pilot |
-| [deployment](modules/deployment.md) | before pilot | files ready | database login, server steps by the user |
+| [deployment](modules/deployment.md) | before pilot | live 25/12/2026 | rollback, restore test, backup copy off the server |
 | [outreach](modules/outreach.md) | 6 | later | email, official WhatsApp |
 | [monitoring](modules/monitoring.md) | 6 | later | watch clients for changes |
 
@@ -25,7 +25,7 @@ Updated: 25/12/2026. Details are in each module file.
 - [ ] Confirm: the user approves each pilot proposal
 - [ ] Correct PostgreSQL password: the saved one is refused on this PC
 - [ ] IntentScore live update: token and cPanel command
-- [ ] VPS RAM and disk output
+- [x] VPS RAM and disk output
 - [ ] Confirm the cost values used for prices
 - [ ] May a business be deleted when only its own research uses it?
 - [ ] The audit log shows cost changes to every role with the Audit log menu. Hide them?
