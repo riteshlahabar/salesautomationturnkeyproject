@@ -1,6 +1,6 @@
 # Solution and pricing
 
-Phase 3. Core built and tested, not tried with the real AI; screens are being built. Uses the [catalogue](catalogue.md) and [research](research.md).
+Phase 3. Core built and tested, not tried with the real AI. Screens built and tested. Uses the [catalogue](catalogue.md) and [research](research.md).
 
 ## Solution
 - [x] Match needs to services and components (SOL-001 to SOL-003)
@@ -9,6 +9,11 @@ Phase 3. Core built and tested, not tried with the real AI; screens are being bu
 - [x] Check against what Turnkey can deliver and component readiness (SOL-011, SOL-012)
 - [x] Flag unsupported integrations and unrealistic features (SOL-013, SOL-014)
 - [x] Specification for the demo (SOL-015)
+
+## Screens
+- [x] Solutions list with export; view with internal and client parts marked
+- [x] Change price, choose minimum price, design again after a failure
+- [x] Cost, margin and cost settings only for a Super Administrator
 
 ## Cost
 - [x] Role costs and effort estimate (COM-001 to COM-004)

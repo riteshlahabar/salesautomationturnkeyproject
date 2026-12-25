@@ -1,15 +1,13 @@
 # Which agent is doing which work
 
-Checked: 25/12/2026 01:53 PM. "Written" is not counted as done until it is tested and merged.
+Checked: 25/12/2026 02:16 PM. "Written" is not counted as done until it is tested and merged.
 
 ## Running now
 Folders: `.claude/worktrees/<name>`, branches: `build/<name>`.
 
 | Agent | Name | Work |
 |---|---|---|
-| Lead screens | `leads-screens` | business list, Excel upload, review, research view |
-| Solution screens | `solution-screens` | solutions, price change, cost settings |
-| HTML demo | `demo` | [demo](modules/demo.md): make, check, repair |
+| Dashboard | `dashboard` | [dashboard](modules/dashboard.md): numbers, alerts, briefing |
 | Proposal | `proposal` | [proposal](modules/proposal.md): content, versions, approval, sending |
 
 If they stop, continue in the same branch and folder. Never delete a folder with unsaved work.
@@ -24,7 +22,10 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Phase 1 | merged and pushed |
 | Solution and price core | merged and pushed |
 | IntentScore link core | merged and pushed |
+| Lead and research screens | merged and pushed |
+| HTML demo core | merged and pushed |
+| Solution screens | merged and pushed |
+| Demo screens | merged and pushed |
 
 ## Next
-Screens for the demo,
-[dashboard](modules/dashboard.md), [deployment](modules/deployment.md).
+Test everything together, then [deployment](modules/deployment.md) and the pilot.

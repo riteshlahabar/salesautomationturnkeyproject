@@ -26,7 +26,7 @@ use Modules\Dashboard\Http\OpenFirstPage;
 class AdminPanelProvider extends PanelProvider
 {
     /** Modules with admin screens in Filament/Resources. */
-    private const array MODULES = ['Leads', 'Research', 'Access', 'Catalogue', 'Audit'];
+    private const array MODULES = ['Leads', 'Research', 'Solution', 'Demo', 'Access', 'Catalogue', 'Audit'];
 
     public function panel(Panel $panel): Panel
     {

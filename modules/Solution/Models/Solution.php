@@ -2,6 +2,7 @@
 
 namespace Modules\Solution\Models;
 
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,10 +12,12 @@ use Modules\Leads\Models\Business;
 use Modules\Research\Models\ResearchDossier;
 use Modules\Solution\Enums\Complexity;
 use Modules\Solution\Enums\SolutionStatus;
+use Modules\Solution\Policies\SolutionPolicy;
 
 /**
  * One version of what we offer a business, made from one research dossier. Internal: use ClientView for the client.
  */
+#[UsePolicy(SolutionPolicy::class)]
 class Solution extends Model implements Auditable
 {
     protected $fillable = [
@@ -78,6 +81,12 @@ class Solution extends Model implements Auditable
         return $this->hasOne(PriceCalculation::class)->latestOfMany();
     }
 
+    /** There is no title before the AI has answered. */
+    public function displayTitle(): string
+    {
+        return $this->title ?? "Solution for {$this->business->business_name}";
+    }
+
     public function auditType(): string
     {
         return 'Solution';
@@ -85,7 +94,7 @@ class Solution extends Model implements Auditable
 
     public function auditName(): string
     {
-        return "{$this->title} (version {$this->version})";
+        return "{$this->displayTitle()} (version {$this->version})";
     }
 
     public function auditValues(array $values): array
