@@ -229,6 +229,10 @@
         }
         if (button && button.dataset.go) {
             go(button.dataset.go);
+            // "See the entry" also goes to the table, which can be far down the same screen.
+            if (button.closest('form')) {
+                document.getElementById(button.closest('form').dataset.addsTo).scrollIntoView({ block: 'start' });
+            }
         } else if (button && button.dataset.do) {
             actions[button.dataset.do](button);
         }

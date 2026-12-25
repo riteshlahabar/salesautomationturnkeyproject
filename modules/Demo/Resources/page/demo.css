@@ -21,7 +21,7 @@ nav button:hover{background:var(--tint)}
 nav button[aria-current="page"]{background:var(--brand);color:#fff;font-weight:600}
 .screen{display:grid;gap:18px}
 .intro{color:#52606d;max-width:70ch}
-.block{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:#fff;border:1px solid #dde3e9;border-radius:12px;padding:18px}
+.block{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:#fff;border:1px solid #dde3e9;border-radius:12px;padding:18px;scroll-margin-top:76px}
 .block-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .tag{border:1px solid #d9a400;border-radius:20px;background:#fff8e1;color:#5c4300;padding:1px 10px;font-size:12px;font-weight:600}
 .figures,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
