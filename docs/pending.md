@@ -10,8 +10,8 @@ Updated: 25/12/2026. Details are in each module file.
 | [shared](modules/shared.md) | 1 | done | - |
 | [leads](modules/leads.md) | 2 | done | business id, lifecycle status |
 | [research](modules/research.md) | 2 | done | real API try, competitors |
-| [solution-pricing](modules/solution-pricing.md) | 3 | in progress | core done; screens, confirm cost values |
-| [demo](modules/demo.md) | 3 | in progress | core done; screens, real browser tests |
+| [solution-pricing](modules/solution-pricing.md) | 3 | built | confirm cost values, real API try |
+| [demo](modules/demo.md) | 3 | built | real API try, automatic browser tests, separate host |
 | [proposal](modules/proposal.md) | 3 | in progress | content, versions, approval |
 | [intentscore](modules/intentscore.md) | 4 | in progress | core done; token, cron, queue worker on live |
 | [dashboard](modules/dashboard.md) | 5 | in progress | numbers, briefing; pilot |
@@ -28,4 +28,5 @@ Updated: 25/12/2026. Details are in each module file.
 - [ ] VPS RAM and disk output
 - [ ] Confirm the cost values used for prices
 - [ ] May a business be deleted when only its own research uses it?
+- [ ] The audit log shows cost changes to every role with the Audit log menu. Hide them?
 - [ ] Services list

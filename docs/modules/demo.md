@@ -1,6 +1,6 @@
 # Demo
 
-An HTML demo made for each business. Phase 3. Core built and tested in code; list and view screens are being built.
+An HTML demo made for each business. Phase 3. Core and screens built and tested.
 The AI writes only words and sample data; our own page, style and script show them. About $0.06
 to $0.11 for each demo (estimate). No logo, no amounts of money in a demo.
 
@@ -13,6 +13,10 @@ to $0.11 for each demo (estimate). No logo, no amounts of money in a demo.
 - [x] Label all sample data and simulated features (PRO-012)
 - [x] Mobile layout (PRO-013)
 - [x] Save versions and files (PRO-014)
+
+## Screens
+- [x] Demos list with export; view with versions, findings and preview at three widths
+- [x] Make a new demo or continue a failed one: paid, written to the audit log
 
 ## Safety
 - [ ] Host demos apart from the main app (PRO-015)
