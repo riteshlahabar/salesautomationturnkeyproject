@@ -33,10 +33,11 @@ class AuditRecorder
 
     /**
      * @param  array<string, mixed>  $values
+     * @param  Authenticatable|null  $user  who uploaded the file, when a queued job reads it
      */
-    public function import(string $list, array $values): void
+    public function import(string $list, array $values, ?Authenticatable $user = null): void
     {
-        $this->write(AuditAction::Imported, Auth::user(), ['record_name' => $list, 'new_values' => $values]);
+        $this->write(AuditAction::Imported, $user ?? Auth::user(), ['record_name' => $list, 'new_values' => $values]);
     }
 
     public function signIn(AuditAction $action, ?Authenticatable $user, ?string $email = null): void

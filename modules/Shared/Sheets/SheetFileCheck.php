@@ -41,14 +41,14 @@ class SheetFileCheck
     /**
      * @param  array<int, list<array{string, string}>>  $rows
      */
-    public function size(array $rows): void
+    public function size(array $rows, int $maxRows = SheetLimits::MAX_ROWS): void
     {
         if ($rows === []) {
             throw new ImportFailed(['The file is empty.']);
         }
 
-        if (array_key_last($rows) > SheetLimits::MAX_ROWS + 1) {
-            throw new ImportFailed(['The file has more than '.SheetLimits::MAX_ROWS.' rows. Split it into smaller files.']);
+        if (array_key_last($rows) > $maxRows + 1) {
+            throw new ImportFailed(["The file has more than {$maxRows} rows. Split it into smaller files."]);
         }
     }
 

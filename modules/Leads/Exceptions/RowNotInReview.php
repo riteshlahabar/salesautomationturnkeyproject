@@ -2,9 +2,9 @@
 
 namespace Modules\Leads\Exceptions;
 
-use DomainException;
+use Modules\Shared\Exceptions\ActionRefused;
 
-class RowNotInReview extends DomainException
+class RowNotInReview extends ActionRefused
 {
     public function __construct()
     {

@@ -16,6 +16,7 @@ enum AuditAction: string implements HasLabel
     case SwitchedOff = 'switched_off';
     case PriceChanged = 'price_changed';
     case Imported = 'imported';
+    case ResearchStarted = 'research_started';
 
     public function getLabel(): string
     {

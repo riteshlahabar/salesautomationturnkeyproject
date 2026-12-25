@@ -38,18 +38,48 @@ class ImportBusinesses
      */
     public function handle(iterable $rows, string $fileName, ?int $uploadedBy = null): LeadImportBatch
     {
+        $checked = $this->check($rows);
+
+        return $this->run(LeadImportBatch::query()->create([
+            'file_name' => mb_substr(basename($fileName), 0, 255),
+            'uploaded_by' => $uploadedBy,
+            'status' => ImportStatus::Processing,
+        ]), $checked);
+    }
+
+    /**
+     * The same for an upload that was made earlier and now runs in the queue.
+     *
+     * @param  iterable<int, array<int|string, mixed>>  $rows
+     *
+     * @throws UnusableSheet
+     * @throws LockTimeoutException
+     */
+    public function into(LeadImportBatch $batch, iterable $rows): LeadImportBatch
+    {
+        return $this->run($batch, $this->check($rows));
+    }
+
+    /**
+     * @param  iterable<int, array<int|string, mixed>>  $rows
+     * @return Generator<int, ImportedRow>
+     */
+    private function check(iterable $rows): Generator
+    {
         $checked = $this->sheet->read($rows);
 
         if (! $checked->valid()) {
             throw new UnusableSheet(['The file has no businesses below the headings.']);
         }
 
-        $batch = LeadImportBatch::query()->create([
-            'file_name' => mb_substr(basename($fileName), 0, 255),
-            'uploaded_by' => $uploadedBy,
-            'status' => ImportStatus::Processing,
-        ]);
+        return $checked;
+    }
 
+    /**
+     * @param  Generator<int, ImportedRow>  $checked
+     */
+    private function run(LeadImportBatch $batch, Generator $checked): LeadImportBatch
+    {
         try {
             $this->importAll($batch, $checked);
         } catch (Throwable $error) {
