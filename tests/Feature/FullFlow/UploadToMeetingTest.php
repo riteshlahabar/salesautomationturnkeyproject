@@ -146,7 +146,7 @@ class UploadToMeetingTest extends FullFlowTestCase
         $steps = app(Pipeline::class)->since(DashboardPeriod::startOfToday());
         $this->assertSame([
             'Businesses added' => 2, 'Researched' => 2, 'Qualified' => 1, 'Solution ready' => 1, 'Demo ready' => 1,
-            'Proposal sent' => 1, 'Proposal opened' => 1, 'High interest' => 1, 'Meeting booked' => 1,
+            'Proposal made' => 1, 'Proposal sent' => 1, 'Proposal opened' => 1, 'High interest' => 1, 'Meeting booked' => 1,
         ], array_column($steps, 'number', 'label'));
         $this->assertSame(['high_interest', 'meeting_booked'], DB::table('dashboard_alerts')->orderBy('kind')->pluck('kind')->all());
         $this->get('/admin/dashboard')->assertOk()->assertSee('Prepare the meeting about TK-0001')->assertSee('Meeting booked, new');
