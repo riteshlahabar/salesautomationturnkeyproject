@@ -1,7 +1,7 @@
 # Research
 
 Paid Claude API. Phase 2. Core built and tested with fake AI and websites; not yet
-tried with the real API. Screens are being built. About $0.10 for each business (estimate).
+tried with the real API. Screens done. About $0.10 for each business (estimate).
 
 ## AI setup
 - [ ] Claude API key in `.env` (waiting for the user)

@@ -1,6 +1,6 @@
 # Dashboard
 
-Phase 5, not started. Dashboard and pilot (5-10 businesses a day).
+Phase 5, being built. Dashboard and pilot (5-10 businesses a day).
 
 ## Leads and research
 - [ ] New, unique and duplicate businesses (DASH-001, DASH-002)

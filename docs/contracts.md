@@ -6,13 +6,15 @@ Modules talk only through these. Do not change one without updating this file.
 |---|---|---|
 | Leads | `businesses` table, `Business` model | Research, Pricing, Proposal |
 | Leads | event `BusinessAdded` (after commit) | Research |
+| Leads | `BusinessRowAction`: a module adds a button to each business row | all |
 | Leads | `BusinessUsage`: a module blocks the delete of a business it uses | all |
 | Ai | `AiClient::structured()`, monthly limit, usage log | Research, Pricing, Demo, Proposal |
 | Research | event `OpportunityQualified` with business id | Pricing |
 | Solution | event `SolutionReady` with solution id (can repeat) | Demo |
 | Solution | `ClientView::forSolution()`: `ClientSolution`, nothing confidential | Proposal |
 | Demo | `DemoSpec`, and `DemoSpecSource` which Solution implements | Solution, Demo |
-| Demo | `DemoChecker::check(string $html): DemoReport` | Demo, Proposal |
+| Demo | `DemoChecker::check(string $html, ?DemoSpec $spec): DemoReport` | Demo |
+| Demo | `PublishableDemos::latestFor(int $solutionId)` | Proposal |
 | IntentScore app | `/api/v1` with its own token; prices in whole rupees | IntentScore module |
 | IntentScore | `ProposalSource` (Proposal implements it), job `SendProposal(id, version)` | Proposal |
 | IntentScore | `SentProposal`: link, numbers, events | Proposal, Dashboard |

@@ -1,20 +1,19 @@
 # Leads
 
-Businesses come from an Excel upload. Phase 2. Core built and tested;
-screens are being built. Same mobile, website or email = duplicate; similar name in the same
+Businesses come from an Excel upload. Phase 2. Core and screens built and tested. Same mobile, website or email = duplicate; similar name in the same
 city = review. Settings: `modules/Leads/config/leads.php`. Needs a shared cache store.
 
 ## Business record
 - [x] Business, contact and address tables (DB-002 to DB-004)
 - [ ] Unique business ID (DB-013)
-- [ ] List, add, edit (DB-014), with paging and filters (DB-019)
+- [x] List, add, edit (DB-014), with paging and filters (DB-019)
 - [ ] Lifecycle status of each business (DB-017)
 
 ## Excel upload
 - [x] Columns: business name*, contact person, mobile*, email, website, business type,
   address, area/locality, city/village*, landmark, district, state, pincode
-- [ ] Safe file upload check (PDF 27)
-- [ ] Keep the source and date of each record (DB-005, DB-015)
+- [x] Safe file upload check (PDF 27)
+- [x] Keep the source and date of each record (DB-005, DB-015)
 
 ## Validation
 - [x] Required columns: business name, mobile, city/village
