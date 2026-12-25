@@ -1,0 +1,8 @@
+# Timed work of __NAME__. Goes to /etc/cron.d/__NAME__ (owner root, mode 644). Times are in the time zone of the server.
+# Each .log here keeps only the last run.
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=""
+
+* * * * * __USER__ cd __APP_DIR__ && php__PHP__ artisan schedule:run >/dev/null 2>&1
+15 2 * * * __USER__ __APP_DIR__/deploy/backup.sh >__APP_DIR__/storage/logs/backup-last.log 2>&1
+45 3 * * 0 __USER__ __APP_DIR__/deploy/restore-test.sh >__APP_DIR__/storage/logs/restore-test-last.log 2>&1
