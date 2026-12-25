@@ -28,7 +28,6 @@ class DemoContent
     public static function answer(): array
     {
         return [
-            'theme' => 'teal',
             'welcome' => 'See how Asha Dairy could take orders and plan the morning round on one screen.',
             'screens' => [
                 [
@@ -110,6 +109,6 @@ class DemoContent
     /** @return array<string, mixed> An answer that changes nothing, to fill in for a repair */
     public static function repair(): array
     {
-        return ['theme' => 'teal', 'welcome' => '', 'screens' => [], 'workflows' => [], 'simulated' => []];
+        return ['welcome' => '', 'screens' => [], 'workflows' => [], 'simulated' => []];
     }
 }

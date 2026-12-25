@@ -8,17 +8,19 @@ use Modules\Audit\Services\AuditRecorder;
 use Modules\Demo\Content\ContentTidy;
 use Modules\Demo\Data\DemoReport;
 use Modules\Demo\Data\Finding;
+use Modules\Demo\Design\DesignChooser;
 use Modules\Demo\Models\Demo;
 use Modules\Demo\Models\DemoVersion;
 use Modules\Demo\Prompts\DemoPrompt;
 use Modules\Demo\Repositories\DemoRepository;
 
-/** Asks only for the parts with a critical defect; the rest of the demo stays as it was tested. */
+/** Asks only for the parts with a critical defect; the rest of the demo and its look stay as they were tested. */
 class RepairDemo
 {
     public function __construct(
         private readonly AiClient $ai,
         private readonly ContentTidy $tidy,
+        private readonly DesignChooser $designs,
         private readonly DemoRepository $demos,
         private readonly AuditRecorder $audit,
     ) {}
@@ -32,7 +34,7 @@ class RepairDemo
         $content = $this->tidy->merge($version->content, $this->tidy->tidy($answer->data, $spec), $parts);
 
         return DB::transaction(function () use ($demo, $content, $version, $answer): DemoVersion {
-            $repaired = $this->demos->addVersion($demo, $content, $version->repair_attempt + 1);
+            $repaired = $this->demos->addVersion($demo, $content, $this->designs->of($demo, $version), $version->repair_attempt + 1);
             $this->audit->madeByAi($repaired, 'Demo repair', $answer->usageId);
 
             return $repaired;

@@ -12,9 +12,9 @@ use Modules\Research\Prompts\PromptData;
 
 class DemoPrompt
 {
-    private const VERSION = 'demo-v1';
+    private const VERSION = 'demo-v2';
 
-    private const REPAIR_VERSION = 'demo-repair-v1';
+    private const REPAIR_VERSION = 'demo-repair-v2';
 
     private const SYSTEM = <<<'TEXT'
         You write the words and the sample data of a clickable demo. It shows an Indian business owner what their business could look like with new software.
@@ -38,14 +38,16 @@ class DemoPrompt
         - Never write amounts of money, not even in sample data. Where one would be, write a quantity or "Paid" or "Pending".
         - Never say that something is live, connected or already in use. It is a demo.
         - Short, plain English with correct spelling, in the words of this trade. No advertising phrases, no filler text.
-        - Pick the theme colour that suits the trade.
+        - Show only what the design names. Never add a feature, an outside service or a report that is not in it.
+        - Promise nothing: no guarantees, no results in numbers, no support times, no free offers, no dates when it is ready.
+        - Write the name of the business exactly as it is given.
         TEXT;
 
     private const REPAIR = <<<'TEXT'
         A test program found defects in a demo. Repair them and change nothing else.
 
         - Give only the parts named in "defects", complete, with the same ids. Leave the other lists empty.
-        - Give "welcome" again when the part "start" is named, otherwise leave it empty. Keep the theme.
+        - Give "welcome" again when the part "start" is named, otherwise leave it empty.
         - A part named in "defects" that is not in "current" is missing: write it from the design.
         - Keep titles of tables as they are, because forms point to them.
 
@@ -79,7 +81,6 @@ class DemoPrompt
     {
         $parts = array_flip(array_map(fn (Finding $finding): string => (string) $finding->part, $findings));
         $current = [
-            'theme' => $content['theme'],
             'welcome' => $content['welcome'],
             'screens' => array_intersect_key($content['screens'], $parts),
             'workflows' => array_intersect_key($content['workflows'], $parts),

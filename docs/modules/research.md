@@ -14,6 +14,7 @@ tried with the real API. Screens done. About $0.10 for each business (estimate).
 - [x] Public contacts, location, decision maker (RES-003, RES-006, RES-007)
 - [x] Products, customers, business model (RES-005, RES-010 to RES-014)
 - [x] Digital presence and daily work steps (RES-015, RES-016)
+- [x] Main colours of the website, for the demo (PRO-002)
 - [x] Save as a structured report, keep versions (DB-007, RES-017, RES-019)
 - [x] Show finished or not finished; resume after a failure (RES-024)
 

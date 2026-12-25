@@ -5,9 +5,13 @@ namespace Tests\Feature\Demo;
 use Modules\Demo\Content\ContentTidy;
 use Modules\Demo\Data\DemoSpec;
 use Modules\Demo\Data\Finding;
-use Modules\Demo\Enums\DemoTheme;
+use Modules\Demo\Design\Design;
+use Modules\Demo\Design\SolutionKind;
+use Modules\Demo\Design\Style;
+use Modules\Demo\Design\Trade;
 use Modules\Demo\Rendering\DemoRenderer;
 use Modules\Demo\Services\DemoChecker;
+use Modules\Shared\Support\Colour;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -21,23 +25,17 @@ class DemoCheckerTest extends TestCase
         $this->assertLessThan(60_000, strlen($this->page()));
     }
 
-    #[DataProvider('themes')]
-    public function test_every_theme_is_good_and_easy_to_read(DemoTheme $theme): void
+    public function test_every_style_passes_and_no_two_look_the_same(): void
     {
-        $this->assertSame([], $this->findings($this->page([...DemoContent::answer(), 'theme' => $theme->value])));
+        $pages = array_map(fn (Style $style): string => $this->page(style: $style), Style::cases());
 
-        $light = array_map(function (string $part): float {
-            $part = hexdec($part) / 255;
+        $this->assertSame([[]], array_values(array_unique(array_map($this->findings(...), $pages), SORT_REGULAR)));
+        $this->assertCount(count(Style::cases()), array_unique($pages));
 
-            return $part <= 0.04045 ? $part / 12.92 : (($part + 0.055) / 1.055) ** 2.4;
-        }, str_split(substr($theme->colour(), 1), 2));
-        $this->assertGreaterThan(4.5, 1.05 / (0.2126 * $light[0] + 0.7152 * $light[1] + 0.0722 * $light[2] + 0.05));
-    }
-
-    /** @return array<string, array{DemoTheme}> */
-    public static function themes(): array
-    {
-        return array_combine(array_column(DemoTheme::cases(), 'value'), array_map(fn (DemoTheme $theme): array => [$theme], DemoTheme::cases()));
+        foreach (Style::cases() as $place => $style) {
+            $this->assertStringContainsString("<body class=\"style-{$style->value} menu-", $pages[$place]);
+            $this->assertSame(1, substr_count($pages[$place], '<nav id="menu"'));
+        }
     }
 
     public function test_html_from_the_ai_or_the_business_name_stays_text(): void
@@ -45,7 +43,7 @@ class DemoCheckerTest extends TestCase
         $clean = $this->page();
         $answer = DemoContent::answer();
         array_walk_recursive($answer, function (mixed &$value, string|int $key): void {
-            if (is_string($value) && ! in_array($key, ['theme', 'kind', 'type', 'id', 'screen'], true)) {
+            if (is_string($value) && ! in_array($key, ['kind', 'type', 'id', 'screen'], true)) {
                 $value = self::EVIL;
             }
         });
@@ -55,7 +53,7 @@ class DemoCheckerTest extends TestCase
         $this->assertStringNotContainsString('<img', $html);
         $this->assertSame([1, 1], [substr_count($html, '<script'), substr_count($html, '</style>')]);
         $findings = (new DemoChecker)->check($html)->findings;
-        $this->assertEqualsCanonicalizing(['wording', 'sample_data'], array_values(array_unique(array_map(fn (Finding $finding): string => $finding->check, $findings))));
+        $this->assertEqualsCanonicalizing(['wording', 'sample_data', 'content'], array_values(array_unique(array_map(fn (Finding $finding): string => $finding->check, $findings))));
         $this->assertStringContainsString('Asha Dairy', $clean);
     }
 
@@ -131,11 +129,11 @@ class DemoCheckerTest extends TestCase
             ['Only ₹1,500 a month', 'wording'], ['Rs. 500', 'wording'], ['about 2 lakh', 'wording'], ['500 rupees', 'wording'],
             ['Uses our API', 'wording'], ['Saved in the database', 'wording'], ['Shows live data', 'wording'],
             ['Go to www.asha.in', 'wording'], ['Visit asha.com today', 'wording'], ['Write to a@b.in', 'wording'],
-            ['Call 98123 45678', 'wording'], ['Call +91 9812345678', 'wording'], ['Lorem ipsum dolor', 'wording'],
-            ['Hello {{ name }}', 'wording'], ['TODO', 'wording'], ['[insert name]', 'wording'],
+            ['Call 98123 45678', 'wording'], ['Call +91 9812345678', 'wording'], ['Lorem ipsum dolor', 'content'],
+            ['Hello {{ name }}', 'content'], ['TODO', 'content'], ['[insert name]', 'content'],
             ['Key sk-ant-api03-abcdefghijkl', 'secrets'], ['password: hunter22', 'secrets'], ['Server 10.0.0.12', 'secrets'],
             ['On localhost', 'secrets'], ['In /var/www/app', 'secrets'],
-            ['Due on 2026-12-26', 'wording', false],
+            ['Due on 2026-12-26', 'content', false],
         ];
     }
 
@@ -144,7 +142,7 @@ class DemoCheckerTest extends TestCase
         $answer = DemoContent::answer();
         $answer['welcome'] = 'Low Cost Rs 99 Shop plans costumes, 1,200 homes and paid orders. Order 10234 is due at 06:30 AM.';
 
-        $this->assertSame([], $this->findings($this->page($answer, 'Low Cost Rs 99 Shop')));
+        $this->assertSame([], (new DemoChecker)->check($this->page($answer, 'Low Cost Rs 99 Shop'), DemoContent::spec(), 'Low Cost Rs 99 Shop')->findings);
     }
 
     public function test_a_file_that_is_too_large_is_refused(): void
@@ -165,16 +163,18 @@ class DemoCheckerTest extends TestCase
     }
 
     /** @param  array<string, mixed>|null  $answer */
-    private function page(?array $answer = null, string $name = 'Asha Dairy'): string
+    private function page(?array $answer = null, string $name = 'Asha Dairy', Style $style = Style::Care): string
     {
         $content = $this->app->make(ContentTidy::class)->tidy($answer ?? DemoContent::answer(), DemoContent::spec());
 
-        return $this->app->make(DemoRenderer::class)->render($name, $content);
+        $design = new Design($style, Colour::parse('#0f766e'), Colour::parse('#f2a65a'), false, Trade::Food, SolutionKind::Office);
+
+        return $this->app->make(DemoRenderer::class)->render($name, $content, $design);
     }
 
     /** @return list<array<string, mixed>> */
     private function findings(string $html): array
     {
-        return array_map(fn (Finding $finding): array => $finding->toArray(), (new DemoChecker)->check($html, DemoContent::spec())->findings);
+        return array_map(fn (Finding $finding): array => $finding->toArray(), (new DemoChecker)->check($html, DemoContent::spec(), 'Asha Dairy')->findings);
     }
 }

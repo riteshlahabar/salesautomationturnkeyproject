@@ -6,6 +6,8 @@ return [
         'user_agent' => 'AutoSalesResearchBot/1.0',
         // At most 5: the AI is told about pages P1 to P5.
         'max_pages' => 5,
+        // Style files of the home page, read only to find its main colours.
+        'max_style_files' => 2,
         'max_bytes' => 1_500_000,
         'max_characters' => 12000,
         'max_redirects' => 4,

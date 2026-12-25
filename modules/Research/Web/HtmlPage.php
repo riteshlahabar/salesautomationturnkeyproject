@@ -59,6 +59,27 @@ class HtmlPage
         return $this->xpath->query('//meta[@name="viewport" or @name="Viewport"]')->length > 0;
     }
 
+    /** @return array{colour: string, css: string, sheets: list<string>} The page's own look; the sheets as they are written */
+    public function style(): array
+    {
+        $css = '';
+        $sheets = [];
+
+        foreach ($this->xpath->query('//style') as $style) {
+            $css .= $style->textContent."\n";
+        }
+
+        foreach ($this->xpath->query('//*[@style]') as $element) {
+            $css .= $element->nodeName.'{'.str_replace(['{', '}'], '', $element->getAttribute('style'))."}\n";
+        }
+
+        foreach ($this->xpath->query('//link[contains(concat(" ", translate(normalize-space(@rel), "STYLEH", "styleh"), " "), " stylesheet ")][@href]') as $link) {
+            $sheets[] = trim($link->getAttribute('href'));
+        }
+
+        return ['colour' => $this->xpath->evaluate('string(//meta[@name="theme-color"]/@content)'), 'css' => $css, 'sheets' => $sheets];
+    }
+
     /** A form with two or more fields; a search box has only one. */
     public function hasForm(): bool
     {

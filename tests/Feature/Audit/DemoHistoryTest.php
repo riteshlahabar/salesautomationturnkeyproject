@@ -35,9 +35,9 @@ class DemoHistoryTest extends DemoTestCase
 
         [$first, $second, $third] = DemoVersion::query()->orderBy('version')->get()->all();
         $this->assertStringContainsString('Only ₹500.', $this->app->make(DemoFiles::class)->read($first));
-        $this->assertMadeByAi($first, ['Demo' => ['demo', 'demo-v1']]);
-        $this->assertMadeByAi($second, ['Demo repair' => ['demo_repair', 'demo-repair-v1']]);
-        $this->assertMadeByAi($third, ['Demo' => ['demo', 'demo-v1']]);
+        $this->assertMadeByAi($first, ['Demo' => ['demo', 'demo-v2']]);
+        $this->assertMadeByAi($second, ['Demo repair' => ['demo_repair', 'demo-repair-v2']]);
+        $this->assertMadeByAi($third, ['Demo' => ['demo', 'demo-v2']]);
         $entry = AuditLog::query()->where('action', 'demo_started')->sole();
         $this->assertSame([$user->id, 2], [$entry->user_id, $entry->new_values['round']]);
     }
