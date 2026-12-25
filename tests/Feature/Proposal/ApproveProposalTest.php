@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Modules\Access\Menus\Menu;
 use Modules\Access\Models\User;
+use Modules\Dashboard\Services\CurrentWork;
 use Modules\IntentScore\Contracts\ProposalSource;
 use Modules\IntentScore\Exceptions\ProposalRefused;
 use Modules\IntentScore\Jobs\SendProposal;
@@ -82,6 +83,19 @@ class ApproveProposalTest extends ProposalTestCase
         $this->assertSame(['approved', 'sending_started'], array_column($this->audit(), 0));
         $this->assertRefused('not waiting for approval', fn () => $this->approve($version));
         Http::assertSentCount(1);
+    }
+
+    public function test_the_dashboard_counts_a_proposal_until_it_is_approved(): void
+    {
+        $version = $this->written();
+        $this->portalAnswers();
+        $waiting = fn (): int => collect(app(CurrentWork::class)->now()->waiting)->firstWhere('label', 'Proposals waiting for approval')->number;
+
+        $this->assertSame(1, $waiting());
+
+        $this->approve($version);
+
+        $this->assertSame(0, $waiting());
     }
 
     public function test_a_failed_check_stops_the_approval_and_says_why(): void
