@@ -7,11 +7,14 @@
 
 use Illuminate\Contracts\Console\Kernel;
 use Modules\Leads\Actions\ImportBusinesses;
+use Modules\Leads\Events\BusinessAdded;
 
 require __DIR__.'/../../../vendor/autoload.php';
 
 $app = require __DIR__.'/../../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
+// Research would open the website of each new business.
+$app->make('events')->forget(BusinessAdded::class);
 
 [, $startAt, $firstMobile, $count, $direction] = $argv;
 

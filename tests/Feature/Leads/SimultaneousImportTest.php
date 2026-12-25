@@ -7,12 +7,11 @@ use Illuminate\Support\Facades\DB;
 use Modules\Leads\Models\Business;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Process\Process;
-use Tests\TestCase;
 
 /**
  * Two real processes upload the same businesses at the same moment.
  */
-class SimultaneousImportTest extends TestCase
+class SimultaneousImportTest extends LeadsTestCase
 {
     use DatabaseTruncation;
 
