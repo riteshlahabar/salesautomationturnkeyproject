@@ -2,15 +2,15 @@
 
 A record of what people and the AI did.
 
-## Audit log (Phase 1, being built now)
-- [~] Audit table (DB-012)
-- [~] Read-only screen: time, user, action, record, old and new values, IP
-- [~] Login and access events (CORE-022)
+## Audit log (Phase 1, done)
+- [x] Audit table (DB-012)
+- [x] Read-only screen: time, user, action, record, old and new values, IP
+- [x] Login and access events (CORE-022)
 
 ## AI history (Phase 2)
-- [~] Each AI run: agent, model, prompt version (DB-011, GOV-001 to GOV-003)
-- [~] Tokens, cost and time taken (GOV-004, GOV-005)
-- [~] Status, failures and retries (GOV-006, GOV-007)
+- [x] Each AI run: agent, model, prompt version (DB-011, GOV-001 to GOV-003)
+- [x] Tokens, cost and time taken (GOV-004, GOV-005)
+- [x] Status, failures and retries (GOV-006, GOV-007)
 - [ ] Research evidence history (GOV-008)
 - [ ] Score changes (GOV-009)
 

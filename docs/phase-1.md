@@ -1,6 +1,6 @@
 # Phase 1: Base
 
-Status: built and tested, waiting for the browser check and merge.
+Status: done, tested and merged on 25/12/2026.
 
 ## Screens (Filament, `/admin`)
 | Screen | Fields |
