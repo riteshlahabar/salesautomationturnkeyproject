@@ -55,7 +55,7 @@ class WebsiteReader
             $this->limitations[] = 'The website shows almost no text without a browser, so little could be read.';
         }
 
-        return new WebsiteReading($pages, array_values(array_unique($this->limitations)), $this->colours->read($home, $deadline));
+        return new WebsiteReading($pages, array_values(array_unique($this->limitations)), $this->colours->read($home, $this->fetcher, $deadline));
     }
 
     /** @return list<string> Without http or https in front, https is tried first */

@@ -16,13 +16,13 @@ class WebsiteColourReader
 
     private const MAIN_FILES = '/style|main|theme|custom|global|app|site/i';
 
-    public function __construct(
-        private readonly PageFetcher $fetcher,
-        private readonly StyleColours $colours,
-    ) {}
+    public function __construct(private readonly StyleColours $colours) {}
 
-    /** @return list<string> Hex values, the most used first */
-    public function read(ReadPage $home, CarbonImmutable $deadline): array
+    /**
+     * @param  PageFetcher  $fetcher  The one that read the pages: it knows the robots.txt already
+     * @return list<string> Hex values, the most used first
+     */
+    public function read(ReadPage $home, PageFetcher $fetcher, CarbonImmutable $deadline): array
     {
         $css = $home->style->css;
 
@@ -30,7 +30,7 @@ class WebsiteColourReader
             Sleep::for(config('research.website.pause_seconds'))->seconds();
 
             try {
-                $css .= "\n".$this->fetcher->fetchStyle($address, $deadline)->body;
+                $css .= "\n".$fetcher->fetchStyle($address, $deadline)->body;
             } catch (PageNotRead) {
                 // Colours are only nice to have: without this file the page's own ones are used.
                 continue;
