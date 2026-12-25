@@ -20,6 +20,7 @@ use Tests\PanelTestCase;
 class MenuAccessTest extends PanelTestCase
 {
     private const array PATHS = [
+        'dashboard' => '/admin/dashboard',
         'businesses' => '/admin/businesses',
         'research' => '/admin/research',
         'users' => '/admin/users',
