@@ -23,7 +23,7 @@ class LeadImportRow extends Model implements Auditable
     /** @use HasFactory<LeadImportRowFactory> */
     use HasFactory, RecordsAudit;
 
-    protected $fillable = ['lead_import_batch_id', 'row_number', 'status', 'data', 'reasons', 'matched_business_id'];
+    protected $fillable = ['lead_import_batch_id', 'row_number', 'status', 'data', 'reasons', 'matched_business_id', 'matched_row_number'];
 
     /**
      * @return BelongsTo<LeadImportBatch, $this>

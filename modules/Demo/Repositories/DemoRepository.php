@@ -103,4 +103,10 @@ class DemoRepository
             ->orderByDesc('version')
             ->first();
     }
+
+    /** @return list<int> Ids of businesses with a demo that passed its test, in any version */
+    public function businessesWithPublishableOne(): array
+    {
+        return Demo::query()->whereRelation('versions', 'is_publishable', true)->distinct()->pluck('business_id')->all();
+    }
 }

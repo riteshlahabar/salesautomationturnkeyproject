@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /** One thing a visitor did. Texts come from the visitor's browser: always escape them on a screen. */
 class EngagementEvent extends Model
 {
+    public const string PAGE_OPENED = 'page_opened';
+
     public const string MEETING_BOOKED = 'meeting_booked';
 
     protected $table = 'intentscore_events';

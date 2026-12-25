@@ -10,6 +10,7 @@ use Modules\Ai\Exceptions\AiInvalidAnswer;
 use Modules\Ai\Exceptions\AiLimitReached;
 use Modules\Ai\Exceptions\AiUnavailable;
 use Modules\Leads\Actions\DeleteBusiness;
+use Modules\Leads\Enums\BusinessStatus;
 use Modules\Leads\Exceptions\BusinessInUse;
 use Modules\Research\Events\OpportunityQualified;
 use Modules\Solution\Actions\RunSolution;
@@ -33,6 +34,7 @@ class SolutionJobTest extends SolutionTestCase
 
         $this->assertSame([SolutionStatus::Ready, 1, $this->dossier->id], [$solution->status, $solution->version, $solution->dossier_id]);
         $this->assertNotNull($solution->announced_at);
+        $this->assertSame(BusinessStatus::SolutionReady, $this->business->refresh()->status);
         Event::assertDispatched(SolutionReady::class, fn (SolutionReady $event): bool => $event->solutionId === $solution->id);
     }
 
