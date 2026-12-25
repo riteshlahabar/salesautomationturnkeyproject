@@ -6,7 +6,7 @@ Updated: 25/12/2026. Details are in each module file.
 |---|---|---|---|
 | [access](modules/access.md) | 1 | done | - |
 | [catalogue](modules/catalogue.md) | 1 | done | enter the real services and components |
-| [audit](modules/audit.md) | 1, then 2-4 | log done | sales history |
+| [audit](modules/audit.md) | 1-4 | done | - |
 | [shared](modules/shared.md) | 1 | done | - |
 | [leads](modules/leads.md) | 2 | done | - |
 | [research](modules/research.md) | 2 | done | real API try, competitors |
