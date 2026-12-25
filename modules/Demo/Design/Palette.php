@@ -21,7 +21,9 @@ class Palette
         $white = Colour::parse('#ffffff');
         $page = $white->mix($brand, 3);
         $tint = $white->mix($brand, 10);
-        $deep = self::darken($brand->mix(Colour::parse('#101820'), 45), $white, 9);
+        // The dark bar and panel come from the darker of the two, with a stripe in the other.
+        [$dark, $light] = $brand->contrast($white) >= $accent->contrast($white) ? [$brand, $accent] : [$accent, $brand];
+        $deep = self::darken($dark->mix(Colour::parse('#101820'), 45), $white, 9);
 
         return array_map(fn (Colour $colour): string => $colour->hex(), [
             'brand' => $brand,
@@ -33,6 +35,7 @@ class Palette
             'tint' => $tint,
             'deep' => $deep,
             'on-deep' => $white,
+            'stripe' => $light,
             'accent' => $accent,
             'on-accent' => self::textOn($accent),
         ]);

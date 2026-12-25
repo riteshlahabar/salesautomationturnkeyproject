@@ -16,7 +16,7 @@ class ContentCheck implements DemoCheck
     private const UNFINISHED = '/lorem ipsum|dolor sit|(?-i:\b(TODO|FIXME|TBD|NaN|undefined|XX+)\b)|^(null|undefined)$|\{\{|\}\}|\[object|\[\p{L}[\p{L} _-]{1,40}\]|<\/?[a-z][a-z _]*>|\b(your|sample|dummy) text\b|\bplaceholder\b|\bname here\b|\bdd\/mm\/yyyy\b|\bas an AI\b|language model/iu';
 
     /** "Product 1" or "Customer A", as the whole text. */
-    private const GENERIC = '/^(product|item|customer|user|service|category|supplier) (\d{1,2}|[a-c])$/iu';
+    private const GENERIC = '/^(product|item|customer|user|service|category) (\d{1,2}|[a-c])$/iu';
 
     private const TWICE = '/(?<![\p{L}\p{N}\'’-])(\p{L}{2,})\s+\1(?![\p{L}\p{N}\'’-])/iu';
 

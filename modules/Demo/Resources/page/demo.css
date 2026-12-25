@@ -99,5 +99,8 @@ nav.open{display:block}
 .figure strong{font-size:21px}
 .tools .field{max-width:none}
 input,select,textarea,button{min-height:44px}
+input,select,textarea{font-size:16px}
+.brand{font-size:16px}
+.brand strong{-webkit-line-clamp:3}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

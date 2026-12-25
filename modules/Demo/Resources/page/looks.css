@@ -8,7 +8,7 @@
 .bar-solid .mark{background:var(--on-brand);color:var(--brand)}
 .bar-light .top{background:#fff;border-bottom:3px solid var(--accent)}
 .bar-light .mark{background:var(--brand);color:var(--on-brand)}
-.bar-deep .top{background:var(--deep);color:var(--on-deep);border-bottom:3px solid var(--accent)}
+.bar-deep .top{background:var(--deep);color:var(--on-deep);border-bottom:3px solid var(--stripe)}
 .bar-deep .mark{background:var(--accent);color:var(--on-accent)}
 /* Storefront */
 .style-storefront .hero{border-radius:var(--radius);border-bottom:6px solid var(--accent);background:var(--brand);color:var(--on-brand);padding:clamp(22px,5vw,52px) clamp(18px,4vw,44px)}
@@ -21,7 +21,7 @@
 .style-studio .hero .intro{font-size:clamp(16px,2vw,18px)}
 .style-studio .hero::after{content:"";width:72px;height:3px;margin-top:10px;background:var(--brand-line)}
 .style-studio .figure{border-top:2px solid var(--brand-line);border-left:0;background:#fff;padding:12px 2px}
-.style-studio .figure strong{font-size:30px}
+.style-studio .figure strong{font-size:clamp(22px,3vw,30px)}
 .style-studio th,.style-care th{border-bottom:2px solid var(--brand-line);background:var(--tint);color:var(--brand-text)}
 .style-studio .steps li::before{border-radius:var(--radius-small)}
 /* Care */
@@ -37,7 +37,7 @@
 .style-workshop .hero{border-bottom:4px solid var(--brand-line);background:var(--tint);padding:clamp(16px,3vw,26px)}
 .style-workshop .hero h1{font-size:clamp(22px,3vw,30px)}
 .style-workshop .hero .intro{color:#1f2933}
-.style-workshop .figure{background:var(--deep);color:var(--on-deep)}
+.style-workshop .figure{border-left-color:var(--stripe);background:var(--deep);color:var(--on-deep)}
 .style-workshop .figure span{color:inherit}
 .style-workshop #start .card{border-left:4px solid var(--brand-line)}
 .style-workshop .steps li::before{border-radius:var(--radius-small)}
@@ -60,6 +60,6 @@
 .style-office .links{top:60px;gap:2px;padding:14px 10px}
 .style-office nav button{border-left:4px solid transparent}
 .style-office nav button:hover{border-left-color:currentColor;background:transparent}
-.style-office nav button[aria-current="page"]{border-left-color:var(--accent);background:#fff;color:var(--brand-text)}
+.style-office nav button[aria-current="page"]{border-left-color:var(--stripe);background:#fff;color:var(--brand-text)}
 .style-office main{max-width:1240px;padding:20px 24px}
 }
