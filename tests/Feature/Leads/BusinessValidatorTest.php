@@ -9,9 +9,8 @@ use Modules\Leads\Support\BusinessInput;
 use Modules\Leads\Validation\BusinessRules;
 use Modules\Leads\Validation\BusinessValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Tests\TestCase;
 
-class BusinessValidatorTest extends TestCase
+class BusinessValidatorTest extends LeadsTestCase
 {
     private const array GOOD = [
         'business_name' => 'Ganesh Traders', 'mobile' => '+91 98765 43210', 'city_village' => 'Pune',
