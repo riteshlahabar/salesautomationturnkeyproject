@@ -9,7 +9,10 @@
     .dash-actions { display: grid; gap: 0.75rem; list-style: decimal; padding-inline-start: 1.5rem; }
     .dash-facts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
     .dash-facts strong, .dash-number { font-variant-numeric: tabular-nums; }
-    .dash-tabs { overflow-x: auto; margin-bottom: 1rem; }
+    .dash-tabs { overflow-x: auto; }
+    .dash-part { display: grid; gap: 0.75rem; align-content: start; min-width: 0; }
+    .dash-part h3 { font-size: 0.875rem; font-weight: 600; }
+    .dash-total { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
     .dash-bars { display: grid; gap: 0.75rem; font-size: 0.875rem; }
     .dash-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; align-items: center; }
     .dash-bar > .dash-track { grid-column: 1 / -1; grid-row: 2; }

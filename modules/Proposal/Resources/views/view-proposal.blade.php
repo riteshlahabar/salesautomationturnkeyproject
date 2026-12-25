@@ -45,6 +45,10 @@
         @endif
     </x-filament::section>
 
+    @if ($proposal->result)
+        @include('proposal::parts.result', ['result' => $proposal->result])
+    @endif
+
     @if ($checks !== [])
         @include('proposal::parts.checks')
     @endif

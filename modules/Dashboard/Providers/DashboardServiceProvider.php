@@ -10,6 +10,11 @@ use Modules\IntentScore\Events\MeetingBooked;
 
 class DashboardServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../config/dashboard.php', 'dashboard');
+    }
+
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');

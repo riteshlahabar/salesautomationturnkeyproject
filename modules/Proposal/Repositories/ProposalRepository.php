@@ -39,6 +39,20 @@ class ProposalRepository implements ProposalBusinesses
             : throw new ActionRefused('There is a newer version of this proposal. Look at it first.');
     }
 
+    /**
+     * For the result of a proposal. Call it inside a transaction.
+     *
+     * @throws ActionRefused
+     */
+    public function lockSent(int $proposalId): Proposal
+    {
+        $proposal = Proposal::query()->lockForUpdate()->findOrFail($proposalId);
+
+        return $proposal->isSent()
+            ? $proposal
+            : throw new ActionRefused('This proposal was not sent yet, so it cannot be won or lost.');
+    }
+
     public function version(int $proposalId, int $version): ?ProposalVersion
     {
         return ProposalVersion::query()->where('proposal_id', $proposalId)->where('version', $version)->first();

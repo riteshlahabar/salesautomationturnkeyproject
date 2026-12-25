@@ -21,11 +21,11 @@ class DashboardAccessTest extends DashboardTestCase
 {
     /** Words that only belong to one area. */
     private const array WORDS = [
-        'businesses' => ['Businesses added', 'Rows uploaded', 'Uploaded rows to review', '/admin/businesses', '/admin/uploads'],
-        'research' => ['Researched', 'Qualified', 'Research failed', 'Best Prospect', '/admin/research'],
-        'solutions' => ['Solution ready', 'Solutions that need a decision', 'Stuck Solution'],
+        'businesses' => ['Businesses added', 'Rows uploaded', 'Uploaded rows to review', '/admin/businesses', '/admin/uploads', 'Businesses by type'],
+        'research' => ['Researched', 'Qualified', 'Research failed', 'Best Prospect', '/admin/research', 'Best opportunities', 'Businesses by score', 'Businesses by kind of opportunity'],
+        'solutions' => ['Solution ready', 'Solutions that need a decision', 'Stuck Solution', 'Estimated value by solution'],
         'demos' => ['Demo ready', 'Demos blocked by their test', 'Stuck Demo'],
-        'proposals' => ['Proposal sent', 'High interest', 'Meeting booked', 'Asha Patil', '+919876543210', 'TK-7', 'Latest visits', 'Alerts', '/admin/engagement'],
+        'proposals' => ['Proposal made', "Today's target", 'First-time proposal value', 'Won and lost', 'Deal value', 'Proposal sent', 'High interest', 'Meeting booked', 'Asha Patil', '+919876543210', 'TK-7', 'Latest visits', 'Alerts', '/admin/engagement'],
         'ai_spending' => ['AI spending this month', '$9.50', 'monthly AI limit'],
     ];
 

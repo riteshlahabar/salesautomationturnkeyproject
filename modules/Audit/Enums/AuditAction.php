@@ -23,6 +23,7 @@ enum AuditAction: string implements HasLabel
     case Approved = 'approved';
     case SentBack = 'sent_back';
     case SendingStarted = 'sending_started';
+    case ResultRecorded = 'result_recorded';
 
     public function getLabel(): string
     {

@@ -21,6 +21,12 @@ class ProposalPolicy extends MenuPolicy
         return $this->viewAny($user);
     }
 
+    /** Won or lost. */
+    public function recordResult(HasMenus $user): bool
+    {
+        return $this->viewAny($user);
+    }
+
     public function create(HasMenus $user): bool
     {
         return false;
