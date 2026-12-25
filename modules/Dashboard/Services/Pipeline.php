@@ -40,6 +40,7 @@ class Pipeline
         }
 
         if ($this->access->allows(Area::Proposals)) {
+            $steps[] = $this->step('Proposal made', $this->numbers->proposalsMade($from), Area::Proposals);
             $steps[] = $this->step('Proposal sent', $this->numbers->proposalsSent($from), Area::Proposals);
             $steps[] = $this->step('Proposal opened', $this->numbers->proposalsOpened($from), Area::Proposals);
             $steps[] = $this->step('High interest', $this->numbers->highInterest($from), Area::Proposals);
