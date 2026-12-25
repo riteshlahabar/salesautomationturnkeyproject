@@ -17,7 +17,7 @@ class BusinessSheet extends SheetExport
 
     public function columns(): array
     {
-        return [...BusinessFields::LABELS, 'is_active' => 'Active'];
+        return ['code' => 'Business ID', ...BusinessFields::LABELS, 'status' => 'Status', 'is_active' => 'Active'];
     }
 
     /**
@@ -26,7 +26,9 @@ class BusinessSheet extends SheetExport
     public function row(Model $record): array
     {
         return [
+            'code' => $record->code,
             ...array_map(strval(...), $record->only(BusinessFields::keys())),
+            'status' => $record->status->getLabel(),
             'is_active' => YesNo::text($record->is_active),
         ];
     }

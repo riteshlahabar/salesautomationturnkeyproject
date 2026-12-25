@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Modules\Leads\Data\BusinessFilter;
 use Modules\Leads\Data\ListOptions;
 use Modules\Leads\Models\Business;
+use Modules\Leads\Support\BusinessCode;
 
 class BusinessRepository
 {
@@ -52,7 +53,12 @@ class BusinessRepository
         }
 
         if (filled($filter->search)) {
-            $query->whereAny(self::SEARCHED, 'ilike', $this->containing(trim($filter->search)));
+            $search = trim($filter->search);
+            $id = BusinessCode::idIn($search);
+
+            $query->where(fn (Builder $query) => $query
+                ->whereAny(self::SEARCHED, 'ilike', $this->containing($search))
+                ->when($id !== null, fn (Builder $query) => $query->orWhere('id', $id)));
         }
 
         return $query->when($filter->isActive !== null, fn (Builder $query) => $query->where('is_active', $filter->isActive));

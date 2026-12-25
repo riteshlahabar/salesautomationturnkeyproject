@@ -77,4 +77,15 @@ class DossierRepository
         $dossier->limitations = array_values(array_unique([...$dossier->limitations, ...$limitations]));
         $dossier->save();
     }
+
+    /** @return list<int> Ids of businesses with a finished research that had this result, in any version */
+    public function researchedBusinesses(bool $isQualified): array
+    {
+        return ResearchDossier::query()
+            ->whereNotNull('completed_at')
+            ->whereRelation('score', 'is_qualified', $isQualified)
+            ->distinct()
+            ->pluck('business_id')
+            ->all();
+    }
 }
