@@ -100,6 +100,7 @@ class UploadScreenTest extends LeadsScreenTestCase
         $this->assertDatabaseCount('businesses', 0);
         Queue::assertPushed(fn (ReadUploadedBusinesses $job): bool => Storage::disk('local')->exists($job->path)
             && $job->timeout < config('queue.connections.database.retry_after'));
+        Queue::assertPushedOn('uploads', ReadUploadedBusinesses::class);
         $this->assertCount(1, Storage::disk('local')->allFiles());
     }
 

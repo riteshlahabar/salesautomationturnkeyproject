@@ -4,7 +4,9 @@ namespace Tests\Feature\Research;
 
 use Illuminate\Support\Facades\Event;
 use LogicException;
+use Modules\Leads\Enums\BusinessStatus;
 use Modules\Leads\Events\BusinessAdded;
+use Modules\Leads\Models\Business;
 use Modules\Research\Enums\Confidence;
 use Modules\Research\Enums\ScoreCategory;
 use Modules\Research\Events\OpportunityQualified;
@@ -43,6 +45,7 @@ class ScoreTest extends ResearchTestCase
 
         $this->assertSame([61, $isQualified], [$score->total, $score->is_qualified]);
         Event::assertDispatchedTimes(OpportunityQualified::class, $isQualified ? 1 : 0);
+        $this->assertSame($isQualified ? BusinessStatus::Qualified : BusinessStatus::NotQualified, Business::query()->sole()->status);
 
         if ($isQualified) {
             Event::assertDispatched(OpportunityQualified::class, fn (OpportunityQualified $event): bool => $event->businessId === $this->dossier()->business_id);
