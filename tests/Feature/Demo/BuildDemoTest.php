@@ -17,6 +17,7 @@ use Modules\Demo\Models\Demo;
 use Modules\Demo\Models\DemoTest;
 use Modules\Demo\Models\DemoVersion;
 use Modules\Demo\Services\PublishableDemos;
+use Modules\Leads\Enums\BusinessStatus;
 use RuntimeException;
 
 class BuildDemoTest extends DemoTestCase
@@ -34,6 +35,7 @@ class BuildDemoTest extends DemoTestCase
         $this->assertSame([1, 0, true], [$version->version, $version->repair_attempt, $version->is_publishable]);
         $this->assertSame([0, 0, true], [$test->critical_count, $test->warning_count, $test->is_publishable]);
         Storage::disk('local')->assertExists($version->file_path);
+        $this->assertSame(BusinessStatus::DemoReady, $this->business->refresh()->status);
     }
 
     public function test_the_same_event_again_makes_and_pays_for_nothing(): void
@@ -132,6 +134,7 @@ class BuildDemoTest extends DemoTestCase
         $this->ai->willAnswer('demo', [...DemoContent::answer(), 'welcome' => 'The price is good.'])->willAnswer('demo', DemoContent::answer());
         $this->solutionIsReady();
         $this->assertSame(DemoStatus::Blocked, $this->demo()->status);
+        $this->assertSame(BusinessStatus::Added, $this->business->refresh()->status);
 
         $this->app->make(StartDemo::class)->handle(self::SOLUTION, newRound: true);
 

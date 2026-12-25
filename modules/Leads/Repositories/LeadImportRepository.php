@@ -41,6 +41,26 @@ class LeadImportRepository
     }
 
     /**
+     * Gives later rows of the same file, that matched this row while it waited for review, its business.
+     * A row that was marked as duplicate passes it on to the rows that matched it.
+     */
+    public function linkRowsLike(LeadImportRow $row, int $businessId): void
+    {
+        $numbers = [$row->row_number];
+
+        while ($numbers !== []) {
+            $ids = LeadImportRow::query()
+                ->where('lead_import_batch_id', $row->lead_import_batch_id)
+                ->whereIn('matched_row_number', $numbers)
+                ->whereNull('matched_business_id')
+                ->pluck('id');
+
+            LeadImportRow::query()->whereKey($ids)->update(['matched_business_id' => $businessId]);
+            $numbers = LeadImportRow::query()->whereKey($ids)->where('status', ImportRowStatus::Duplicate)->pluck('row_number')->all();
+        }
+    }
+
+    /**
      * Rows of one upload, or of all uploads.
      *
      * @return LengthAwarePaginator<int, LeadImportRow>

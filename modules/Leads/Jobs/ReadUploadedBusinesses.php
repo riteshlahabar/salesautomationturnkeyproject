@@ -17,6 +17,9 @@ class ReadUploadedBusinesses implements ShouldQueue
 {
     use Queueable;
 
+    /** A queue of its own, so an upload does not wait behind long research. The worker needs --queue=uploads,default. */
+    public const string QUEUE = 'uploads';
+
     public int $tries = 1;
 
     public int $timeout = 900;
@@ -26,7 +29,9 @@ class ReadUploadedBusinesses implements ShouldQueue
     public function __construct(
         public readonly int $batchId,
         public readonly string $path,
-    ) {}
+    ) {
+        $this->onQueue(self::QUEUE);
+    }
 
     public function handle(ReadUpload $upload): void
     {

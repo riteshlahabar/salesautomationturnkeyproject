@@ -6,6 +6,8 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
 use Modules\IntentScore\Console\PullEngagementCommand;
 use Modules\IntentScore\Services\PortalSettings;
+use Modules\IntentScore\Support\ProposalSteps;
+use Modules\Leads\Contracts\BusinessStepSource;
 
 class IntentScoreServiceProvider extends ServiceProvider
 {
@@ -15,6 +17,7 @@ class IntentScoreServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/intentscore.php', 'intentscore');
+        $this->app->tag([ProposalSteps::class], BusinessStepSource::class);
     }
 
     public function boot(): void

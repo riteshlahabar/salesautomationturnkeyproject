@@ -32,8 +32,11 @@ class AcceptReviewRow
     {
         $business = $this->lock->run(function () use ($row): Business {
             $current = $this->desk->open($row);
-            $business = $this->writer->save(new Business, $current->data);
-            $this->desk->close($current, ImportRowStatus::Added);
+            $business = $this->writer->save((new Business)->forceFill([
+                'source_upload_id' => $current->lead_import_batch_id,
+                'source_row_number' => $current->row_number,
+            ]), $current->data);
+            $this->desk->close($current, ImportRowStatus::Added, $business->id);
 
             return $business;
         });

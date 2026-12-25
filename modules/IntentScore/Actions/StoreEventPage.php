@@ -6,9 +6,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Modules\IntentScore\Data\EventPage;
 use Modules\IntentScore\Data\PortalEvent;
+use Modules\IntentScore\Models\EngagementEvent;
 use Modules\IntentScore\Models\SentProposal;
 use Modules\IntentScore\Repositories\EngagementEventRepository;
 use Modules\IntentScore\Repositories\SentProposalRepository;
+use Modules\Leads\Enums\BusinessStatus;
 
 /** Saves a page of events together with the cursor: both are kept, or neither. */
 class StoreEventPage
@@ -16,6 +18,7 @@ class StoreEventPage
     public function __construct(
         private readonly EngagementEventRepository $events,
         private readonly SentProposalRepository $proposals,
+        private readonly ReportProposalStep $step,
     ) {}
 
     /**
@@ -34,10 +37,24 @@ class StoreEventPage
             }
 
             $count = 0;
+            $opened = [];
 
             foreach ($page->events as $event) {
                 $proposal = $proposals->get($event->externalId);
-                $count += $proposal !== null && $this->save($event, $proposal) ? 1 : 0;
+
+                if ($proposal === null || ! $this->save($event, $proposal)) {
+                    continue;
+                }
+
+                $count++;
+
+                if ($event->type === EngagementEvent::PAGE_OPENED) {
+                    $opened[$proposal->proposal_id] = $proposal->proposal_id;
+                }
+            }
+
+            foreach ($opened as $proposalId) {
+                $this->step->handle($proposalId, BusinessStatus::ProposalOpened);
             }
 
             $feed->update(['cursor' => $page->nextAfter]);

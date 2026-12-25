@@ -1,12 +1,13 @@
 # How the modules connect
 
-Modules talk only through these. Do not change one without updating this file.
+Modules talk only through these. Update this file with each change.
 
 | Owner | Contract | Used by |
 |---|---|---|
 | Leads | `businesses` table, `Business` model | Research, Pricing, Proposal |
 | Leads | event `BusinessAdded` (after commit) | Research |
 | Leads | `BusinessRowAction`: a module adds a button to each business row | all |
+| Leads | `ReportBusinessStep::handle(businessId, BusinessStatus)`: a step is reached, never back | all |
 | Leads | `BusinessUsage`: a module blocks the delete of a business it uses | all |
 | Ai | `AiClient::structured()`, monthly limit, usage log | Research, Pricing, Demo, Proposal |
 | Research | event `OpportunityQualified` with business id | Pricing |

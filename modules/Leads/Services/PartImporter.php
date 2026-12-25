@@ -29,7 +29,7 @@ class PartImporter
         $new = $this->with($decisions, ImportRowStatus::Added);
 
         // Later rows of this part may match a new one, so the ids are needed first.
-        $addedRows = $this->store->addBusinesses($new);
+        $addedRows = $this->store->addBusinesses($batch, $new);
 
         $this->store->keepRows($batch, array_values(array_filter(
             $decisions,

@@ -6,7 +6,9 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Modules\Demo\Filament\DemoRowAction;
 use Modules\Demo\Listeners\StartDemoOfReadySolution;
+use Modules\Demo\Support\DemoSteps;
 use Modules\Leads\Contracts\BusinessRowAction;
+use Modules\Leads\Contracts\BusinessStepSource;
 use Modules\Solution\Events\SolutionReady;
 
 class DemoServiceProvider extends ServiceProvider
@@ -15,6 +17,7 @@ class DemoServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/demo.php', 'demo');
         $this->app->tag([DemoRowAction::class], BusinessRowAction::class);
+        $this->app->tag([DemoSteps::class], BusinessStepSource::class);
     }
 
     public function boot(): void

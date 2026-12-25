@@ -1,14 +1,14 @@
 # Which agent is doing which work
 
-Checked: 25/12/2026 02:34 PM. "Written" is not counted as done until it is tested and merged.
+Checked: 25/12/2026 02:47 PM. "Written" is not counted as done until it is tested and merged.
 
 ## Running now
 Folders: `.claude/worktrees/<name>`, branches: `build/<name>`.
 
 | Agent | Name | Work |
 |---|---|---|
-| Lead ids and status | `lead-status` | [leads](modules/leads.md): DB-013, DB-017, DB-026, uploads queue |
 | Sales results | `sales-results` | [dashboard](modules/dashboard.md): proposal values, daily target, won/lost, timeline |
+| Full flow test | `full-flow` | [dashboard](modules/dashboard.md): PILOT-001 to PILOT-017, with a fake AI and portal |
 | Audit history | `audit-history` | [audit](modules/audit.md): GOV-008 to GOV-015, GOV-019 |
 | Deployment files | `deployment` | [deployment](modules/deployment.md): scripts, backup, health check, steps |
 
@@ -30,6 +30,7 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Demo screens | merged and pushed |
 | Dashboard | merged and pushed |
 | Proposal, approval, sending | merged and pushed |
+| Lead ids and status | merged and pushed |
 
 ## Next
 Test everything together, then [deployment](modules/deployment.md) and the pilot.
