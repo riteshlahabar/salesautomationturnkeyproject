@@ -1,9 +1,23 @@
 <?php
 
 use App\Providers\AppServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
+use Modules\Access\Providers\AccessServiceProvider;
+use Modules\Ai\Providers\AiServiceProvider;
+use Modules\Audit\Providers\AuditServiceProvider;
+use Modules\Catalogue\Providers\CatalogueServiceProvider;
 use Modules\Leads\Providers\LeadsServiceProvider;
+use Modules\Research\Providers\ResearchServiceProvider;
+use Modules\Shared\Providers\SharedServiceProvider;
 
 return [
     AppServiceProvider::class,
+    SharedServiceProvider::class,
+    AuditServiceProvider::class,
+    AccessServiceProvider::class,
+    CatalogueServiceProvider::class,
+    AiServiceProvider::class,
     LeadsServiceProvider::class,
+    ResearchServiceProvider::class,
+    AdminPanelProvider::class,
 ];

@@ -6,9 +6,8 @@ use Generator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Modules\Leads\Actions\ImportBusinesses;
-use Tests\TestCase;
 
-class LargeImportTest extends TestCase
+class LargeImportTest extends LeadsTestCase
 {
     use BuildsSheets, RefreshDatabase;
 

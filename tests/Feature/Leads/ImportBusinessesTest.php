@@ -15,9 +15,8 @@ use Modules\Leads\Models\LeadImportBatch;
 use Modules\Leads\Models\LeadImportRow;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
-use Tests\TestCase;
 
-class ImportBusinessesTest extends TestCase
+class ImportBusinessesTest extends LeadsTestCase
 {
     use BuildsSheets, RefreshDatabase;
 
