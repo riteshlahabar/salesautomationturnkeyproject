@@ -10,6 +10,7 @@ use Modules\Proposal\Filament\Resources\Proposals\ProposalResource;
 use Modules\Proposal\Models\Proposal;
 use Modules\Proposal\Models\ProposalVersion;
 use Modules\Proposal\Repositories\ProposalRepository;
+use Modules\Proposal\Services\BlockedDemo;
 use Modules\Proposal\Services\Freshness;
 use Modules\Proposal\Services\ProposalChecker;
 use Modules\Proposal\Services\ProposalStates;
@@ -64,6 +65,7 @@ class ViewProposal extends Page
             'state' => $state,
             'change' => $state->isBeforeSending() ? app(Freshness::class)->problem($version) : null,
             'checks' => $state->isBeforeSending() ? app(ProposalChecker::class)->run($version) : [],
+            'demoWarning' => app(BlockedDemo::class)->warning($version),
             'sending' => app(ProposalStates::class)->sending($version),
             'content' => $version->writtenContent(),
             'claims' => app(ProposalRepository::class)->claims($version->solution_id),
@@ -83,7 +85,7 @@ class ViewProposal extends Page
     private function version(): ProposalVersion
     {
         return $this->version ??= ProposalVersion::query()
-            ->with(['proposal.business', 'proposal.latestVersion', 'proposal.sent.versions', 'decider'])
+            ->with(['proposal.business', 'proposal.latestVersion', 'proposal.sent.versions', 'decider', 'demoVersion.demo'])
             ->findOrFail($this->versionId);
     }
 

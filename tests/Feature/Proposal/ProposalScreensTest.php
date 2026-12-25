@@ -7,6 +7,7 @@ use Livewire\Livewire;
 use Modules\Access\Menus\Menu;
 use Modules\Access\Models\User;
 use Modules\Ai\Exceptions\AiLimitReached;
+use Modules\Demo\Actions\StartDemo;
 use Modules\IntentScore\Jobs\SendProposal;
 use Modules\Leads\Models\Business;
 use Modules\Proposal\Enums\VersionStatus;
@@ -16,6 +17,7 @@ use Modules\Proposal\Filament\Resources\Proposals\Pages\ViewProposal;
 use Modules\Proposal\Models\Proposal;
 use Modules\Proposal\Models\ProposalVersion;
 use Modules\Shared\Support\Money;
+use Tests\Feature\Demo\DemoContent;
 
 class ProposalScreensTest extends ProposalTestCase
 {
@@ -87,6 +89,24 @@ class ProposalScreensTest extends ProposalTestCase
         $page->assertSee('This is not the newest version.')->assertActionHidden('approve');
         $this->get("/admin/proposals/{$version->proposal_id}/versions/1")->assertOk()->assertSee('Replaced')->assertSee('Open version 2');
         $this->get("/admin/proposals/{$version->proposal_id}/versions/9")->assertNotFound();
+    }
+
+    public function test_the_approver_sees_the_demo_version_and_that_a_newer_one_was_blocked(): void
+    {
+        $version = $this->written();
+        $this->signInWith(Menu::Proposals);
+        $this->get("/admin/proposals/{$version->proposal_id}")->assertSee('Demo version 1')->assertDontSee('was blocked');
+
+        config(['demo.max_repairs' => 0]);
+        $this->ai->willAnswer('demo', [...DemoContent::answer(), 'welcome' => 'The price is good.']);
+        app(StartDemo::class)->handle($version->solution_id, newRound: true);
+
+        $warning = 'A newer demo, version 2, was blocked by its test. This proposal uses the older demo version 1.';
+        Livewire::test(ViewProposal::class, ['record' => $version->proposal_id])
+            ->assertSee($warning)
+            ->mountAction('approve')
+            ->assertMountedActionModalSee(['and demo version 1', $warning]);
+        $this->assertSame(1, $this->newest()->version);
     }
 
     public function test_sending_back_with_a_reason(): void

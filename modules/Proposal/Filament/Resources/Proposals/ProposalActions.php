@@ -17,6 +17,7 @@ use Modules\Proposal\Actions\SendBackProposal;
 use Modules\Proposal\Enums\ProposalState;
 use Modules\Proposal\Enums\VersionStatus;
 use Modules\Proposal\Models\ProposalVersion;
+use Modules\Proposal\Services\BlockedDemo;
 use Modules\Shared\Exceptions\ActionRefused;
 use Modules\Shared\Support\Money;
 
@@ -39,8 +40,9 @@ class ProposalActions
                 ->authorize(fn (): bool => Gate::allows('approve', $version()))
                 ->visible(fn (): bool => $version()->status === VersionStatus::Waiting && $state() !== ProposalState::Replaced)
                 ->requiresConfirmation()
-                ->modalDescription(fn (): string => "Version {$version()->version} with the price ".Money::format($version()->essentials_price_paise)
-                    .' goes to the IntentScore portal, exactly as shown on this page. Its private link then opens this version.')
+                ->modalDescription(fn (): string => trim("Version {$version()->version} with the price ".Money::format($version()->essentials_price_paise)
+                    ." and demo version {$version()->demoVersion->version} goes to the IntentScore portal, exactly as shown on this page. "
+                    .app(BlockedDemo::class)->warning($version())))
                 ->action(self::orRefuse(function () use ($version): void {
                     app(ApproveProposal::class)->handle(Filament::auth()->user(), $version()->id);
                     self::say('Approved. The proposal is being sent to the portal.');

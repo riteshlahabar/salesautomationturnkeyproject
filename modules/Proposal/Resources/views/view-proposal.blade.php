@@ -33,6 +33,9 @@
             @if ($state === ProposalState::SendingFailed)
                 <p class="proposal-problem"><strong>Why sending failed:</strong> {{ $proposal->sent->failure_reason }}</p>
             @endif
+            @if ($demoWarning)
+                <p class="proposal-problem"><strong>Check the demo:</strong> {{ $demoWarning }}</p>
+            @endif
             @if ($sending)
                 <p>Sent on {{ DisplayTime::format($sending->sent_at) }}.</p>
             @endif
@@ -52,7 +55,7 @@
         @include('proposal::parts.evidence')
     @endif
 
-    <x-filament::section heading="Demo in the proposal">
+    <x-filament::section heading="Demo in the proposal" :description="'Demo version '.$version->demoVersion->version">
         <iframe class="proposal-demo" src="{{ route('proposals.demo', $version) }}" title="Demo" loading="lazy" sandbox="allow-scripts"></iframe>
         <p class="proposal-text"><a href="{{ route('proposals.demo', $version) }}" target="_blank" rel="noopener noreferrer">Open the demo in its own tab</a></p>
     </x-filament::section>
