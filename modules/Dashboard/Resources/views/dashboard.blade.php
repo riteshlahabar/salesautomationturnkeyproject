@@ -5,9 +5,16 @@
     <div class="dash-stack" wire:poll.60s>
         @include('dashboard::parts.briefing')
 
+        @if ($value) @include('dashboard::parts.target') @endif
+
         @if ($alerts) @include('dashboard::parts.alerts') @endif
 
-        @if ($steps !== []) @include('dashboard::parts.pipeline') @endif
+        @if ($steps !== [])
+            @include('dashboard::parts.period')
+            @include('dashboard::parts.pipeline')
+        @endif
+        @if ($value) @include('dashboard::parts.value') @endif
+        @if ($results) @include('dashboard::parts.results') @endif
 
         <div class="dash-grid">
             @if ($work->waiting !== [])
@@ -24,5 +31,7 @@
             @if ($visits) @include('dashboard::parts.visits') @endif
             @if ($ai) @include('dashboard::parts.ai') @endif
         </div>
+
+        @unless ($opportunities->isHidden()) @include('dashboard::parts.opportunities') @endunless
     </div>
 </x-filament-panels::page>

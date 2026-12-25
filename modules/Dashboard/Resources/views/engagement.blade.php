@@ -3,6 +3,7 @@
 <x-filament-panels::page>
     @include('dashboard::parts.style')
     @include('dashboard::parts.summary')
+    @include('dashboard::parts.timeline')
 
     <x-filament::section heading="Time per section">
         @if ($sections === [])

@@ -10,6 +10,7 @@ use Modules\IntentScore\Models\EngagementEvent;
 use Modules\IntentScore\Models\SentProposal;
 use Modules\Leads\Models\Business;
 use Modules\Leads\Models\LeadImportBatch;
+use Modules\Proposal\Models\Proposal;
 use Modules\Research\Models\ResearchDossier;
 use Modules\Solution\Enums\SolutionStatus;
 use Modules\Solution\Models\Solution;
@@ -62,6 +63,15 @@ class PipelineRepository
                 ->where('demo_tests.created_at', '>=', $from))
             ->distinct()
             ->count('business_id');
+    }
+
+    /** Counts when the first version was started, once its texts are written. */
+    public function proposalsMade(DateTimeInterface $from): int
+    {
+        return Proposal::query()
+            ->where('created_at', '>=', $from)
+            ->whereHas('versions', fn (Builder $versions) => $versions->whereNotNull('content'))
+            ->count();
     }
 
     /** First sendings only: a new version of a proposal is not a new proposal. */

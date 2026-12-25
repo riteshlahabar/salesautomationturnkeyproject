@@ -1,0 +1,30 @@
+# The queue worker of __NAME__. Goes to /etc/systemd/system/__NAME__-worker.service
+[Unit]
+Description=Queue worker of __NAME__
+After=network-online.target postgresql.service
+Wants=network-online.target
+# Never give up, for example while the database restarts.
+StartLimitIntervalSec=0
+
+[Service]
+User=__USER__
+WorkingDirectory=__APP_DIR__
+# "uploads" first, so an Excel file does not wait behind research that has not started yet.
+# --timeout is the longest job (1800) and shorter than DB_QUEUE_RETRY_AFTER (1860).
+ExecStart=/usr/bin/php__PHP__ __APP_DIR__/artisan queue:work database --queue=uploads,default --sleep=3 --timeout=1800 --memory=256 --max-time=3600
+Restart=always
+RestartSec=5
+# A stop waits until the running job is done, because its AI calls are paid.
+KillMode=mixed
+TimeoutStopSec=1860
+# The other projects on this server come first.
+MemoryMax=768M
+Nice=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=__APP_DIR__/storage __APP_DIR__/bootstrap/cache
+
+[Install]
+WantedBy=multi-user.target

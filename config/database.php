@@ -95,7 +95,7 @@ return [
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
-            // Query values can be password hashes and tokens, so they stay out of error messages and logs.
+            // Query values can be names, mobile numbers, password hashes and tokens, so they stay out of error messages and logs.
             'mask_bindings_in_exception_messages' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),

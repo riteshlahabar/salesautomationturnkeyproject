@@ -6,6 +6,7 @@
 | [pending.md](pending.md) | What is left, and what waits for the user |
 | [agents.md](agents.md) | Which agent is doing which work |
 | [phase-1.md](phase-1.md) | Scope and status of Phase 1 |
+| [deploy-steps.md](deploy-steps.md) | Install, update, go back, backup: exact steps |
 | [how-i-work.md](how-i-work.md) | How the user wants work done |
 | [contracts.md](contracts.md) | How the modules connect |
 
@@ -23,7 +24,7 @@
 | [proposal](modules/proposal.md) | Content, confidentiality, versions, approval |
 | [intentscore](modules/intentscore.md) | Private API, publish, link, visits |
 | [dashboard](modules/dashboard.md) | Numbers, briefing, pilot |
-| [deployment](modules/deployment.md) | VPS, Redis, queue worker, HTTPS, backups |
+| [deployment](modules/deployment.md) | Server files, queue worker, HTTPS, backups, health check |
 | [outreach](modules/outreach.md) | Later: email, official WhatsApp |
 | [monitoring](modules/monitoring.md) | Later: watch clients for changes |
 

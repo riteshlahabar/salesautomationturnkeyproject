@@ -3,14 +3,19 @@
 namespace Tests\Feature\Dashboard;
 
 use DateTimeInterface;
+use Modules\Catalogue\Models\MinimumPrice;
 use Modules\Demo\Enums\DemoStatus;
 use Modules\Demo\Models\Demo;
 use Modules\IntentScore\Models\EngagementEvent;
 use Modules\IntentScore\Models\SentProposal;
 use Modules\Leads\Models\Business;
+use Modules\Proposal\Enums\VersionStatus;
+use Modules\Proposal\Models\Proposal;
 use Modules\Research\Enums\DossierStatus;
 use Modules\Research\Models\ResearchDossier;
+use Modules\Solution\Enums\CalculationKind;
 use Modules\Solution\Enums\SolutionStatus;
+use Modules\Solution\Models\PriceCalculation;
 use Modules\Solution\Models\Solution;
 use Tests\PanelTestCase;
 
@@ -85,6 +90,59 @@ abstract class DashboardTestCase extends PanelTestCase
         }
 
         return $demo;
+    }
+
+    protected function price(Solution $solution, int $rupees, string $name = 'CRM / ERP'): PriceCalculation
+    {
+        $minimum = MinimumPrice::query()->firstOrCreate(['solution' => $name], ['minimum_price_paise' => 100]);
+
+        return $solution->calculations()->create([
+            'kind' => CalculationKind::Calculated,
+            'price_paise' => $rupees * 100,
+            'target_close_paise' => $rupees * 100,
+            'negotiation_low_paise' => $rupees * 100,
+            'minimum_price_id' => $minimum->id,
+            'minimum_price_paise' => 100,
+            'cost_paise' => 7_777_700,
+            'gross_margin_paise' => 6_666_600,
+            'gross_margin_basis_points' => 4152,
+            'cost_parts' => [],
+            'milestones' => [],
+            'optional_modules' => [],
+            'assumptions' => [],
+            'settings' => [],
+        ]);
+    }
+
+    /**
+     * A business with everything up to its proposal.
+     *
+     * @param  array<int, int>  $rupees  Version => main price
+     */
+    protected function proposal(Business $business, array $rupees, string $solution = 'CRM / ERP'): Proposal
+    {
+        $offered = $this->solution($this->research($business, completedAt: now()->toDateTimeString(), score: 70));
+        $this->price($offered, 999, $solution);
+        $demo = $this->demo($offered);
+        $proposal = Proposal::create(['business_id' => $business->id]);
+
+        foreach ($rupees as $version => $price) {
+            $proposal->versions()->create([
+                'version' => $version,
+                'status' => VersionStatus::Approved,
+                'solution_id' => $offered->id,
+                'demo_version_id' => $demo->versions()->sole()->id,
+                'offer' => [],
+                'details' => [],
+                'essentials_price_paise' => $price * 100,
+                'plus_price_paise' => $price * 200,
+                'content' => [],
+                'fields' => [],
+                'decided_at' => now(),
+            ]);
+        }
+
+        return $proposal;
     }
 
     /**

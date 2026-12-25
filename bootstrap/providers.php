@@ -8,6 +8,7 @@ use Modules\Audit\Providers\AuditServiceProvider;
 use Modules\Catalogue\Providers\CatalogueServiceProvider;
 use Modules\Dashboard\Providers\DashboardServiceProvider;
 use Modules\Demo\Providers\DemoServiceProvider;
+use Modules\Health\Providers\HealthServiceProvider;
 use Modules\IntentScore\Providers\IntentScoreServiceProvider;
 use Modules\Leads\Providers\LeadsServiceProvider;
 use Modules\Proposal\Providers\ProposalServiceProvider;
@@ -29,5 +30,6 @@ return [
     DemoServiceProvider::class,
     ProposalServiceProvider::class,
     DashboardServiceProvider::class,
+    HealthServiceProvider::class,
     AdminPanelProvider::class,
 ];
