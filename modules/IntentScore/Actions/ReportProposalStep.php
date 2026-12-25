@@ -9,15 +9,14 @@ use Modules\Leads\Enums\BusinessStatus;
 /** Tells the Leads module how far the business of a proposal is. */
 class ReportProposalStep
 {
-    /** @param  ProposalBusinesses|null  $businesses  Null until the Proposal module binds it; then nothing is told */
     public function __construct(
         private readonly ReportBusinessStep $report,
-        private readonly ?ProposalBusinesses $businesses = null,
+        private readonly ProposalBusinesses $businesses,
     ) {}
 
     public function handle(int $proposalId, BusinessStatus $status): void
     {
-        $businessId = $this->businesses?->businessIds([$proposalId])[$proposalId] ?? null;
+        $businessId = $this->businesses->businessIds([$proposalId])[$proposalId] ?? null;
 
         if ($businessId !== null) {
             $this->report->handle($businessId, $status);

@@ -3,6 +3,7 @@
 namespace Modules\Proposal\Repositories;
 
 use Illuminate\Support\Collection;
+use Modules\IntentScore\Contracts\ProposalBusinesses;
 use Modules\Proposal\Models\Proposal;
 use Modules\Proposal\Models\ProposalVersion;
 use Modules\Research\Models\ResearchClaim;
@@ -11,7 +12,7 @@ use Modules\Shared\Exceptions\ActionRefused;
 use Modules\Solution\Enums\SolutionStatus;
 use Modules\Solution\Models\Solution;
 
-class ProposalRepository
+class ProposalRepository implements ProposalBusinesses
 {
     public function __construct(private readonly DossierRepository $dossiers) {}
 
@@ -74,6 +75,11 @@ class ProposalRepository
     public function claims(int $solutionId): Collection
     {
         return $this->dossiers->claims(Solution::query()->with('dossier')->findOrFail($solutionId)->dossier);
+    }
+
+    public function businessIds(array $proposalIds): array
+    {
+        return Proposal::query()->whereKey($proposalIds)->pluck('business_id', 'id')->all();
     }
 
     public function isUsed(int $businessId): bool

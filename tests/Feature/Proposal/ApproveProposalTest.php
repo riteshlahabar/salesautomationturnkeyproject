@@ -14,6 +14,7 @@ use Modules\IntentScore\Contracts\ProposalSource;
 use Modules\IntentScore\Exceptions\ProposalRefused;
 use Modules\IntentScore\Jobs\SendProposal;
 use Modules\IntentScore\Models\SentProposal;
+use Modules\Leads\Enums\BusinessStatus;
 use Modules\Proposal\Actions\ApproveProposal;
 use Modules\Proposal\Actions\EditProposal;
 use Modules\Proposal\Actions\SendAgain;
@@ -96,6 +97,18 @@ class ApproveProposalTest extends ProposalTestCase
         $this->approve($version);
 
         $this->assertSame(0, $waiting());
+    }
+
+    public function test_the_business_goes_forward_with_its_proposal(): void
+    {
+        $version = $this->written();
+
+        $this->assertSame(BusinessStatus::ProposalReady, $version->proposal->business->fresh()->status);
+
+        $this->portalAnswers();
+        $this->approve($version);
+
+        $this->assertSame(BusinessStatus::ProposalSent, $version->proposal->business->fresh()->status);
     }
 
     public function test_a_failed_check_stops_the_approval_and_says_why(): void
