@@ -4,7 +4,7 @@
 
     $cost = $calculation->cost_parts;
 @endphp
-<x-filament::section heading="Cost and margin">
+<x-filament::section heading="Cost">
     <x-slot name="afterHeader">@include('solution::parts.internal')</x-slot>
     <div class="research-scroll">
         <table class="research-table">
@@ -19,6 +19,10 @@
             </tbody>
         </table>
     </div>
+</x-filament::section>
+
+<x-filament::section heading="Margin and price limits">
+    <x-slot name="afterHeader">@include('solution::parts.internal')</x-slot>
     <div class="research-scroll">
         <table class="research-table">
             <thead><tr><th>Price</th><th>Amount</th></tr></thead>
