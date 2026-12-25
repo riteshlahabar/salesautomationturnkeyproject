@@ -27,6 +27,5 @@ Modules talk only through these.
 | IntentScore | events `MeetingBooked`, `HighInterestReached` (inside a transaction) | Dashboard |
 
 - A module adds its own migrations; it never edits another module's table.
-- Tests use `FakeAiClient`; they never call the paid API.
-- No AI call inside a transaction.
+- Tests use `FakeAiClient`. No AI call inside a transaction.
 - Access rights use the menu list in the Access module.
