@@ -29,9 +29,10 @@ Phase 5. Built and tested. Next is the pilot
 - [x] Morning briefing on the dashboard only (DASH-024)
 
 ## Pilot
-- [ ] Test the full flow, lead to dashboard (PILOT-001 to PILOT-009, PILOT-011)
-- [ ] Queue, database, AI, backup and failure tests (PILOT-012 to PILOT-016)
-- [ ] Volume test and readiness report (PILOT-017, PILOT-018)
+- [x] Test the full flow, lead to dashboard (PILOT-001 to PILOT-009, PILOT-011)
+- [x] Queue, database, AI and failure tests (PILOT-012 to PILOT-014, PILOT-016)
+- [~] Backup and restore: tested on this PC, not on the server (PILOT-015)
+- [x] Volume test and [readiness report](../pilot.md) (PILOT-017, PILOT-018)
 - [ ] Set the target and start the pilot (PILOT-020, PILOT-021)
 - [ ] Measure quality and cost (PILOT-022 to PILOT-026)
 

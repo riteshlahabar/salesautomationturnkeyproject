@@ -5,7 +5,7 @@ Modules talk only through these.
 | Owner | Contract | Used by |
 |---|---|---|
 | Leads | `businesses` table, `Business` model | Research, Pricing, Proposal |
-| Leads | event `BusinessAdded` (after commit) | Research |
+| Leads | event `BusinessAdded` (after commit, can repeat) | Research |
 | Leads | `BusinessRowAction`: a module adds a button to each business row | all |
 | Leads | `ReportBusinessStep::handle(businessId, BusinessStatus)`: a step is reached, never back | all |
 | Leads | `BusinessUsage`: a module blocks the delete of a business it uses | all |

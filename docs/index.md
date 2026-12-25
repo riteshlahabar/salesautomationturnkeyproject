@@ -7,6 +7,7 @@
 | [agents.md](agents.md) | Which agent is doing which work |
 | [phase-1.md](phase-1.md) | Scope and status of Phase 1 |
 | [deploy-steps.md](deploy-steps.md) | Install, update, go back, backup: exact steps |
+| [pilot.md](pilot.md) | Test results, cost estimate, known limits |
 | [how-i-work.md](how-i-work.md) | How the user wants work done |
 | [contracts.md](contracts.md) | How the modules connect |
 

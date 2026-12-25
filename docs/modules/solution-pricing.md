@@ -9,6 +9,7 @@ Phase 3. Core built and tested, not tried with the real AI. Screens built and te
 - [x] Check against what Turnkey can deliver and component readiness (SOL-011, SOL-012)
 - [x] Flag unsupported integrations and unrealistic features (SOL-013, SOL-014)
 - [x] Specification for the demo (SOL-015)
+- [x] Names go through `ClientName`: the proposal refuses some words, and names cannot be edited there
 
 ## Screens
 - [x] Solutions list with export; view with internal and client parts marked

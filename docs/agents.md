@@ -1,13 +1,13 @@
 # Which agent is doing which work
 
-Checked: 25/12/2026 03:19 PM. "Written" is not counted as done until it is tested and merged.
+Checked: 25/12/2026 03:30 PM. "Written" is not counted as done until it is tested and merged.
 
 ## Running now
 Folders: `.claude/worktrees/<name>`, branches: `build/<name>`.
 
 | Agent | Name | Work |
 |---|---|---|
-| Full flow test | `full-flow` | [dashboard](modules/dashboard.md): PILOT-001 to PILOT-017, with a fake AI and portal |
+| - | - | no agent runs; the rest waits for the user |
 
 If they stop, continue in the same branch and folder. Never delete a folder with unsaved work.
 
@@ -32,6 +32,7 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Sales results | merged and pushed |
 | Deployment files | merged and pushed |
 | Demo look | merged and pushed |
+| Full flow test | merged and pushed |
 
 ## Next
-Test everything together, then [deployment](modules/deployment.md) and the pilot.
+The answers in [pending](pending.md), then [deployment](modules/deployment.md) and the [pilot](pilot.md).

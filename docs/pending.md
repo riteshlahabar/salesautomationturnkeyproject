@@ -9,7 +9,7 @@ Updated: 25/12/2026. Details are in each module file.
 | [audit](modules/audit.md) | 1-4 | done | - |
 | [shared](modules/shared.md) | 1 | done | - |
 | [leads](modules/leads.md) | 2 | done | - |
-| [research](modules/research.md) | 2 | done | real API try, competitors |
+| [research](modules/research.md) | 2 | done | real API try, competitors (waits for a yes) |
 | [solution-pricing](modules/solution-pricing.md) | 3 | built | confirm cost values, real API try |
 | [demo](modules/demo.md) | 3 | built | real API try, automatic browser tests, separate host |
 | [proposal](modules/proposal.md) | 3 | built | portal wording, price rule, real API try |
@@ -31,4 +31,5 @@ Updated: 25/12/2026. Details are in each module file.
 - [ ] The audit log shows cost changes to every role with the Audit log menu. Hide them?
 - [ ] The portal page always says "Website Essentials / Plus" with fixed website items: change it for CRM, apps?
 - [ ] Confirm the two prices: Essentials = main price, Plus = main + all optional modules
+- [ ] May the AI read websites of competitors?
 - [ ] Services list
