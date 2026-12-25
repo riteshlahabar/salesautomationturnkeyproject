@@ -31,6 +31,8 @@ return [
         'extract' => ['model' => $cheap, 'effort' => 'low', 'max_tokens' => 12000],
         'research' => ['model' => $strong, 'effort' => 'medium', 'max_tokens' => 16000],
         'score' => ['model' => $cheap, 'effort' => 'medium', 'max_tokens' => 8000],
+        'demo' => ['model' => $strong, 'effort' => 'medium', 'max_tokens' => 24000],
+        'demo_repair' => ['model' => $cheap, 'effort' => 'medium', 'max_tokens' => 16000],
     ],
 
     // A model must be listed here before a task can use it.
