@@ -1,0 +1,112 @@
+<?php
+
+namespace Modules\Solution\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Audit\Contracts\Auditable;
+use Modules\Leads\Models\Business;
+use Modules\Research\Models\ResearchDossier;
+use Modules\Solution\Enums\Complexity;
+use Modules\Solution\Enums\SolutionStatus;
+
+/**
+ * One version of what we offer a business, made from one research dossier. Internal: use ClientView for the client.
+ */
+class Solution extends Model implements Auditable
+{
+    protected $fillable = [
+        'business_id',
+        'dossier_id',
+        'version',
+        'status',
+        'status_reason',
+        'title',
+        'summary',
+        'complexity',
+        'complexity_reason',
+        'needs',
+        'impacts',
+        'risks',
+        'assumptions',
+        'flags',
+        'demo',
+        'minimum_price_ids',
+        'chosen_minimum_price_id',
+        'designed_at',
+        'announced_at',
+    ];
+
+    protected $attributes = [
+        'needs' => '[]',
+        'impacts' => '[]',
+        'risks' => '[]',
+        'assumptions' => '[]',
+        'flags' => '[]',
+        'minimum_price_ids' => '[]',
+    ];
+
+    /** @return BelongsTo<Business, $this> */
+    public function business(): BelongsTo
+    {
+        return $this->belongsTo(Business::class);
+    }
+
+    /** @return BelongsTo<ResearchDossier, $this> */
+    public function dossier(): BelongsTo
+    {
+        return $this->belongsTo(ResearchDossier::class);
+    }
+
+    /** @return HasMany<SolutionModule, $this> */
+    public function modules(): HasMany
+    {
+        return $this->hasMany(SolutionModule::class)->orderBy('id');
+    }
+
+    /** @return HasMany<PriceCalculation, $this> */
+    public function calculations(): HasMany
+    {
+        return $this->hasMany(PriceCalculation::class)->orderBy('id');
+    }
+
+    /** @return HasOne<PriceCalculation, $this> The price that counts now */
+    public function currentPrice(): HasOne
+    {
+        return $this->hasOne(PriceCalculation::class)->latestOfMany();
+    }
+
+    public function auditType(): string
+    {
+        return 'Solution';
+    }
+
+    public function auditName(): string
+    {
+        return "{$this->title} (version {$this->version})";
+    }
+
+    public function auditValues(array $values): array
+    {
+        return $values;
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'status' => SolutionStatus::class,
+            'complexity' => Complexity::class,
+            'needs' => 'array',
+            'impacts' => 'array',
+            'risks' => 'array',
+            'assumptions' => 'array',
+            'flags' => 'array',
+            'demo' => 'array',
+            'minimum_price_ids' => 'array',
+            'designed_at' => 'datetime',
+            'announced_at' => 'datetime',
+        ];
+    }
+}
