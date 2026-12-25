@@ -16,14 +16,8 @@ class MakeSampleFile
 
     public function handle(): BinaryFileResponse
     {
-        $headings = [];
-
-        foreach (BusinessFields::LABELS as $field => $label) {
-            $headings[] = $label.(in_array($field, BusinessFields::REQUIRED, true) ? '*' : '');
-        }
-
         $path = tempnam(sys_get_temp_dir(), 'sample');
-        $this->writer->write(SheetFormat::Xlsx, $path, $headings, []);
+        $this->writer->write(SheetFormat::Xlsx, $path, BusinessFields::headings(), []);
 
         return response()
             ->download($path, 'businesses-sample.xlsx', ['Content-Type' => SheetFormat::Xlsx->mimeType()])

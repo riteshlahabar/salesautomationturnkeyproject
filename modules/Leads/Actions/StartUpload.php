@@ -2,6 +2,7 @@
 
 namespace Modules\Leads\Actions;
 
+use Illuminate\Http\File;
 use Illuminate\Support\Str;
 use Modules\Access\Models\User;
 use Modules\Leads\Enums\ImportStatus;
@@ -29,11 +30,12 @@ class StartUpload
     public function handle(User $user, string $sourcePath, string $fileName): LeadImportBatch
     {
         $format = $this->check->format($sourcePath, $fileName);
-        $path = UploadStore::FOLDER.'/'.Str::uuid().'.'.$format->value;
+        $name = Str::uuid().'.'.$format->value;
+        $path = UploadStore::FOLDER.'/'.$name;
         $batch = null;
 
         try {
-            UploadStore::disk()->writeStream($path, fopen($sourcePath, 'rb'));
+            UploadStore::disk()->putFileAs(UploadStore::FOLDER, new File($sourcePath), $name);
 
             $batch = LeadImportBatch::query()->create([
                 'file_name' => mb_substr(BusinessInput::text(basename($fileName)) ?? $format->label(), 0, 255),
@@ -44,7 +46,10 @@ class StartUpload
             ReadUploadedBusinesses::dispatch($batch->id, $path)->afterCommit();
         } catch (Throwable $error) {
             UploadStore::disk()->delete($path);
-            $batch === null ?: $this->markFailed->handle($batch->id, $error);
+
+            if ($batch !== null) {
+                $this->markFailed->handle($batch->id, $error);
+            }
 
             throw $error;
         }

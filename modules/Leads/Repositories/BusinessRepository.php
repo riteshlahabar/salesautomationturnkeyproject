@@ -45,7 +45,6 @@ class BusinessRepository
      */
     public function narrow(Builder $query, BusinessFilter $filter): Builder
     {
-
         foreach (['business_type' => $filter->businessType, 'city_village' => $filter->city, 'state' => $filter->state] as $column => $value) {
             if (filled($value)) {
                 $query->whereLike($column, addcslashes($value, '\\%_'));
