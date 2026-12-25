@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Research;
 
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 use Modules\Access\Menus\Menu;
@@ -179,6 +180,7 @@ class ResearchScreenTest extends ResearchTestCase
 
         $this->get('/admin/research')->assertForbidden();
         $this->get("/admin/research/{$business->id}")->assertForbidden();
+        $this->get('/admin/research/999999')->assertForbidden();
         $this->get('/admin/businesses')->assertOk()->assertDontSee("/admin/research/{$business->id}");
 
         $user = $this->signInWith(Menu::Research, Menu::Businesses);
@@ -188,6 +190,18 @@ class ResearchScreenTest extends ResearchTestCase
         $user->role->update(['menus' => [Menu::Businesses->value]]);
         $page->call('callMountedAction')->assertForbidden();
         Queue::assertNothingPushed();
+    }
+
+    public function test_a_researched_business_cannot_be_deleted_from_the_list(): void
+    {
+        $business = $this->researched();
+        $this->signInWith(Menu::Businesses);
+
+        Livewire::test(ListBusinesses::class)
+            ->callAction(TestAction::make('delete')->table($business))
+            ->assertNotified('This business is in use, so it cannot be deleted. Switch it off instead.');
+
+        $this->assertModelExists($business);
     }
 
     public function test_an_unknown_business_is_not_found(): void

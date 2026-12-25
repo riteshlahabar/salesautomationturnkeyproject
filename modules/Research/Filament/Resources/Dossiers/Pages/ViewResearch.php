@@ -30,6 +30,9 @@ class ViewResearch extends Page
 
     public function mount(int|string $business): void
     {
+        // Before the lookup, so nobody without the menu learns which businesses exist.
+        static::authorizeResourceAccess();
+
         $id = filter_var($business, FILTER_VALIDATE_INT);
         abort_if($id === false || ! Business::query()->whereKey($id)->exists(), 404);
 
