@@ -7,14 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Audit\Concerns\KeepsHistory;
+use Modules\Audit\Contracts\Auditable;
 use Modules\Leads\Models\Business;
 use Modules\Research\Enums\DossierStatus;
 use Modules\Research\Policies\ResearchDossierPolicy;
 
 /** One version of what we know about a business. */
 #[UsePolicy(ResearchDossierPolicy::class)]
-class ResearchDossier extends Model
+class ResearchDossier extends Model implements Auditable
 {
+    use KeepsHistory;
+
     protected $fillable = [
         'business_id',
         'version',
@@ -26,6 +30,29 @@ class ResearchDossier extends Model
         'analysed_at',
         'completed_at',
     ];
+
+    public function auditType(): string
+    {
+        return 'Research';
+    }
+
+    public function auditName(): string
+    {
+        return "{$this->business->business_name} (version {$this->version})";
+    }
+
+    public function auditValues(array $values): array
+    {
+        return $values;
+    }
+
+    /** A finished version stays as it is. */
+    protected function openFields(): array
+    {
+        return $this->getOriginal('completed_at') === null
+            ? array_diff($this->getFillable(), ['business_id', 'version'])
+            : [];
+    }
 
     protected function casts(): array
     {

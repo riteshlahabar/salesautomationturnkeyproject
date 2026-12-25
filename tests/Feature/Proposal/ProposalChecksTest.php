@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Proposal;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Modules\Proposal\Actions\EditProposal;
 use Modules\Proposal\Enums\VersionStatus;
@@ -81,7 +82,7 @@ class ProposalChecksTest extends ProposalTestCase
         $this->assertSame('As we understand it: An order book on the phone would help you.', $version->fields['opportunity']);
         $this->assertSame([], app(ProposalChecker::class)->problems($version));
 
-        $this->claim->update(['kind' => 'inference']);
+        DB::table('research_claims')->update(['kind' => 'inference']);
         $this->assertProblem('is shown as a fact, but the research only infers it', $version);
     }
 

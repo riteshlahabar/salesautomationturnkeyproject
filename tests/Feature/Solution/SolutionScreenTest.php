@@ -3,6 +3,7 @@
 namespace Tests\Feature\Solution;
 
 use Filament\Actions\Testing\TestAction;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 use Modules\Access\Menus\Menu;
 use Modules\Access\Models\User;
@@ -145,16 +146,17 @@ class SolutionScreenTest extends SolutionTestCase
     {
         $solution = $this->priced();
         $evil = '<script>alert(1)</script>';
-        $solution->update([
+        // Straight into the tables, because the models refuse to change a finished version.
+        DB::table('solutions')->update([
             'title' => $evil, 'summary' => $evil, 'complexity_reason' => $evil, 'status_reason' => $evil,
-            'needs' => [[...$solution->needs[0], 'title' => $evil, 'description' => $evil]],
-            'flags' => [['kind' => 'left_out', 'text' => $evil]],
-            'risks' => [['kind' => 'risk', 'text' => $evil]],
+            'needs' => json_encode([[...$solution->needs[0], 'title' => $evil, 'description' => $evil]]),
+            'flags' => json_encode([['kind' => 'left_out', 'text' => $evil]]),
+            'risks' => json_encode([['kind' => 'risk', 'text' => $evil]]),
         ]);
-        $solution->modules()->update(['name' => $evil, 'description' => $evil, 'fit_note' => $evil]);
+        DB::table('solution_modules')->update(['name' => $evil, 'description' => $evil, 'fit_note' => $evil]);
         $source = $this->dossier->sources()->create(['url' => 'javascript:alert(2)', 'title' => $evil, 'content' => $evil, 'fetched_at' => now()]);
-        $this->claim->update(['statement' => $evil, 'source_id' => $source->id]);
-        $this->opportunity->update(['title' => $evil]);
+        DB::table('research_claims')->update(['statement' => $evil, 'source_id' => $source->id]);
+        DB::table('technology_opportunities')->update(['title' => $evil]);
         Business::query()->update(['business_name' => $evil, 'city_village' => $evil]);
         $this->signInAsAdministrator();
 

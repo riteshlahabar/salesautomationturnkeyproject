@@ -5,8 +5,9 @@ namespace Modules\Proposal\Models;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use LogicException;
 use Modules\Access\Models\User;
+use Modules\Audit\Concerns\KeepsHistory;
+use Modules\Audit\Contracts\Auditable;
 use Modules\Demo\Models\DemoVersion;
 use Modules\Proposal\Data\Offer;
 use Modules\Proposal\Data\ProposalContent;
@@ -16,12 +17,9 @@ use Modules\Proposal\Policies\ProposalPolicy;
 
 /** One version, with everything it was made from. A change of any of it is a new version. */
 #[UsePolicy(ProposalPolicy::class)]
-class ProposalVersion extends Model
+class ProposalVersion extends Model implements Auditable
 {
-    private const array FIXED = [
-        'proposal_id', 'version', 'solution_id', 'demo_version_id', 'offer', 'details',
-        'essentials_price_paise', 'plus_price_paise', 'content', 'fields',
-    ];
+    use KeepsHistory;
 
     protected $fillable = [
         'version',
@@ -39,15 +37,6 @@ class ProposalVersion extends Model
         'decided_at',
         'sent_back_reason',
     ];
-
-    protected static function booted(): void
-    {
-        static::updating(function (self $version): void {
-            if ($version->getOriginal('content') !== null && $version->isDirty(self::FIXED)) {
-                throw new LogicException('A written version of a proposal is never changed. Make a new one.');
-            }
-        });
-    }
 
     /** @return BelongsTo<Proposal, $this> */
     public function proposal(): BelongsTo
@@ -75,6 +64,31 @@ class ProposalVersion extends Model
     public function writtenContent(): ?ProposalContent
     {
         return $this->content === null ? null : ProposalContent::fromArray($this->content);
+    }
+
+    public function auditType(): string
+    {
+        return 'Proposal version';
+    }
+
+    public function auditName(): string
+    {
+        return "{$this->proposal->business->business_name} (version {$this->version})";
+    }
+
+    public function auditValues(array $values): array
+    {
+        return $values;
+    }
+
+    /** The texts are filled once, then a person decides once. What it was made from never changes. */
+    protected function openFields(): array
+    {
+        return match (true) {
+            $this->getOriginal('content') === null => ['status', 'failure_reason', 'content', 'fields'],
+            $this->getOriginal('decided_at') === null => ['status', 'decided_by', 'decided_at', 'sent_back_reason'],
+            default => [],
+        };
     }
 
     protected function casts(): array

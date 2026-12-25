@@ -4,6 +4,7 @@ namespace Modules\Research\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Modules\Audit\Concerns\KeepsHistory;
 use Modules\Research\Enums\ClaimKind;
 use Modules\Research\Enums\Confidence;
 use Modules\Research\Enums\DossierSection;
@@ -11,6 +12,8 @@ use Modules\Research\Enums\Topic;
 
 class ResearchClaim extends Model
 {
+    use KeepsHistory;
+
     protected $fillable = [
         'dossier_id',
         'source_id',
@@ -27,6 +30,12 @@ class ResearchClaim extends Model
     ];
 
     protected $attributes = ['evidence_claim_ids' => '[]'];
+
+    /** Set by the analysis, which comes after the facts. */
+    protected function openFields(): array
+    {
+        return ['is_conflicting'];
+    }
 
     protected function casts(): array
     {

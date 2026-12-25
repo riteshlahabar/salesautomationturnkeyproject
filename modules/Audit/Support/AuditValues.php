@@ -17,8 +17,8 @@ final class AuditValues
     /**
      * Makes values safe and simple before they are stored.
      *
-     * @param  array<string, mixed>  $values
-     * @return array<string, mixed>
+     * @param  array<array-key, mixed>  $values
+     * @return array<array-key, mixed>
      */
     public static function clean(array $values): array
     {
@@ -26,9 +26,10 @@ final class AuditValues
 
         foreach ($values as $key => $value) {
             $clean[$key] = match (true) {
-                Str::contains($key, self::SECRET_WORDS, ignoreCase: true) => self::HIDDEN,
+                Str::contains((string) $key, self::SECRET_WORDS, ignoreCase: true) => self::HIDDEN,
                 $value instanceof HasLabel => $value->getLabel(),
                 $value instanceof BackedEnum => $value->value,
+                is_array($value) => self::clean($value),
                 default => $value,
             };
         }
