@@ -21,8 +21,8 @@ Updated: 25/12/2026. Details are in each module file.
 
 ## Waiting for the user
 - [ ] PostgreSQL password in `.env`
-- [ ] Yes to create the database
-- [ ] GitHub link
+- [x] Yes to create the database
+- [ ] Make the GitHub repository private (it holds minimum prices)
 - [ ] Claude API key in `.env` (Phase 2)
 - [ ] Confirm: the user approves each pilot proposal
 - [ ] VPS RAM and disk output

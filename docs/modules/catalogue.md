@@ -19,7 +19,7 @@ What Turnkey sells. Phase 1, being built now. Scope: [phase-1.md](../phase-1.md)
 The AI must obey these prices: see [solution-pricing.md](solution-pricing.md).
 
 ## Pending, no phase set in the plan
-- [ ] Minimum price for a normal website (COM-007): the PDF gives no amount
+- [~] Minimum price for a normal website (COM-007): 25,000, picked by Claude, user can change it
 - [ ] Enter the component list: login, CRM, e-commerce, booking, inventory and others
   (KB-009 to KB-015)
 - [ ] Products and technology stacks (KB-002, KB-003)
