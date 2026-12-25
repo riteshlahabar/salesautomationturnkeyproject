@@ -1,6 +1,6 @@
 # Proposal
 
-Phase 3, not started. Sending is Phase 4: see [intentscore.md](intentscore.md).
+Phase 3, being built. Sending is Phase 4: see [intentscore.md](intentscore.md).
 
 ## Content
 - [ ] Proposal data (DB-010, PROP-001)

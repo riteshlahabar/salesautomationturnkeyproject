@@ -10,10 +10,13 @@ Modules talk only through these. Do not change one without updating this file.
 | Ai | `AiClient::structured()`, monthly limit, usage log | Research, Pricing, Demo, Proposal |
 | Research | event `OpportunityQualified` with business id | Pricing |
 | Solution | event `SolutionReady` with solution id (can repeat) | Demo |
+| Solution | `ClientView::forSolution()`: `ClientSolution`, nothing confidential | Proposal |
 | Demo | `DemoSpec`, and `DemoSpecSource` which Solution implements | Solution, Demo |
 | Demo | `DemoChecker::check(string $html): DemoReport` | Demo, Proposal |
 | IntentScore app | `/api/v1` with its own token; prices in whole rupees | IntentScore module |
-| IntentScore | `ProposalPublisher::publish()` and saved visits | Proposal, Dashboard |
+| IntentScore | `ProposalSource` (Proposal implements it), job `SendProposal(id, version)` | Proposal |
+| IntentScore | `SentProposal`: link, numbers, events | Proposal, Dashboard |
+| IntentScore | events `MeetingBooked`, `HighInterestReached` (inside a transaction) | Dashboard |
 
 - A module adds its own migrations; it never edits another module's table.
 - Tests use `FakeAiClient`; they never call the paid API.
