@@ -20,8 +20,8 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Docs | merged |
 | IntentScore API (portal side) | merged and pushed, live update by the user |
 | Leads core | merged and pushed |
-| AI research core | tested; merges together with Phase 1 |
-| Phase 1 | tested; browser check running, then merge |
+| AI research core | merged and pushed |
+| Phase 1 | merged and pushed |
 
 ## Next
 [Proposal](modules/proposal.md) and approval, screens for solution, price and demo,
