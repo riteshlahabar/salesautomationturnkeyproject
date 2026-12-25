@@ -16,6 +16,7 @@ enum Menu: string
     case Services = 'services';
     case Components = 'components';
     case MinimumPrices = 'minimum_prices';
+    case Demos = 'demos';
     case AuditLog = 'audit_log';
 
     public function label(): string
@@ -28,6 +29,7 @@ enum Menu: string
             self::Services => 'Services',
             self::Components => 'Components',
             self::MinimumPrices => 'Minimum prices',
+            self::Demos => 'Demos',
             self::AuditLog => 'Audit log',
         };
     }
@@ -42,6 +44,7 @@ enum Menu: string
             self::Services => Heroicon::OutlinedBriefcase,
             self::Components => Heroicon::OutlinedPuzzlePiece,
             self::MinimumPrices => Heroicon::OutlinedCurrencyRupee,
+            self::Demos => Heroicon::OutlinedComputerDesktop,
             self::AuditLog => Heroicon::OutlinedClipboardDocumentList,
         };
     }
