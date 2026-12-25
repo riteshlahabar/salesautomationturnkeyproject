@@ -51,6 +51,19 @@ final readonly class DemoFile
         return $this->xpath->query($path, $within)->length > 0;
     }
 
+    /**
+     * Everything a visitor can read or hear, with a dot for the name of the business: it may really be "Low Cost Furniture".
+     *
+     * @return list<array{string, DOMNode}>
+     */
+    public function texts(): array
+    {
+        $names = array_unique(array_map(fn (DOMNode $name): string => trim($name->textContent), $this->find('//*[@data-business]')));
+        $nodes = $this->find('//body//text()[normalize-space()][not(ancestor::script)][not(ancestor::*[@data-business])] | //body//@aria-label | //body//@value');
+
+        return array_map(fn (DOMNode $node): array => [trim(str_ireplace($names, '•', (string) $node->nodeValue)), $node], $nodes);
+    }
+
     /** The part of the demo a tag or text is in, or null when it is in none. */
     public function partOf(DOMNode $node): ?string
     {

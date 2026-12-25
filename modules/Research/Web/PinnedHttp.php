@@ -27,7 +27,7 @@ class PinnedHttp
 
         try {
             $response = Http::withUserAgent(config('research.website.user_agent'))
-                ->withHeaders(['Accept' => 'text/html,text/plain;q=0.8', 'Accept-Encoding' => 'identity'])
+                ->withHeaders(['Accept' => 'text/html,text/css,text/plain;q=0.8', 'Accept-Encoding' => 'identity'])
                 ->connectTimeout(config('research.website.connect_timeout_seconds'))
                 ->timeout(min($secondsLeft, config('research.website.timeout_seconds')))
                 ->withOptions([

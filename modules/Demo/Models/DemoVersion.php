@@ -21,6 +21,7 @@ class DemoVersion extends Model implements Auditable
         'round',
         'repair_attempt',
         'content',
+        'design',
         'file_path',
         'file_hash',
         'is_publishable',
@@ -41,16 +42,19 @@ class DemoVersion extends Model implements Auditable
         return $values;
     }
 
-    /** The file and the test result are filled once. */
+    /** The file and the test result are filled once. The look can only be added before there is a file. */
     protected function openFields(): array
     {
-        return array_filter(['file_path', 'file_hash', 'is_publishable'], fn (string $field): bool => $this->getOriginal($field) === null);
+        $once = $this->getOriginal('file_path') === null ? ['design', 'file_path'] : ['file_path'];
+
+        return array_filter([...$once, 'file_hash', 'is_publishable'], fn (string $field): bool => $this->getOriginal($field) === null);
     }
 
     protected function casts(): array
     {
         return [
             'content' => 'array',
+            'design' => 'array',
             'is_publishable' => 'boolean',
         ];
     }

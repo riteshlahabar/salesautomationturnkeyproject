@@ -2,7 +2,6 @@
 
 namespace Modules\Demo\Content;
 
-use Modules\Demo\Enums\DemoTheme;
 use Modules\Research\Prompts\Schema;
 
 /**
@@ -17,7 +16,6 @@ class ContentSchema
     public static function answer(): array
     {
         return Schema::object([
-            'theme' => Schema::oneOf(DemoTheme::cases()),
             'welcome' => Schema::text('One or two short sentences for the first page'),
             'screens' => Schema::list(Schema::object([
                 'id' => Schema::text('Id of the screen, like "S1"'),

@@ -6,7 +6,8 @@ use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Facades\File;
 use Modules\Demo\Content\ContentTidy;
 use Modules\Demo\Content\Text;
-use Modules\Demo\Enums\DemoTheme;
+use Modules\Demo\Design\Design;
+use Modules\Demo\Design\Palette;
 
 /**
  * Makes the one HTML file. All tags, styles and script are ours; the views print the AI's words only as escaped text.
@@ -20,9 +21,9 @@ class DemoRenderer
     public function __construct(private readonly Factory $views) {}
 
     /** @param  Content  $content */
-    public function render(string $businessName, array $content): string
+    public function render(string $businessName, array $content, Design $design): string
     {
-        $style = ':root{--brand:'.DemoTheme::from($content['theme'])->colour().'}'."\n".$this->code('demo.css');
+        $style = $this->colours($design).$this->code('demo.css').$this->code('looks.css');
         $script = $this->code('demo.js');
 
         $html = $this->views->make('demo::page', [
@@ -34,6 +35,7 @@ class DemoRenderer
             'welcome' => $content['welcome'],
             'simulated' => $content['simulated'],
             'screens' => $this->screens($content),
+            'look' => $design->style,
         ])->render();
 
         return str_replace("\r\n", "\n", $html);
@@ -69,6 +71,13 @@ class DemoRenderer
         }
 
         return $screens;
+    }
+
+    private function colours(Design $design): string
+    {
+        $colours = Palette::of($design->brand, $design->accent);
+
+        return ':root{'.implode(';', array_map(fn (string $name, string $value): string => "--{$name}:{$value}", array_keys($colours), $colours))."}\n";
     }
 
     /** Browsers read every line end as "\n", so the hash must be made from that too. */

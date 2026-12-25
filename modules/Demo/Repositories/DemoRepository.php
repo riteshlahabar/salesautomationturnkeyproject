@@ -5,6 +5,7 @@ namespace Modules\Demo\Repositories;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\Demo\Data\DemoSpec;
+use Modules\Demo\Design\Design;
 use Modules\Demo\Enums\DemoStatus;
 use Modules\Demo\Models\Demo;
 use Modules\Demo\Models\DemoTest;
@@ -85,13 +86,14 @@ class DemoRepository
     }
 
     /** @param  array<string, mixed>  $content */
-    public function addVersion(Demo $demo, array $content, int $repairAttempt): DemoVersion
+    public function addVersion(Demo $demo, array $content, Design $design, int $repairAttempt): DemoVersion
     {
         return $demo->versions()->create([
             'version' => (int) $demo->versions()->max('version') + 1,
             'round' => $demo->round,
             'repair_attempt' => $repairAttempt,
             'content' => $content,
+            'design' => $design->toArray(),
         ]);
     }
 
