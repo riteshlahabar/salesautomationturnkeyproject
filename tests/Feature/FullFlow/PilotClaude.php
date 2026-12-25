@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\FullFlow;
 
+use Closure;
 use GuzzleHttp\Promise\PromiseInterface;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -23,12 +24,21 @@ class PilotClaude
     /** @var array<string, list<callable|PromiseInterface>> */
     private array $instead = [];
 
+    /** @var array<string, Closure> */
+    private array $then = [];
+
     /** The next question of this kind gets this in place of a good answer. */
     public function willFail(string $task, callable|PromiseInterface $response): static
     {
         $this->instead[$task][] = $response;
 
         return $this;
+    }
+
+    /** Runs once, when this task is asked the next time. Its answer stays good. */
+    public function afterwards(string $task, Closure $then): void
+    {
+        $this->then[$task] = $then;
     }
 
     public function __invoke(Request $request): mixed
@@ -38,6 +48,9 @@ class PilotClaude
         $task = $this->task($body, $input);
         $this->asked[] = $task;
         $this->prompts[] = $body['system'].$input;
+        $then = $this->then[$task] ?? null;
+        unset($this->then[$task]);
+        $then?->__invoke();
         $this->instead[$task] ??= [];
         $instead = array_shift($this->instead[$task]);
 

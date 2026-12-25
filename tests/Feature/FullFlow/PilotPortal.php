@@ -34,6 +34,11 @@ class PilotPortal
         return $this;
     }
 
+    public function isWellAgain(): void
+    {
+        $this->instead = [];
+    }
+
     /** @param  array<string, mixed>  $changes */
     public function happens(string $externalId, string $type, array $changes = []): void
     {
