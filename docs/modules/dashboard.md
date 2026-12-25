@@ -10,7 +10,7 @@ Phase 5. First part built and tested: dashboard, briefing, alerts, engagement pa
 - [ ] Scores, top opportunities, solution types, value (DASH-006 to DASH-009)
 
 ## Proposals
-- [ ] Made (DASH-010, after the Proposal module)
+- [ ] Made (DASH-010); waiting for approval is shown
 - [x] Delivered (DASH-011)
 - [ ] First-time proposal value (DASH-012)
 - [ ] Rs 5 lakh daily target and progress (DASH-013, DASH-014)

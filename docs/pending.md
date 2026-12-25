@@ -12,7 +12,7 @@ Updated: 25/12/2026. Details are in each module file.
 | [research](modules/research.md) | 2 | done | real API try, competitors |
 | [solution-pricing](modules/solution-pricing.md) | 3 | built | confirm cost values, real API try |
 | [demo](modules/demo.md) | 3 | built | real API try, automatic browser tests, separate host |
-| [proposal](modules/proposal.md) | 3 | in progress | content, versions, approval |
+| [proposal](modules/proposal.md) | 3 | built | portal wording, price rule, real API try |
 | [intentscore](modules/intentscore.md) | 4 | in progress | core done; token, cron, queue worker on live |
 | [dashboard](modules/dashboard.md) | 5 | in progress | first part done; proposal values, won/lost, pilot |
 | [deployment](modules/deployment.md) | before pilot | base install done | VPS check, Redis, HTTPS, backups |
@@ -29,4 +29,6 @@ Updated: 25/12/2026. Details are in each module file.
 - [ ] Confirm the cost values used for prices
 - [ ] May a business be deleted when only its own research uses it?
 - [ ] The audit log shows cost changes to every role with the Audit log menu. Hide them?
+- [ ] The portal page always says "Website Essentials / Plus" with fixed website items: change it for CRM, apps?
+- [ ] Confirm the two prices: Essentials = main price, Plus = main + all optional modules
 - [ ] Services list
