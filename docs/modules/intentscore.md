@@ -1,7 +1,7 @@
 # IntentScore
 
 The existing Laravel app stays the proposal and tracking portal. We join it with our own
-private API. Phase 4, not started.
+private API. Phase 4, being built.
 
 ## Check the existing app
 - [ ] Laravel version, packages, database (PORT-001, PORT-002)

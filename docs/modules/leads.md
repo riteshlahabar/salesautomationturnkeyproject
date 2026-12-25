@@ -1,6 +1,6 @@
 # Leads
 
-Businesses come from an Excel upload. Phase 2, not started.
+Businesses come from an Excel upload. Phase 2, being built.
 
 ## Business record
 - [ ] Business, contact and address tables (DB-002 to DB-004)
