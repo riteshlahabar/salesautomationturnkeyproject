@@ -6,6 +6,7 @@
 | [pending.md](pending.md) | What is left, and what waits for the user |
 | [phase-1.md](phase-1.md) | Scope and status of Phase 1 |
 | [how-i-work.md](how-i-work.md) | How the user wants work done |
+| [contracts.md](contracts.md) | How the modules connect |
 
 ## Modules
 | File | What is in it |

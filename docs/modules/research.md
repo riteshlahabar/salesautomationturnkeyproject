@@ -1,6 +1,6 @@
 # Research
 
-Paid Claude API. Phase 2, not started.
+Paid Claude API. Phase 2, being built.
 
 ## AI setup
 - [ ] Claude API key in `.env` (waiting for the user)
