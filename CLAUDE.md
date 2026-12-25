@@ -74,6 +74,12 @@ VPS notes stay in the user's global docs, not in this project.
 - Do not touch the admin panel unless I say so.
 - If I say "stop" or "don't", stop at once.
 
+## Browser for project testing
+- For project testing in every project, use my "ritesh" Chrome profile: deviceId
+  `e1b3d8d2-68a6-4b20-8786-7d346595a126` (listed as "Browser 2" or "TURNKEY").
+- Select it by deviceId, not by name. If it is not connected, ask me; never use another.
+- This is only for project testing, not for resume or Naukri work.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

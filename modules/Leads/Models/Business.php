@@ -2,10 +2,20 @@
 
 namespace Modules\Leads\Models;
 
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Leads\Factories\BusinessFactory;
+use Modules\Leads\Observers\BusinessObserver;
 
+#[ObservedBy(BusinessObserver::class)]
+#[UseFactory(BusinessFactory::class)]
 class Business extends Model
 {
+    /** @use HasFactory<BusinessFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'business_name',
         'contact_person',
@@ -22,6 +32,8 @@ class Business extends Model
         'pincode',
         'is_active',
     ];
+
+    protected $attributes = ['is_active' => true];
 
     protected function casts(): array
     {

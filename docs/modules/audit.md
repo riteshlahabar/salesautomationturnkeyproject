@@ -8,9 +8,9 @@ A record of what people and the AI did.
 - [~] Login and access events (CORE-022)
 
 ## AI history (Phase 2)
-- [ ] Each AI run: agent, model, prompt version (DB-011, GOV-001 to GOV-003)
-- [ ] Tokens, cost and time taken (GOV-004, GOV-005)
-- [ ] Status, failures and retries (GOV-006, GOV-007)
+- [~] Each AI run: agent, model, prompt version (DB-011, GOV-001 to GOV-003)
+- [~] Tokens, cost and time taken (GOV-004, GOV-005)
+- [~] Status, failures and retries (GOV-006, GOV-007)
 - [ ] Research evidence history (GOV-008)
 - [ ] Score changes (GOV-009)
 
