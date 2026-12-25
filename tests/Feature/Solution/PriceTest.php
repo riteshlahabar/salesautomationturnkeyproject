@@ -139,7 +139,7 @@ class PriceTest extends SolutionTestCase
         $this->assertSame([SolutionStatus::Ready, 300_000_00], [$solution->status, $solution->currentPrice->price_paise]);
         $this->assertNotNull($solution->announced_at);
         $this->assertCount(1, $this->ai->requests);
-        $this->assertSame(['minimum_price' => 'Dairy system'], AuditLog::query()->where('record_type', 'Solution')->sole()->new_values);
+        $this->assertSame(['minimum_price' => 'Dairy system'], AuditLog::query()->where(['action' => 'updated', 'record_type' => 'Solution'])->sole()->new_values);
         $this->assertThrows(
             fn () => $this->app->make(ChooseMinimumPrice::class)->handle($administrator, $solution->id, $minimum),
             ActionRefused::class,

@@ -5,7 +5,7 @@ namespace Modules\Leads\Data;
 final readonly class BusinessFilter
 {
     /**
-     * @param  string|null  $search  part of the name, contact person, mobile, email or website
+     * @param  string|null  $search  a business ID, or part of the name, contact person, mobile, email or website
      */
     public function __construct(
         public ?string $search = null,

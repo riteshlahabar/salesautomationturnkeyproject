@@ -18,6 +18,8 @@ enum AuditAction: string implements HasLabel
     case Imported = 'imported';
     case ResearchStarted = 'research_started';
     case DemoStarted = 'demo_started';
+    case MadeByAi = 'made_by_ai';
+    case CleanedUp = 'cleaned_up';
     case Approved = 'approved';
     case SentBack = 'sent_back';
     case SendingStarted = 'sending_started';
@@ -25,6 +27,6 @@ enum AuditAction: string implements HasLabel
 
     public function getLabel(): string
     {
-        return ucfirst(str_replace('_', ' ', $this->value));
+        return $this === self::MadeByAi ? 'Made by AI' : ucfirst(str_replace('_', ' ', $this->value));
     }
 }

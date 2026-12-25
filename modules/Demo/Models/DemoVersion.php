@@ -8,11 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
+use Modules\Audit\Concerns\KeepsHistory;
+use Modules\Audit\Contracts\Auditable;
 
 /** One answer of the AI, first or repaired, with its file. */
-class DemoVersion extends Model
+class DemoVersion extends Model implements Auditable
 {
-    use HasUuids;
+    use HasUuids, KeepsHistory;
 
     protected $fillable = [
         'version',
@@ -23,6 +25,27 @@ class DemoVersion extends Model
         'file_hash',
         'is_publishable',
     ];
+
+    public function auditType(): string
+    {
+        return 'Demo';
+    }
+
+    public function auditName(): string
+    {
+        return "{$this->demo->business->business_name} (version {$this->version})";
+    }
+
+    public function auditValues(array $values): array
+    {
+        return $values;
+    }
+
+    /** The file and the test result are filled once. */
+    protected function openFields(): array
+    {
+        return array_filter(['file_path', 'file_hash', 'is_publishable'], fn (string $field): bool => $this->getOriginal($field) === null);
+    }
 
     protected function casts(): array
     {

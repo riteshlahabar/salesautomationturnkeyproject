@@ -3,12 +3,15 @@
 namespace Modules\Research\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Audit\Concerns\KeepsHistory;
 use Modules\Research\Enums\ClaimKind;
 use Modules\Research\Enums\Confidence;
 use Modules\Research\Enums\OpportunityCategory;
 
 class TechnologyOpportunity extends Model
 {
+    use KeepsHistory;
+
     protected $fillable = [
         'dossier_id',
         'category',

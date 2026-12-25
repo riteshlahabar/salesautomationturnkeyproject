@@ -4,12 +4,15 @@ namespace Modules\Solution\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Modules\Audit\Concerns\KeepsHistory;
 use Modules\Catalogue\Models\Component;
 use Modules\Catalogue\Models\Service;
 use Modules\Solution\Enums\Fit;
 
 class SolutionModule extends Model
 {
+    use KeepsHistory;
+
     protected $fillable = [
         'solution_id',
         'is_optional',

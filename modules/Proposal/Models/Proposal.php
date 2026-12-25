@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Audit\Concerns\KeepsHistory;
 use Modules\Audit\Contracts\Auditable;
 use Modules\IntentScore\Models\SentProposal;
 use Modules\Leads\Models\Business;
@@ -16,6 +17,8 @@ use Modules\Proposal\Policies\ProposalPolicy;
 #[UsePolicy(ProposalPolicy::class)]
 class Proposal extends Model implements Auditable
 {
+    use KeepsHistory;
+
     protected $fillable = ['business_id'];
 
     /** @return BelongsTo<Business, $this> */

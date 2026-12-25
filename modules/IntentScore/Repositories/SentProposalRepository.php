@@ -7,8 +7,10 @@ use Illuminate\Support\Facades\DB;
 use Modules\IntentScore\Data\Engagement;
 use Modules\IntentScore\Data\PublishedProposal;
 use Modules\IntentScore\Enums\IntentLevel;
+use Modules\IntentScore\Models\EngagementEvent;
 use Modules\IntentScore\Models\SentProposal;
 use Modules\IntentScore\Models\SentVersion;
+use Modules\Leads\Enums\BusinessStatus;
 
 class SentProposalRepository
 {
@@ -116,5 +118,21 @@ class SentProposalRepository
             ->update(['high_interest_announced_at' => now()]) === 1;
 
         return $isClaimed ? SentProposal::query()->find($id) : null;
+    }
+
+    /** @return list<int> Ids in the Proposal module of the proposals that reached this step */
+    public function proposalIdsAt(BusinessStatus $status): array
+    {
+        $query = SentProposal::query();
+
+        $reached = match ($status) {
+            BusinessStatus::ProposalSent => $query->has('versions'),
+            BusinessStatus::ProposalOpened => $query->whereRelation('events', 'type', EngagementEvent::PAGE_OPENED),
+            BusinessStatus::HighInterest => $query->whereNotNull('high_interest_announced_at'),
+            BusinessStatus::MeetingBooked => $query->whereRelation('events', 'type', EngagementEvent::MEETING_BOOKED),
+            default => null,
+        };
+
+        return $reached?->pluck('proposal_id')->all() ?? [];
     }
 }

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Demo;
 
 use Filament\Actions\Testing\TestAction;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
@@ -87,8 +88,9 @@ class DemoScreenTest extends DemoTestCase
         $version = DemoVersion::query()->sole();
         $content = $version->content;
         $content['screens']['S2']['menu'] = $evil;
-        $version->update(['content' => $content]);
-        $version->tests()->update(['findings' => json_encode([['severity' => 'critical', 'check' => 'x', 'message' => $evil, 'part' => 'S2']])]);
+        // Straight into the tables, because the models refuse to change a version.
+        DB::table('demo_versions')->update(['content' => json_encode($content)]);
+        DB::table('demo_tests')->update(['findings' => json_encode([['severity' => 'critical', 'check' => 'x', 'message' => $evil, 'part' => 'S2']])]);
         $this->business->update(['business_name' => $evil]);
         $this->signInWithMenus(Menu::Demos);
 

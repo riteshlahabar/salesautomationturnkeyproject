@@ -4,10 +4,13 @@ namespace Modules\Ai\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Ai\Enums\AiCallStatus;
+use Modules\Audit\Concerns\KeepsHistory;
 
 /** One charged question to the AI. Money is in nano-USD: 1,000,000,000 = 1 US dollar. */
 class AiUsage extends Model
 {
+    use KeepsHistory;
+
     protected $fillable = [
         'month',
         'task',
@@ -23,6 +26,12 @@ class AiUsage extends Model
         'error',
         'business_id',
     ];
+
+    /** A run gets its result once. */
+    protected function openFields(): array
+    {
+        return $this->getOriginal('status') === AiCallStatus::Running ? $this->getFillable() : [];
+    }
 
     protected function casts(): array
     {

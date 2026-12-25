@@ -4,6 +4,9 @@ namespace Modules\Proposal\Actions;
 
 use Illuminate\Support\Facades\DB;
 use Modules\Ai\Contracts\AiClient;
+use Modules\Audit\Services\AuditRecorder;
+use Modules\Leads\Actions\ReportBusinessStep;
+use Modules\Leads\Enums\BusinessStatus;
 use Modules\Proposal\Enums\VersionStatus;
 use Modules\Proposal\Models\ProposalVersion;
 use Modules\Proposal\Prompts\ProposalPrompt;
@@ -21,6 +24,8 @@ class WriteTexts
         private readonly ClientClaims $claims,
         private readonly AnswerTidy $tidy,
         private readonly VersionWriter $versions,
+        private readonly AuditRecorder $audit,
+        private readonly ReportBusinessStep $step,
     ) {}
 
     public function handle(int $versionId): void
@@ -33,8 +38,13 @@ class WriteTexts
 
         $claims = $this->claims->forSolution($version->solution_id);
         $request = ProposalPrompt::request($version->proposal->business, $version->input()->offer, $claims);
-        $content = $this->tidy->tidy($this->ai->structured($request)->data, $claims, $version->details);
+        $answer = $this->ai->structured($request);
+        $content = $this->tidy->tidy($answer->data, $claims, $version->details);
 
-        DB::transaction(fn () => $this->versions->fill($version, $content));
+        DB::transaction(function () use ($version, $content, $answer): void {
+            $this->versions->fill($version, $content);
+            $this->audit->madeByAi($version, 'Proposal', $answer->usageId);
+            $this->step->handle($version->proposal->business_id, BusinessStatus::ProposalReady);
+        });
     }
 }

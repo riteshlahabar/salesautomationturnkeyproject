@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Modules\Ai\Contracts\AiClient;
+use Modules\Audit\Services\AuditRecorder;
 use Modules\Research\Enums\ClaimKind;
 use Modules\Research\Enums\Confidence;
 use Modules\Research\Enums\OpportunityCategory;
@@ -29,14 +30,16 @@ class AnalyseBusiness
         private readonly EvidenceResolver $evidence,
         private readonly InjectionFilter $filter,
         private readonly DossierRepository $dossiers,
+        private readonly AuditRecorder $audit,
     ) {}
 
     public function handle(ResearchDossier $dossier): void
     {
         $facts = $this->dossiers->claims($dossier);
-        $answer = $this->ai->structured(AnalysisPrompt::request($dossier->business, $facts))->data;
+        $result = $this->ai->structured(AnalysisPrompt::request($dossier->business, $facts));
+        $answer = $result->data;
 
-        DB::transaction(function () use ($dossier, $facts, $answer): void {
+        DB::transaction(function () use ($dossier, $facts, $answer, $result): void {
             foreach (array_slice($answer['conclusions'], 0, self::MOST_CONCLUSIONS) as $conclusion) {
                 $this->saveConclusion($dossier, $facts, $conclusion);
             }
@@ -48,6 +51,7 @@ class AnalyseBusiness
             $conflicts = $this->markConflicts($facts, $answer['conflicts']);
             $dossier->analysed_at = now();
             $this->dossiers->addLimitations($dossier, [...$conflicts, ...$this->missing($dossier)]);
+            $this->audit->madeByAi($dossier, 'Analysis', $result->usageId);
         });
     }
 

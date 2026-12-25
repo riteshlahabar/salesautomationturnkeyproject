@@ -18,7 +18,7 @@ class ImportPartRepository
      * @param  list<RowDecision>  $decisions  rows to add; their candidates get the new id
      * @return array<int, int> id of each new business => row number
      */
-    public function addBusinesses(array $decisions): array
+    public function addBusinesses(LeadImportBatch $batch, array $decisions): array
     {
         if ($decisions === []) {
             return [];
@@ -33,6 +33,8 @@ class ImportPartRepository
             $records[] = [
                 ...$decision->row->data,
                 ...array_intersect_key($decision->candidate->values, array_flip(MatchKeys::COLUMNS)),
+                'source_upload_id' => $batch->id,
+                'source_row_number' => $decision->row->number,
                 'is_active' => true,
                 'created_at' => $now,
                 'updated_at' => $now,
@@ -67,6 +69,7 @@ class ImportPartRepository
             'data' => json_encode($decision->row->data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
             'reasons' => json_encode($decision->reasons, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
             'matched_business_id' => $decision->matched?->businessId,
+            'matched_row_number' => $decision->matched?->waitingRow(),
             'created_at' => $now,
             'updated_at' => $now,
         ], $decisions));

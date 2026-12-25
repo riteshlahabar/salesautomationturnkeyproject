@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Proposal;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 use Modules\Access\Menus\Menu;
@@ -210,7 +211,8 @@ class ProposalScreensTest extends ProposalTestCase
         $version = $this->written();
         $evil = '<script>alert(1)</script>';
         $this->business->update(['business_name' => $evil]);
-        ProposalVersion::query()->whereKey($version->id)->update([
+        // Straight into the table, because the model refuses to change a written version.
+        DB::table('proposal_versions')->where('id', $version->id)->update([
             'details' => json_encode([...$version->details, 'business_name' => $evil]),
             'fields' => json_encode([...$version->fields, 'personalized_message' => $evil, 'opportunity' => $evil]),
             'sent_back_reason' => $evil,

@@ -3,16 +3,22 @@
 namespace Modules\Audit\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use LogicException;
 
 /**
- * @extends Builder<AuditLog>
+ * Refuses to change or delete many records at once. A single record is checked by KeepsHistory.
+ *
+ * @template TModel of Model
+ *
+ * @extends Builder<TModel>
  */
-class AppendOnlyBuilder extends Builder
+class HistoryBuilder extends Builder
 {
-    public function update(array $values): never
+    public function update(array $values): int
     {
-        $this->refuse();
+        // Only a saved record that saves itself comes here with a model that exists.
+        return $this->getModel()->exists ? parent::update($values) : $this->refuse();
     }
 
     public function upsert(array $values, $uniqueBy, $update = null): never
@@ -40,8 +46,13 @@ class AppendOnlyBuilder extends Builder
         $this->refuse();
     }
 
+    public function truncate(): never
+    {
+        $this->refuse();
+    }
+
     private function refuse(): never
     {
-        throw new LogicException('The audit log can only be added to.');
+        throw new LogicException('History can only be added to.');
     }
 }

@@ -2,7 +2,9 @@
 
 namespace Modules\Demo\Actions;
 
+use Illuminate\Support\Facades\DB;
 use Modules\Ai\Contracts\AiClient;
+use Modules\Audit\Services\AuditRecorder;
 use Modules\Demo\Content\ContentTidy;
 use Modules\Demo\Data\DemoReport;
 use Modules\Demo\Data\Finding;
@@ -18,6 +20,7 @@ class RepairDemo
         private readonly AiClient $ai,
         private readonly ContentTidy $tidy,
         private readonly DemoRepository $demos,
+        private readonly AuditRecorder $audit,
     ) {}
 
     public function handle(Demo $demo, DemoVersion $version, DemoReport $report): DemoVersion
@@ -25,9 +28,14 @@ class RepairDemo
         $spec = $demo->demoSpec();
         $parts = array_values(array_unique(array_map(fn (Finding $finding): string => (string) $finding->part, $report->critical())));
         $findings = array_values(array_filter($report->findings, fn (Finding $finding): bool => in_array($finding->part, $parts, true)));
-        $answer = $this->ai->structured(DemoPrompt::repair($demo->business, $spec, $version->content, $findings))->data;
-        $content = $this->tidy->merge($version->content, $this->tidy->tidy($answer, $spec), $parts);
+        $answer = $this->ai->structured(DemoPrompt::repair($demo->business, $spec, $version->content, $findings));
+        $content = $this->tidy->merge($version->content, $this->tidy->tidy($answer->data, $spec), $parts);
 
-        return $this->demos->addVersion($demo, $content, $version->repair_attempt + 1);
+        return DB::transaction(function () use ($demo, $content, $version, $answer): DemoVersion {
+            $repaired = $this->demos->addVersion($demo, $content, $version->repair_attempt + 1);
+            $this->audit->madeByAi($repaired, 'Demo repair', $answer->usageId);
+
+            return $repaired;
+        });
     }
 }
