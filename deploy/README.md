@@ -148,20 +148,21 @@ of that job is over (at most 31 minutes).
 
 ### Failed jobs
 
-The best way is the button on the Businesses, Solutions or Demos list: it starts the work again.
-By command:
+Put the reason right first (`queue:failed` and the page of the record show it). Then:
 
     php artisan queue:failed          # list
     php artisan queue:retry <id>      # one again, or: all
     php artisan queue:forget <id>     # take it off the list
 
 A retry goes on at the step that failed, so finished AI steps are not paid again, and the portal
-keeps one proposal and one link. An Excel upload is not retried: upload the file again, rows that
+keeps one proposal and one link. The buttons "Research again", "Design again" and "Make a new demo" on the
+screens also start work again, but can cost a new AI call. An Excel upload is not retried: upload the file again, rows that
 were saved are found as duplicates.
 
 ## Logs
 
-- App: `storage/logs/laravel-<date>.log`, 14 days. Values of database queries are left out.
+- App: `storage/logs/laravel-<date>.log`, 14 days. The values of a database query are left out; only
+  PostgreSQL itself can name one, for example a mobile number that is there twice.
 - Worker: `journalctl -u <name>-worker`. Website: `/var/log/nginx/<name>.*.log`.
 
 ## Redis
