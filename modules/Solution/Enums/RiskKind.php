@@ -2,8 +2,13 @@
 
 namespace Modules\Solution\Enums;
 
-enum RiskKind: string
+use Filament\Support\Contracts\HasLabel;
+use Modules\Shared\Support\LabelFromValue;
+
+enum RiskKind: string implements HasLabel
 {
+    use LabelFromValue;
+
     case Dependency = 'dependency';
     case Risk = 'risk';
 }

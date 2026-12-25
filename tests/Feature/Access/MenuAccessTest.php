@@ -22,6 +22,7 @@ class MenuAccessTest extends PanelTestCase
     private const array PATHS = [
         'businesses' => '/admin/businesses',
         'research' => '/admin/research',
+        'solutions' => '/admin/solutions',
         'users' => '/admin/users',
         'roles' => '/admin/roles',
         'services' => '/admin/services',
