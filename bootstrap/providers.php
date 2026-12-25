@@ -10,6 +10,7 @@ use Modules\IntentScore\Providers\IntentScoreServiceProvider;
 use Modules\Leads\Providers\LeadsServiceProvider;
 use Modules\Research\Providers\ResearchServiceProvider;
 use Modules\Shared\Providers\SharedServiceProvider;
+use Modules\Solution\Providers\SolutionServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -21,5 +22,6 @@ return [
     LeadsServiceProvider::class,
     ResearchServiceProvider::class,
     IntentScoreServiceProvider::class,
+    SolutionServiceProvider::class,
     AdminPanelProvider::class,
 ];
