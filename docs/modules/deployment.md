@@ -40,6 +40,6 @@ Redis and server backups are not in Phase 1.
 
 ## Scheduler and queue
 - [ ] A queue worker that always runs (PM2 or systemd); `DB_QUEUE_RETRY_AFTER` stays 1860
-- [ ] Separate queue for uploads, so they do not wait behind research
+- [x] Own queue for uploads: `queue:work --queue=uploads,default`
 - [ ] PHP `upload_max_filesize` of 2 MB or more
 - [ ] Cron every minute for `php artisan schedule:run`
