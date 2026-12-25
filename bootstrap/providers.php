@@ -9,6 +9,7 @@ use Modules\Catalogue\Providers\CatalogueServiceProvider;
 use Modules\Demo\Providers\DemoServiceProvider;
 use Modules\IntentScore\Providers\IntentScoreServiceProvider;
 use Modules\Leads\Providers\LeadsServiceProvider;
+use Modules\Proposal\Providers\ProposalServiceProvider;
 use Modules\Research\Providers\ResearchServiceProvider;
 use Modules\Shared\Providers\SharedServiceProvider;
 use Modules\Solution\Providers\SolutionServiceProvider;
@@ -25,5 +26,6 @@ return [
     IntentScoreServiceProvider::class,
     SolutionServiceProvider::class,
     DemoServiceProvider::class,
+    ProposalServiceProvider::class,
     AdminPanelProvider::class,
 ];
