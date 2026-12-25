@@ -74,18 +74,18 @@ prepare_app() {
 
 check_app() {
     step "Check the app"
-    local url code try answer
+    local url code answer
     url="$(env_value APP_URL)"
     code="$(curl --silent --output /dev/null --max-time 20 --write-out '%{http_code}' "$url/up" || true)"
     [ "$code" = 200 ] || fail "$url/up answers $code and not 200. See storage/logs and the nginx log."
 
-    # The worker needs a moment to come back.
-    for try in 1 2 3 4 5 6 7 8 9; do
+    # The worker needs a moment to stop and to come back.
+    for _ in 1 2 3 4 5 6 7 8 9; do
+        sleep 10
         if answer="$(php artisan health:check --only=database,worker,disk)"; then
             say "$answer"
             return
         fi
-        [ "$try" -eq 9 ] || sleep 10
     done
 
     say "$answer"

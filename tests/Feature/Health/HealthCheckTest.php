@@ -3,6 +3,7 @@
 namespace Tests\Feature\Health;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Queue\Events\Looping;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
@@ -53,6 +54,16 @@ class HealthCheckTest extends TestCase
 
         $this->travel(20)->seconds();
         $this->artisan('health:check --only=worker')->assertFailed()->expectsOutputToContain('NOT OK  worker: gives no sign');
+    }
+
+    public function test_a_worker_that_stops_in_the_normal_way_is_seen_at_once(): void
+    {
+        $this->runWorker();
+        $this->artisan('health:check --only=worker')->assertSuccessful();
+
+        $this->artisan('queue:work', ['--stop-when-empty' => true, '--sleep' => 0]);
+
+        $this->artisan('health:check --only=worker')->assertFailed();
     }
 
     public function test_a_worker_counts_as_alive_for_as_long_as_its_job_may_take(): void
@@ -147,10 +158,10 @@ class HealthCheckTest extends TestCase
         $this->get('/up')->assertOk()->assertDontSee(['worker', 'backup', 'queue']);
     }
 
-    /** Looks for work one time, as the worker on the server does every few seconds. */
+    /** The sign of a worker that looks for work, as on the server every few seconds. */
     private function runWorker(): void
     {
-        $this->artisan('queue:work', ['--stop-when-empty' => true, '--sleep' => 0]);
+        event(new Looping('database', 'uploads,default'));
     }
 
     private function backup(int $hoursAgo = 0): void

@@ -5,6 +5,7 @@ namespace Modules\Health\Providers;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Queue\Events\Looping;
+use Illuminate\Queue\Events\WorkerStopping;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Modules\Health\Checks\BackupCheck;
@@ -41,6 +42,7 @@ class HealthServiceProvider extends ServiceProvider
         $this->commands([CheckHealthCommand::class]);
         Event::listen(Looping::class, [WorkerPulse::class, 'looking']);
         Event::listen(JobProcessing::class, [WorkerPulse::class, 'working']);
+        Event::listen(WorkerStopping::class, [WorkerPulse::class, 'stopping']);
 
         // A problem is written to the daily log, so it can be seen since when it is there.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
