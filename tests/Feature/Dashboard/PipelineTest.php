@@ -104,6 +104,8 @@ class PipelineTest extends DashboardTestCase
             'Solutions failed' => 0,
             'Demos blocked by their test' => 0,
             'Demos failed' => 1,
+            'Proposals waiting for approval' => 0,
+            'Proposals not written because of a problem' => 0,
             'Proposals not sent because of a problem' => 1,
         ], $this->byLabel($work->waiting));
         $this->assertSame(['Research' => 1, 'Solutions' => 0, 'Demos' => 0], $this->byLabel($work->running));

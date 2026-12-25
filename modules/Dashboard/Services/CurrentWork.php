@@ -8,6 +8,7 @@ use Modules\Dashboard\Enums\Area;
 use Modules\Dashboard\Repositories\EngagementRepository;
 use Modules\Dashboard\Repositories\WorkRepository;
 use Modules\Demo\Enums\DemoStatus;
+use Modules\Proposal\Enums\VersionStatus;
 use Modules\Research\Enums\DossierStatus;
 use Modules\Solution\Enums\SolutionStatus;
 
@@ -16,7 +17,7 @@ class CurrentWork
 {
     public function __construct(
         private readonly WorkRepository $work,
-        private readonly EngagementRepository $proposals,
+        private readonly EngagementRepository $sent,
         private readonly DashboardAccess $access,
         private readonly Links $links,
     ) {}
@@ -48,8 +49,9 @@ class CurrentWork
         }
 
         if ($this->access->allows(Area::Proposals)) {
-            // The Proposal module adds its line "Proposals waiting for approval" here.
-            $waiting[] = new Count('Proposals not sent because of a problem', $this->proposals->countFailedSendings(), $this->links->list(Area::Proposals));
+            $waiting[] = $this->proposals('Proposals waiting for approval', VersionStatus::Waiting);
+            $waiting[] = $this->proposals('Proposals not written because of a problem', VersionStatus::Failed);
+            $waiting[] = new Count('Proposals not sent because of a problem', $this->sent->countFailedSendings(), $this->links->list(Area::Proposals));
         }
 
         return new WorkInHand($waiting, $running);
@@ -68,5 +70,10 @@ class CurrentWork
     private function demos(string $label, DemoStatus $status): Count
     {
         return new Count($label, $this->work->demos($status), $this->links->list(Area::Demos, $status->value));
+    }
+
+    private function proposals(string $label, VersionStatus $status): Count
+    {
+        return new Count($label, $this->work->proposals($status), $this->links->list(Area::Proposals, $status->value));
     }
 }

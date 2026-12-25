@@ -6,6 +6,7 @@ use Modules\Demo\Contracts\DemoSpecSource;
 use Modules\Demo\Data\DemoSpec;
 use Modules\Demo\Data\Finding;
 use Modules\Demo\Enums\DemoStatus;
+use Modules\Demo\Events\DemoReady;
 use Modules\Demo\Exceptions\UnusableSpec;
 use Modules\Demo\Models\Demo;
 use Modules\Demo\Repositories\DemoRepository;
@@ -25,16 +26,19 @@ class RunDemo
     {
         $demo = $this->demos->forSolution($solutionId) ?? $this->demos->create($this->spec($solutionId));
 
-        if ($demo->status->isFinished()) {
-            return;
+        if (! $demo->status->isFinished()) {
+            $demo->update([
+                'status' => DemoStatus::Running,
+                'failure_reason' => null,
+                'spec' => $demo->spec ?? get_object_vars($this->spec($solutionId)),
+            ]);
+            $demo->update(['status' => $this->work($demo)]);
         }
 
-        $demo->update([
-            'status' => DemoStatus::Running,
-            'failure_reason' => null,
-            'spec' => $demo->spec ?? get_object_vars($this->spec($solutionId)),
-        ]);
-        $demo->update(['status' => $this->work($demo)]);
+        // Also for a finished demo: a try that died just before this line would otherwise tell nobody.
+        if ($demo->status === DemoStatus::Ready) {
+            event(new DemoReady($solutionId));
+        }
     }
 
     private function work(Demo $demo): DemoStatus

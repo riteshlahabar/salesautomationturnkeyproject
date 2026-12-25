@@ -30,6 +30,7 @@ class MenuAccessTest extends PanelTestCase
         'components' => '/admin/components',
         'minimum_prices' => '/admin/minimum-prices',
         'demos' => '/admin/demos',
+        'proposals' => '/admin/proposals',
         'audit_log' => '/admin/audit-log',
     ];
 
