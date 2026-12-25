@@ -7,6 +7,7 @@ use Livewire\Attributes\Locked;
 use Modules\Proposal\Enums\ProposalState;
 use Modules\Proposal\Filament\Resources\Proposals\ProposalActions;
 use Modules\Proposal\Filament\Resources\Proposals\ProposalResource;
+use Modules\Proposal\Filament\Resources\Proposals\ResultAction;
 use Modules\Proposal\Models\Proposal;
 use Modules\Proposal\Models\ProposalVersion;
 use Modules\Proposal\Repositories\ProposalRepository;
@@ -75,17 +76,18 @@ class ViewProposal extends Page
 
     protected function getHeaderActions(): array
     {
-        return ProposalActions::make(
-            fn (): ProposalVersion => $this->version(),
-            fn (): ProposalState => $this->state(),
-            fn () => $this->version = $this->state = null,
-        );
+        $forget = fn () => $this->version = $this->state = null;
+
+        return [
+            ...ProposalActions::make(fn (): ProposalVersion => $this->version(), fn (): ProposalState => $this->state(), $forget),
+            ResultAction::make(fn (): Proposal => $this->version()->proposal, $forget),
+        ];
     }
 
     private function version(): ProposalVersion
     {
         return $this->version ??= ProposalVersion::query()
-            ->with(['proposal.business', 'proposal.latestVersion', 'proposal.sent.versions', 'decider', 'demoVersion.demo'])
+            ->with(['proposal.business', 'proposal.latestVersion', 'proposal.sent.versions', 'proposal.result.recorder', 'decider', 'demoVersion.demo'])
             ->findOrFail($this->versionId);
     }
 

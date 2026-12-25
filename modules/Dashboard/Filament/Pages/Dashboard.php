@@ -18,7 +18,9 @@ use Modules\Dashboard\Services\CurrentWork;
 use Modules\Dashboard\Services\DashboardAccess;
 use Modules\Dashboard\Services\Links;
 use Modules\Dashboard\Services\NextActions;
+use Modules\Dashboard\Services\OpportunityOverview;
 use Modules\Dashboard\Services\Pipeline;
+use Modules\Dashboard\Services\Sales;
 
 /** The first page after signing in. Read only, apart from marking alerts as read. */
 class Dashboard extends Page
@@ -99,22 +101,27 @@ class Dashboard extends Page
             'work' => app(CurrentWork::class)->now(),
             'ai' => $ai,
             'links' => app(Links::class),
-            ...$this->proposalData(),
+            'opportunities' => app(OpportunityOverview::class)->now(),
+            'opportunitiesWithoutSent' => app(OpportunityOverview::class)->hidesSent(),
+            ...$this->proposalData($period),
         ];
     }
 
     /** @return array<string, mixed> Null for users without the proposals menu */
-    private function proposalData(): array
+    private function proposalData(DashboardPeriod $period): array
     {
         if (! app(DashboardAccess::class)->allows(Area::Proposals)) {
-            return ['alerts' => null, 'visits' => null, 'meetings' => null];
+            return ['alerts' => null, 'visits' => null, 'meetings' => null, 'value' => null, 'results' => null];
         }
 
         $proposals = app(EngagementRepository::class);
+        $sales = app(Sales::class);
 
         return [
             'alerts' => app(AlertRepository::class)->newestFor(auth()->id()),
             'visits' => $proposals->lastVisited(self::LIST_LENGTH),
+            'value' => $sales->value($period->start()),
+            'results' => $sales->results($period->start()),
             'meetings' => $proposals->meetingsFrom(DashboardPeriod::startOfToday()->utc(), self::LIST_LENGTH),
         ];
     }

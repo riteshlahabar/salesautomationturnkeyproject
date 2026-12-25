@@ -28,3 +28,7 @@ A person approves every version; nothing is sent automatically. Sending is Phase
 - [x] Ready-to-publish status (PROP-017)
 - [x] Approval step (plan, Phase 3)
 - [ ] Not decided: does the user approve every pilot proposal? (waiting for the user)
+
+## Result
+- [x] Won or lost on a sent proposal, with deal value and advance or the lost reason; can be
+  corrected, each change in the audit log (SALE-013 to SALE-015)

@@ -40,6 +40,7 @@ class PipelineTest extends DashboardTestCase
             'Qualified' => 1,
             'Solution ready' => 1,
             'Demo ready' => 1,
+            'Proposal made' => 0,
             'Proposal sent' => 2,
             'Proposal opened' => 1,
             'High interest' => 1,

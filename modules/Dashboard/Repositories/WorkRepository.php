@@ -99,8 +99,8 @@ class WorkRepository
         return LeadImportRow::query()->where('status', ImportRowStatus::Review);
     }
 
-    /** @return Builder<Solution> */
-    private function newestSolutions(): Builder
+    /** @return Builder<Solution> The newest of each business */
+    public function newestSolutions(): Builder
     {
         return Solution::query()->whereNotExists(fn (QueryBuilder $newer) => $newer
             ->from('solutions as newer')

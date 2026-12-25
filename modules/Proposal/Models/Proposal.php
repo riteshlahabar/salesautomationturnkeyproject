@@ -45,6 +45,18 @@ class Proposal extends Model implements Auditable
         return $this->hasOne(SentProposal::class);
     }
 
+    /** @return HasOne<ProposalResult, $this> Won or lost, when a person has recorded it */
+    public function result(): HasOne
+    {
+        return $this->hasOne(ProposalResult::class);
+    }
+
+    /** At least one version arrived in the portal. */
+    public function isSent(): bool
+    {
+        return $this->sent !== null && $this->sent->versions->isNotEmpty();
+    }
+
     public function auditType(): string
     {
         return 'Proposal';
