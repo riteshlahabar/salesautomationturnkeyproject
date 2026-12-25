@@ -63,9 +63,9 @@ main() {
     paused=yes
     stop_visitors
     git pull --ff-only --quiet
+    changed=yes
     git log --oneline "$previous..HEAD"
     if [ "$(git rev-parse HEAD)" != "$previous" ]; then
-        changed=yes
         printf '%s\n' "$previous" >"$STATE_DIR/previous-commit"
     elif [ -f "$STATE_DIR/previous-commit" ]; then
         # The same code again, for example after an error: "back" is still the code from before it.
@@ -74,7 +74,6 @@ main() {
 
     install_code
     step "Change the database"
-    changed=yes
     php artisan migrate --force
     prepare_app
     check_app
