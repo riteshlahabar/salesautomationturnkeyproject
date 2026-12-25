@@ -57,7 +57,7 @@ install_code() {
 
 prepare_app() {
     step "Copy the files of the admin panel"
-    php artisan filament:assets
+    php artisan filament:assets --quiet
 
     step "Save settings, routes, events and pages for speed"
     php artisan config:cache
