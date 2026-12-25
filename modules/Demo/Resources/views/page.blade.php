@@ -10,26 +10,26 @@
 {{-- Only these two are printed as they are: our own files. --}}
 <style>{!! $style !!}</style>
 </head>
-<body>
+<body class="{{ $look->classes() }}">
 <p class="sample-bar" data-label="sample">Demo with sample data. Nothing here is real, sent or saved.</p>
 <header class="top">
+<div class="bar-row">
 <div class="brand">
 <span class="mark" aria-hidden="true">{{ mb_strtoupper(mb_substr($business, 0, 1)) }}</span>
 <strong data-business="name">{{ $business }}</strong>
 </div>
 <button type="button" class="menu-button" data-do="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+</div>
+@includeUnless($look->hasSideMenu(), 'demo::menu')
 </header>
 <div class="frame">
-<nav id="menu" aria-label="Main menu">
-<button type="button" data-go="start" aria-current="page">Start</button>
-@foreach ($screens as $id => $screen)
-<button type="button" data-go="{{ $id }}" data-part="{{ $id }}">{{ $screen['menu'] }}</button>
-@endforeach
-</nav>
+@includeWhen($look->hasSideMenu(), 'demo::menu')
 <main>
 <section id="start" class="screen" data-screen="start" data-part="start">
+<div class="hero">
 <h1 tabindex="-1">Welcome to <span data-business="name">{{ $business }}</span></h1>
 <p class="intro">{{ $welcome }}</p>
+</div>
 <h2>What you can try</h2>
 <div class="cards">
 @foreach ($screens as $id => $screen)

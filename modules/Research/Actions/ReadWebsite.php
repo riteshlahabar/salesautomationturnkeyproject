@@ -47,6 +47,7 @@ class ReadWebsite
             }
 
             $dossier->website_read_at = now();
+            $dossier->website_colours = $reading->colours;
             $this->dossiers->addLimitations($dossier, [...$reading->limitations, self::NEVER_CHECKED]);
         });
     }

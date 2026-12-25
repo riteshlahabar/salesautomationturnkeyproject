@@ -16,5 +16,6 @@ final readonly class ReadPage
         public bool $isMadeForPhones,
         public bool $hasForm,
         public CarbonImmutable $fetchedAt,
+        public PageStyle $style,
     ) {}
 }

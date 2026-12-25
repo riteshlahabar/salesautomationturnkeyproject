@@ -8,7 +8,6 @@ use Modules\Demo\Data\DemoSpec;
  * Puts an answer of the AI in the form the page is built from: known parts only, sorted by id, limited in size.
  *
  * @phpstan-type Content array{
- *     theme: string,
  *     welcome: string,
  *     screens: array<string, array{menu: string, heading: string, intro: string, blocks: list<array<string, mixed>>}>,
  *     workflows: array<string, array{screen: string, title: string, steps: list<array{title: string, text: string, result: string}>}>,
@@ -33,7 +32,6 @@ class ContentTidy
         $workflows = $this->byId($answer['workflows'], SpecParts::workflows($spec));
 
         return [
-            'theme' => $answer['theme'],
             'welcome' => Text::line($answer['welcome'], Text::SENTENCE),
             'screens' => $screens,
             'workflows' => array_map(fn (array $workflow): array => $this->workflow($workflow, $spec), $workflows),

@@ -21,6 +21,7 @@ class WebsiteReader
         private readonly PageFetcher $fetcher,
         private readonly PagePicker $picker,
         private readonly InjectionFilter $filter,
+        private readonly WebsiteColourReader $colours,
     ) {}
 
     public function read(?string $website): WebsiteReading
@@ -54,7 +55,7 @@ class WebsiteReader
             $this->limitations[] = 'The website shows almost no text without a browser, so little could be read.';
         }
 
-        return new WebsiteReading($pages, array_values(array_unique($this->limitations)));
+        return new WebsiteReading($pages, array_values(array_unique($this->limitations)), $this->colours->read($home, $this->fetcher, $deadline));
     }
 
     /** @return list<string> Without http or https in front, https is tried first */
@@ -112,6 +113,8 @@ class WebsiteReader
             $this->limitations[] = "Only the first part of {$response->url} was read, because the page is long.";
         }
 
+        $style = $html->style();
+
         return new ReadPage(
             $response->url,
             $html->title() === null ? null : $this->filter->clean($html->title()),
@@ -120,6 +123,7 @@ class WebsiteReader
             $html->isMadeForPhones(),
             $html->hasForm(),
             CarbonImmutable::now(),
+            new PageStyle($style['colour'], $style['css'], $this->fullLinks($response->url, $style['sheets'])),
         );
     }
 

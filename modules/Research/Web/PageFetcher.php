@@ -4,7 +4,7 @@ namespace Modules\Research\Web;
 
 use Carbon\CarbonImmutable;
 
-/** Reads one web page, only when it is the business's own website and its robots.txt allows it. */
+/** Reads one web page or style file, only when it is the business's own website and its robots.txt allows it. */
 class PageFetcher
 {
     /** @var array<string, RobotsRules> */
@@ -18,14 +18,33 @@ class PageFetcher
     /** @throws PageNotRead */
     public function fetch(string $url, CarbonImmutable $deadline): WebResponse
     {
+        $response = $this->get($url, $deadline);
+
+        if (! str_starts_with($response->contentType, 'text/html') && ! str_starts_with($response->contentType, 'application/xhtml+xml')) {
+            throw new PageNotRead('The address is not a web page.');
+        }
+
+        return $response;
+    }
+
+    /** @throws PageNotRead */
+    public function fetchStyle(string $url, CarbonImmutable $deadline): WebResponse
+    {
+        $response = $this->get($url, $deadline);
+
+        if (! str_starts_with($response->contentType, 'text/css')) {
+            throw new PageNotRead('The address is not a style file.');
+        }
+
+        return $response;
+    }
+
+    private function get(string $url, CarbonImmutable $deadline): WebResponse
+    {
         $response = $this->follower->get($url, $deadline, fn (SafeTarget $target) => $this->stopWhenNotAllowed($target, $deadline));
 
         if ($response->status !== 200) {
             throw new PageNotRead("The website answered with error {$response->status}.");
-        }
-
-        if (! str_starts_with($response->contentType, 'text/html') && ! str_starts_with($response->contentType, 'application/xhtml+xml')) {
-            throw new PageNotRead('The address is not a web page.');
         }
 
         return $response;

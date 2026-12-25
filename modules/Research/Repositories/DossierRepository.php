@@ -18,6 +18,12 @@ class DossierRepository
         return ResearchDossier::query()->where('business_id', $businessId)->orderByDesc('version')->first();
     }
 
+    /** A newer research that has not read the website yet says nothing about it. */
+    public function newestWithWebsiteRead(int $businessId): ?ResearchDossier
+    {
+        return ResearchDossier::query()->where('business_id', $businessId)->whereNotNull('website_read_at')->orderByDesc('version')->first();
+    }
+
     /** The newest version with everything a person reads; the text of the pages is left out. */
     public function reportFor(int $businessId): ?ResearchDossier
     {

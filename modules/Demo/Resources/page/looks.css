@@ -1,0 +1,65 @@
+/* The settings of a style: see Design/Style.php. Colours only come from Design/Palette.php. */
+.corners-square{--radius:3px;--radius-small:2px}
+.spacing-calm{--gap:24px;--pad:22px;--cell:12px 14px}
+.spacing-dense{--gap:14px;--pad:14px;--cell:7px 10px;font-size:15px}
+.headings-serif h1,.headings-serif h2,.headings-serif h3,.headings-serif .brand strong,.headings-serif .figure strong{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+.menu-top .block{scroll-margin-top:128px}
+.bar-solid .top{background:var(--brand);color:var(--on-brand)}
+.bar-solid .mark{background:var(--on-brand);color:var(--brand)}
+.bar-light .top{background:#fff;border-bottom:3px solid var(--accent)}
+.bar-light .mark{background:var(--brand);color:var(--on-brand)}
+.bar-deep .top{background:var(--deep);color:var(--on-deep);border-bottom:3px solid var(--stripe)}
+.bar-deep .mark{background:var(--accent);color:var(--on-accent)}
+/* Storefront */
+.style-storefront .hero{border-radius:var(--radius);border-bottom:6px solid var(--accent);background:var(--brand);color:var(--on-brand);padding:clamp(22px,5vw,52px) clamp(18px,4vw,44px)}
+.style-storefront .hero h1{font-size:clamp(24px,4vw,38px);line-height:1.15}
+.style-storefront .hero .intro{color:inherit;font-size:clamp(16px,2vw,18px)}
+.style-storefront #start .card{border-top:4px solid var(--brand-line)}
+/* Studio */
+.style-studio .hero{justify-items:center;padding:clamp(14px,4vw,40px) 0 clamp(6px,2vw,16px);text-align:center}
+.style-studio .hero h1{font-size:clamp(26px,4.4vw,42px);line-height:1.15}
+.style-studio .hero .intro{font-size:clamp(16px,2vw,18px)}
+.style-studio .hero::after{content:"";width:72px;height:3px;margin-top:10px;background:var(--brand-line)}
+.style-studio .figure{border-top:2px solid var(--brand-line);border-left:0;background:#fff;padding:12px 2px}
+.style-studio .figure strong{font-size:clamp(22px,3vw,30px)}
+.style-studio th,.style-care th{border-bottom:2px solid var(--brand-line);background:var(--tint);color:var(--brand-text)}
+.style-studio .steps li::before{border-radius:var(--radius-small)}
+/* Care */
+.style-care .hero{border-radius:var(--radius);background:var(--tint);padding:clamp(18px,3vw,30px)}
+.style-care .hero h1{color:var(--brand-text);font-size:clamp(22px,3vw,30px)}
+.style-care .hero .intro{color:#1f2933}
+/* Office */
+.style-office .hero{border:1px solid #dde3e9;border-left:5px solid var(--brand-line);border-radius:var(--radius);background:#fff;padding:14px 16px}
+.style-office .figure{border:1px solid #dde3e9;border-top:3px solid var(--brand-line);background:#fff}
+.style-office h1{font-size:22px}
+.style-office table{font-size:14px}
+/* Workshop */
+.style-workshop .hero{border-bottom:4px solid var(--brand-line);background:var(--tint);padding:clamp(16px,3vw,26px)}
+.style-workshop .hero h1{font-size:clamp(22px,3vw,30px)}
+.style-workshop .hero .intro{color:#1f2933}
+.style-workshop .figure{border-left-color:var(--stripe);background:var(--deep);color:var(--on-deep)}
+.style-workshop .figure span{color:inherit}
+.style-workshop #start .card{border-left:4px solid var(--brand-line)}
+.style-workshop .steps li::before{border-radius:var(--radius-small)}
+@media (min-width:801px){
+.menu-top .links{flex-direction:row;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:0 20px 10px}
+.menu-top nav button:hover{background:transparent;box-shadow:inset 0 -2px currentColor}
+.menu-top nav button[aria-current="page"]{background:#fff;color:var(--brand-text);box-shadow:none}
+.bar-solid.menu-top nav button[aria-current="page"]{background:var(--on-brand);color:var(--brand)}
+.style-studio .bar-row{justify-content:center;padding:16px 20px 8px}
+.style-studio .brand{font-size:22px}
+.style-studio .links{justify-content:center;gap:10px;padding-bottom:0}
+.style-studio nav button,.style-studio nav button[aria-current="page"]{border-bottom:3px solid transparent;border-radius:0}
+.style-studio nav button[aria-current="page"]{border-bottom-color:var(--brand-line)}
+.menu-side .links{position:sticky;top:88px;max-height:calc(100vh - 100px);overflow-y:auto}
+.style-care .frame{grid-template-columns:230px minmax(0,1fr)}
+.style-care .links{border:1px solid #dde3e9;border-radius:var(--radius);background:#fff;padding:10px}
+.style-office .bar-row{max-width:none}
+.style-office .frame{grid-template-columns:220px minmax(0,1fr);gap:0;max-width:none;min-height:calc(100vh - 156px);padding:0}
+.style-office nav{background:var(--deep);color:var(--on-deep)}
+.style-office .links{top:60px;gap:2px;padding:14px 10px}
+.style-office nav button{border-left:4px solid transparent}
+.style-office nav button:hover{border-left-color:currentColor;background:transparent}
+.style-office nav button[aria-current="page"]{border-left-color:var(--stripe);background:#fff;color:var(--brand-text)}
+.style-office main{max-width:1240px;padding:20px 24px}
+}
