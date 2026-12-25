@@ -27,7 +27,7 @@ class StatementEvidence
             $text,
             $evidence->claimIds,
             $evidence->isBasedOnUpload,
-            $this->isFact($evidence->claimIds, $evidence->isBasedOnUpload, $claims),
+            $this->isFact($section, $evidence->claimIds, $evidence->isBasedOnUpload, $claims),
         );
     }
 
@@ -43,7 +43,7 @@ class StatementEvidence
             return 'is not backed by the research';
         }
 
-        if ($statement->isFact && ! $this->isFact($statement->claimIds, $statement->isFromUpload, $claims)) {
+        if ($statement->isFact && ! $this->isFact($statement->section, $statement->claimIds, $statement->isFromUpload, $claims)) {
             return 'is shown as a fact, but the research only infers it';
         }
 
@@ -60,9 +60,10 @@ class StatementEvidence
      * @param  list<int>  $claimIds
      * @param  Collection<int, ResearchClaim>  $claims
      */
-    private function isFact(array $claimIds, bool $isFromUpload, Collection $claims): bool
+    private function isFact(Section $section, array $claimIds, bool $isFromUpload, Collection $claims): bool
     {
-        return $claimIds !== []
+        return $section->canBeFact()
+            && $claimIds !== []
             && ! $isFromUpload
             && $claims->only($claimIds)->every(fn (ResearchClaim $claim): bool => $claim->kind === ClaimKind::VerifiedFact);
     }

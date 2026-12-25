@@ -9,7 +9,7 @@ final readonly class Statement
 {
     /**
      * @param  list<int>  $claimIds
-     * @param  bool  $isFact  Every claim was seen on a page we read. The rest is shown as our own understanding
+     * @param  bool  $isFact  Every claim was seen on a page we read, and it is not our own view. The rest is shown as our own understanding
      */
     public function __construct(
         public Section $section,

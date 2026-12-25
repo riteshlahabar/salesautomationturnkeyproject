@@ -44,7 +44,7 @@ class WriteProposalTest extends ProposalTestCase
             $this->assertStringContainsString($part, $message);
         }
 
-        $this->assertSame('Orders without a paper book save your staff time.', $version->fields['opportunity']);
+        $this->assertSame('As we understand it: Orders without a paper book save your staff time.', $version->fields['opportunity']);
         $this->assertSame(['serve' => 'As we understand it: Families in Pune.'], $version->fields['answers']);
     }
 

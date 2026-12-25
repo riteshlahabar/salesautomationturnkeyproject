@@ -1,4 +1,4 @@
-<x-filament::section heading="What it is based on" description="Verified facts are shown as they are. The rest is shown to the client after the words &quot;As we understand it&quot;.">
+<x-filament::section heading="What it is based on" description="Verified facts are shown as they are. The rest is shown to the client after the words 'As we understand it'.">
     <div class="proposal-scroll">
         <table class="proposal-table">
             <thead><tr><th>Part</th><th class="proposal-wide">Sentence</th><th>Shown as</th><th class="proposal-wide">Research behind it</th></tr></thead>

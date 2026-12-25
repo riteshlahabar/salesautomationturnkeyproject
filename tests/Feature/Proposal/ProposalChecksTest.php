@@ -72,11 +72,13 @@ class ProposalChecksTest extends ProposalTestCase
         $this->written();
         $version = $this->edited(['statements' => [
             $this->statement('understanding', 'You sell to families.', ["C{$this->claim->id}", "C{$this->inference->id}"]),
-            $this->statement('opportunity', 'Your orders are in a book.', ["C{$this->claim->id}"]),
+            $this->statement('offer', 'You bring milk home.', ["C{$this->claim->id}"]),
+            $this->statement('opportunity', 'An order book on the phone would help you.', ["C{$this->claim->id}"]),
         ]]);
 
         $this->assertStringStartsWith('As we understand it: You sell to families.', $version->fields['personalized_message']);
-        $this->assertSame('Your orders are in a book.', $version->fields['opportunity']);
+        $this->assertSame('You bring milk home.', $version->fields['answers']['offer']);
+        $this->assertSame('As we understand it: An order book on the phone would help you.', $version->fields['opportunity']);
         $this->assertSame([], app(ProposalChecker::class)->problems($version));
 
         $this->claim->update(['kind' => 'inference']);

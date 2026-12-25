@@ -31,6 +31,12 @@ enum Section: string implements HasLabel
         };
     }
 
+    /** What could be better and what the owner wants is always our own view, however sure the research is. */
+    public function canBeFact(): bool
+    {
+        return $this !== self::Opportunity && $this !== self::Goal;
+    }
+
     public function mostStatements(): int
     {
         return in_array($this, self::ANSWERS, true) ? 2 : 4;
