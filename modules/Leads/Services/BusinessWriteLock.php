@@ -35,7 +35,7 @@ class BusinessWriteLock
     {
         return Cache::lock(self::NAME, self::HOLD_SECONDS)->block(self::WAIT_SECONDS, fn (): mixed => retry(
             self::TRIES,
-            fn (): mixed => DB::transaction($work),
+            fn (): mixed => DB::transaction($work, self::TRIES),
             when: fn (\Throwable $error): bool => $error instanceof UniqueConstraintViolationException,
         ));
     }

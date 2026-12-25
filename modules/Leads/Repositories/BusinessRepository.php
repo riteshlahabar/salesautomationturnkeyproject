@@ -1,0 +1,53 @@
+<?php
+
+namespace Modules\Leads\Repositories;
+
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
+use Modules\Leads\Data\BusinessFilter;
+use Modules\Leads\Data\ListOptions;
+use Modules\Leads\Models\Business;
+
+class BusinessRepository
+{
+    use SortedPages;
+
+    public const array SORTABLE = [
+        'business_name', 'contact_person', 'mobile', 'email', 'business_type',
+        'city_village', 'district', 'state', 'pincode', 'is_active', 'created_at',
+    ];
+
+    private const array SEARCHED = ['business_name', 'contact_person', 'mobile', 'email', 'website'];
+
+    /**
+     * Newest first, unless a sort is asked for.
+     *
+     * @return LengthAwarePaginator<int, Business>
+     */
+    public function paginate(BusinessFilter $filter = new BusinessFilter, ListOptions $options = new ListOptions): LengthAwarePaginator
+    {
+        return $this->page($this->query($filter), $options, self::SORTABLE, 'created_at', true);
+    }
+
+    /**
+     * For an export, or a table that pages by itself.
+     *
+     * @return Builder<Business>
+     */
+    public function query(BusinessFilter $filter = new BusinessFilter): Builder
+    {
+        $query = Business::query();
+
+        foreach (['business_type' => $filter->businessType, 'city_village' => $filter->city, 'state' => $filter->state] as $column => $value) {
+            if (filled($value)) {
+                $query->whereLike($column, addcslashes($value, '\\%_'));
+            }
+        }
+
+        if (filled($filter->search)) {
+            $query->whereAny(self::SEARCHED, 'ilike', $this->containing(trim($filter->search)));
+        }
+
+        return $query->when($filter->isActive !== null, fn (Builder $query) => $query->where('is_active', $filter->isActive));
+    }
+}

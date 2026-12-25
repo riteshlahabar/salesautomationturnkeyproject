@@ -2,7 +2,7 @@
 
 namespace Modules\Leads\Models;
 
-use Database\Factories\Leads\BusinessFactory;
+use Modules\Leads\Factories\BusinessFactory;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -32,6 +32,8 @@ class Business extends Model
         'pincode',
         'is_active',
     ];
+
+    protected $attributes = ['is_active' => true];
 
     protected function casts(): array
     {

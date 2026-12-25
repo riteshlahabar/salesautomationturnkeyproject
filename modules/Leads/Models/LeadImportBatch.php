@@ -2,7 +2,7 @@
 
 namespace Modules\Leads\Models;
 
-use Database\Factories\Leads\LeadImportBatchFactory;
+use Modules\Leads\Factories\LeadImportBatchFactory;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

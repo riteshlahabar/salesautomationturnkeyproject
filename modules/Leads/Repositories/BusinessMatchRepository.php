@@ -52,15 +52,6 @@ class BusinessMatchRepository
     }
 
     /**
-     * @param  list<string>  $mobiles
-     * @return array<string, int> mobile => business id
-     */
-    public function idsByMobile(array $mobiles): array
-    {
-        return Business::query()->whereIn('mobile', $mobiles)->pluck('id', 'mobile')->all();
-    }
-
-    /**
      * @param  list<array<string, string|null>>  $rows
      * @return list<string>
      */
