@@ -26,14 +26,7 @@ class AdminPanelProvider extends PanelProvider
 
     public function panel(Panel $panel): Panel
     {
-        foreach (self::MODULES as $module) {
-            $panel->discoverResources(
-                in: base_path("modules/{$module}/Filament/Resources"),
-                for: "Modules\\{$module}\\Filament\\Resources",
-            );
-        }
-
-        return $panel
+        $panel
             ->default()
             ->id('admin')
             ->path('admin')
@@ -42,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors(['primary' => Color::Blue])
             ->globalSearch(false)
             ->strictAuthorization()
-            ->renderHook(PanelsRenderHook::HEAD_END, fn (): View => view('shared::panel-styles'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): View => view('shared::panel-head'))
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -55,5 +48,14 @@ class AdminPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->authMiddleware([AuthenticateActiveUser::class], isPersistent: true);
+
+        foreach (self::MODULES as $module) {
+            $panel->discoverResources(
+                in: base_path("modules/{$module}/Filament/Resources"),
+                for: "Modules\\{$module}\\Filament\\Resources",
+            );
+        }
+
+        return $panel;
     }
 }
