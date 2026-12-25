@@ -4,6 +4,7 @@ namespace Modules\Research\Filament;
 
 use Filament\Actions\Action;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Gate;
 use Modules\Leads\Contracts\BusinessRowAction;
 use Modules\Leads\Models\Business;
 use Modules\Research\Filament\Resources\Dossiers\DossierResource;
@@ -18,7 +19,7 @@ class ResearchRowAction implements BusinessRowAction
             ->iconButton()
             ->tooltip('Research')
             ->icon(Heroicon::OutlinedLightBulb)
-            ->authorize('viewAny', ResearchDossier::class)
+            ->authorize(fn (): bool => Gate::allows('viewAny', ResearchDossier::class))
             ->url(fn (Business $record): string => DossierResource::getUrl('view', ['business' => $record->id]));
     }
 }

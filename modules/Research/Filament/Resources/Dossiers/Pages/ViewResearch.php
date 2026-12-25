@@ -6,6 +6,7 @@ use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\Page;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Locked;
 use Modules\Leads\Models\Business;
 use Modules\Research\Actions\RequestResearch;
@@ -78,7 +79,7 @@ class ViewResearch extends Page
     {
         return Action::make($name)
             ->icon(Heroicon::OutlinedArrowPath)
-            ->authorize('create', ResearchDossier::class)
+            ->authorize(fn (): bool => Gate::allows('create', ResearchDossier::class))
             ->visible(fn (): bool => $isPossible($this->latest()))
             ->requiresConfirmation()
             ->action(function (RequestResearch $research) use ($newVersion): void {

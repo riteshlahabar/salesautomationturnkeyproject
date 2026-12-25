@@ -11,6 +11,7 @@ use Illuminate\Support\Arr;
 use Modules\Audit\Concerns\RecordsAudit;
 use Modules\Audit\Contracts\Auditable;
 use Modules\Leads\Factories\BusinessFactory;
+use Modules\Leads\Matching\MatchKeys;
 use Modules\Leads\Observers\BusinessObserver;
 use Modules\Leads\Policies\BusinessPolicy;
 
@@ -49,7 +50,7 @@ class Business extends Model implements Auditable
     /** The match columns are worked out from the fields, so they say nothing new. */
     public function auditValues(array $values): array
     {
-        return Arr::only($values, $this->getFillable());
+        return Arr::except($values, MatchKeys::COLUMNS);
     }
 
     protected function casts(): array

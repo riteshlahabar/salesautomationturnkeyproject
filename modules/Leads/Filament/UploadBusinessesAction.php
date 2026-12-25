@@ -7,6 +7,7 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Gate;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Modules\Leads\Actions\MakeSampleFile;
 use Modules\Leads\Actions\StartUpload;
@@ -25,7 +26,7 @@ class UploadBusinessesAction
             ->label('Upload')
             ->icon(Heroicon::OutlinedArrowUpTray)
             ->color('gray')
-            ->authorize('create', LeadImportBatch::class)
+            ->authorize(fn (): bool => Gate::allows('create', LeadImportBatch::class))
             ->modalHeading('Upload businesses')
             ->modalDescription(self::help())
             ->modalSubmitActionLabel('Upload')
@@ -48,7 +49,7 @@ class UploadBusinessesAction
             ->label('Sample file')
             ->icon(Heroicon::OutlinedArrowDownTray)
             ->color('gray')
-            ->authorize('create', LeadImportBatch::class)
+            ->authorize(fn (): bool => Gate::allows('create', LeadImportBatch::class))
             ->action(fn (MakeSampleFile $sample) => $sample->handle());
     }
 
