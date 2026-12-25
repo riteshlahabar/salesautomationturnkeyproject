@@ -17,7 +17,6 @@ use Modules\Proposal\Actions\SendBackProposal;
 use Modules\Proposal\Enums\ProposalState;
 use Modules\Proposal\Enums\VersionStatus;
 use Modules\Proposal\Models\ProposalVersion;
-use Modules\Proposal\Services\ProposalStates;
 use Modules\Shared\Exceptions\ActionRefused;
 use Modules\Shared\Support\Money;
 
@@ -26,12 +25,12 @@ class ProposalActions
 {
     /**
      * @param  Closure(): ProposalVersion  $version  The one on the screen
+     * @param  Closure(): ProposalState  $state
+     * @param  Closure(): mixed  $forget  Makes both be read again
      * @return list<Action>
      */
-    public static function make(Closure $version): array
+    public static function make(Closure $version, Closure $state, Closure $forget): array
     {
-        $state = fn (): ProposalState => app(ProposalStates::class)->of($version());
-
         return [
             Action::make('approve')
                 ->label('Approve and send')
@@ -45,7 +44,7 @@ class ProposalActions
                 ->action(self::orRefuse(function () use ($version): void {
                     app(ApproveProposal::class)->handle(Filament::auth()->user(), $version()->id);
                     self::say('Approved. The proposal is being sent to the portal.');
-                })),
+                }, $forget)),
             Action::make('send_back')
                 ->label('Send back')
                 ->icon(Heroicon::OutlinedArrowUturnLeft)
@@ -60,7 +59,7 @@ class ProposalActions
                 ->action(self::orRefuse(function (array $data) use ($version): void {
                     app(SendBackProposal::class)->handle(Filament::auth()->user(), $version()->id, $data['reason']);
                     self::say('The version was sent back.');
-                })),
+                }, $forget)),
             Action::make('edit_texts')
                 ->label('Edit the texts')
                 ->icon(Heroicon::OutlinedPencilSquare)
@@ -79,7 +78,7 @@ class ProposalActions
                 ->action(self::orRefuse(function () use ($version): void {
                     app(SendAgain::class)->handle($version()->id);
                     self::say('The proposal is being sent to the portal again.');
-                })),
+                }, $forget)),
             Action::make('new_version')
                 ->label(fn (): string => $state() === ProposalState::WritingFailed ? 'Try again' : 'Make a new version')
                 ->icon(Heroicon::OutlinedArrowPath)
@@ -90,18 +89,20 @@ class ProposalActions
                 ->action(self::orRefuse(function (Page $livewire) use ($version): void {
                     $new = app(RequestVersion::class)->handle($version());
                     $livewire->redirect(ProposalResource::getUrl('view', ['record' => $new->proposal_id]));
-                })),
+                }, $forget)),
         ];
     }
 
     /** Shows a refused step as a message. */
-    private static function orRefuse(Closure $step): Closure
+    private static function orRefuse(Closure $step, Closure $forget): Closure
     {
-        return function (Page $livewire, array $data) use ($step): void {
+        return function (Page $livewire, array $data) use ($step, $forget): void {
             try {
                 app()->call($step, ['livewire' => $livewire, 'data' => $data]);
             } catch (ActionRefused $refused) {
                 Notification::make()->title($refused->getMessage())->danger()->persistent()->send();
+            } finally {
+                $forget();
             }
         };
     }

@@ -4,6 +4,7 @@ namespace Modules\Proposal\Filament\Resources\Proposals\Pages;
 
 use Filament\Resources\Pages\Page;
 use Livewire\Attributes\Locked;
+use Modules\Proposal\Enums\ProposalState;
 use Modules\Proposal\Filament\Resources\Proposals\ProposalActions;
 use Modules\Proposal\Filament\Resources\Proposals\ProposalResource;
 use Modules\Proposal\Models\Proposal;
@@ -25,6 +26,11 @@ class ViewProposal extends Page
     /** The version on the screen, so nobody can approve one they have not seen. */
     #[Locked]
     public int $versionId;
+
+    /** Read once for each request, because every button asks for them. */
+    private ?ProposalVersion $version = null;
+
+    private ?ProposalState $state = null;
 
     public function mount(int|string $record, int|string|null $version = null): void
     {
@@ -50,7 +56,7 @@ class ViewProposal extends Page
     protected function getViewData(): array
     {
         $version = $this->version();
-        $state = app(ProposalStates::class)->of($version);
+        $state = $this->state();
 
         return [
             'version' => $version,
@@ -67,14 +73,23 @@ class ViewProposal extends Page
 
     protected function getHeaderActions(): array
     {
-        return ProposalActions::make(fn (): ProposalVersion => $this->version());
+        return ProposalActions::make(
+            fn (): ProposalVersion => $this->version(),
+            fn (): ProposalState => $this->state(),
+            fn () => $this->version = $this->state = null,
+        );
     }
 
     private function version(): ProposalVersion
     {
-        return ProposalVersion::query()
+        return $this->version ??= ProposalVersion::query()
             ->with(['proposal.business', 'proposal.latestVersion', 'proposal.sent.versions', 'decider'])
             ->findOrFail($this->versionId);
+    }
+
+    private function state(): ProposalState
+    {
+        return $this->state ??= app(ProposalStates::class)->of($this->version());
     }
 
     /** Never larger than the database takes. */
