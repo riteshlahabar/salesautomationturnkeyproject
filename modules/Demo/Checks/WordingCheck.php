@@ -13,7 +13,7 @@ class WordingCheck implements DemoCheck
         'a link or web address' => '#https?:|\bwww\.|\b[a-z0-9-]+\.(com|in|net|org|io|co|app|live|dev|shop)\b#iu',
         'an email address' => '/[^\s@]+@[^\s@]+\.[a-z]{2,}/iu',
         'a phone number' => '/(?<!\d)(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/',
-        'an unfinished text' => '/lorem ipsum|dolor sit|\bTODO\b|\bFIXME\b|\bTBD\b|\{\{|\}\}|\[object|\[(insert|your|name)\b|\bundefined\b|\bNaN\b|<\/?[a-z]+>|\bas an AI\b|language model/iu',
+        'an unfinished text' => '/lorem ipsum|dolor sit|(?-i:\b(TODO|FIXME|TBD|NaN|undefined)\b)|\{\{|\}\}|\[object|\[(insert|your|name)\b|<\/?[a-z]+>|\bas an AI\b|language model/iu',
     ];
 
     public function run(DemoFile $file): array

@@ -1,0 +1,47 @@
+<?php
+
+namespace Modules\Demo\Actions;
+
+use Illuminate\Support\Facades\DB;
+use Modules\Demo\Data\DemoReport;
+use Modules\Demo\Data\Finding;
+use Modules\Demo\Models\Demo;
+use Modules\Demo\Models\DemoVersion;
+use Modules\Demo\Rendering\DemoRenderer;
+use Modules\Demo\Services\DemoChecker;
+use Modules\Demo\Services\DemoFiles;
+
+/** Makes the file of a version when it has none yet, tests it and keeps the result. */
+class TestDemo
+{
+    public function __construct(
+        private readonly DemoRenderer $renderer,
+        private readonly DemoFiles $files,
+        private readonly DemoChecker $checker,
+    ) {}
+
+    public function handle(Demo $demo, DemoVersion $version): DemoReport
+    {
+        if ($version->file_path === null) {
+            $this->files->save($version, $this->renderer->render($demo->business->business_name, $version->content));
+        }
+
+        $report = $this->checker->check($this->files->read($version), $demo->demoSpec());
+
+        // A try that goes on after a crash tests again to know the findings, but keeps the first result.
+        if ($version->is_publishable === null) {
+            DB::transaction(function () use ($version, $report): void {
+                $version->tests()->create([
+                    'checker_version' => DemoChecker::VERSION,
+                    'critical_count' => count($report->critical()),
+                    'warning_count' => count($report->warnings()),
+                    'findings' => array_map(fn (Finding $finding): array => $finding->toArray(), $report->findings),
+                    'is_publishable' => $report->isPublishable(),
+                ]);
+                $version->update(['is_publishable' => $report->isPublishable()]);
+            });
+        }
+
+        return $report;
+    }
+}

@@ -13,7 +13,7 @@ class CodeCheck implements DemoCheck
 
     private const SCRIPT = [
         'calls the network' => '/\b(fetch|XMLHttpRequest|WebSocket|WebTransport|EventSource|sendBeacon|RTCPeerConnection|importScripts|serviceWorker|Worker)\b/',
-        'loads or runs other code' => '/\b(import|eval|Function|createElementNS)\b|setAttribute\(\s*[\'"](on|src|href)|createElement\(\s*[\'"](script|iframe|img|link|object|embed)/i',
+        'loads or runs other code' => '/\b(import|eval|Function|createElementNS)\b|(?i)setAttribute\(\s*[\'"](on|src|href)|createElement\(\s*[\'"](script|iframe|img|link|object|embed)/',
         'writes HTML' => '/\b(innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|DOMParser|srcdoc)\b|document\s*\.\s*write/',
         'uses storage or cookies' => '/\b(cookie|localStorage|sessionStorage|indexedDB|caches|cookieStore)\b/',
         'leaves the page' => '/\b(location|postMessage|opener|history)\b|\b(window|self|globalThis)\s*[.\[]|\b(parent|top|open)\s*[.(\[]/',

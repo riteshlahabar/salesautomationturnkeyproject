@@ -6,6 +6,7 @@ use Modules\Access\Providers\AccessServiceProvider;
 use Modules\Ai\Providers\AiServiceProvider;
 use Modules\Audit\Providers\AuditServiceProvider;
 use Modules\Catalogue\Providers\CatalogueServiceProvider;
+use Modules\Demo\Providers\DemoServiceProvider;
 use Modules\Leads\Providers\LeadsServiceProvider;
 use Modules\Research\Providers\ResearchServiceProvider;
 use Modules\Shared\Providers\SharedServiceProvider;
@@ -19,5 +20,6 @@ return [
     AiServiceProvider::class,
     LeadsServiceProvider::class,
     ResearchServiceProvider::class,
+    DemoServiceProvider::class,
     AdminPanelProvider::class,
 ];
