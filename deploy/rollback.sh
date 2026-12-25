@@ -47,7 +47,7 @@ main() {
     say "The old code runs again. The next deploy.sh takes the newest code of GitHub, so correct that first."
     migrations="$(git diff --name-only --diff-filter=A "$target" "$current" -- '*database/migrations/*')"
     if [ -n "$migrations" ]; then
-        say "These changes of the database are still there. Most do no harm to older code:"
+        say "The database still has these changes, as far as they were made. Most do no harm to older code:"
         say "$migrations"
         say "If a page does not work because of them, see 'Restore the database' in deploy/README.md."
     fi

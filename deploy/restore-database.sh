@@ -27,6 +27,7 @@ need_stopped_worker() {
 write_sql() {
     cat <<'SQL'
 SET lock_timeout = '30s';
+SET client_min_messages = warning;
 DO $$
 DECLARE one text;
 BEGIN
