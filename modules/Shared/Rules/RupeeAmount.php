@@ -8,6 +8,8 @@ use Modules\Shared\Support\Money;
 
 class RupeeAmount implements ValidationRule
 {
+    public function __construct(private readonly bool $canBeZero = false) {}
+
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $text = is_int($value) ? (string) $value : $value;
@@ -20,7 +22,7 @@ class RupeeAmount implements ValidationRule
 
         $paise = Money::toPaise($text);
 
-        if ($paise < 1) {
+        if ($paise < 1 && ! $this->canBeZero) {
             $fail('The :attribute must be more than zero.');
         } elseif ($paise > Money::MAX_PAISE) {
             $fail('The :attribute is too large.');
