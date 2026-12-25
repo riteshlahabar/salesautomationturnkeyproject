@@ -15,9 +15,13 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Modules\Access\Filament\Pages\Login;
 use Modules\Access\Http\Middleware\AuthenticateActiveUser;
+use Modules\Dashboard\Filament\Pages\Dashboard;
+use Modules\Dashboard\Filament\Pages\ProposalEngagement;
+use Modules\Dashboard\Http\OpenFirstPage;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -33,6 +37,8 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->brandName(config('app.name'))
             ->colors(['primary' => Color::Blue])
+            ->pages([Dashboard::class, ProposalEngagement::class])
+            ->authenticatedRoutes(fn () => Route::get('/', OpenFirstPage::class)->name('home'))
             ->globalSearch(false)
             ->strictAuthorization()
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): View => view('shared::panel-head'))

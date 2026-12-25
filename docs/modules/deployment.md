@@ -8,7 +8,7 @@ Redis and server backups are not in Phase 1.
 - [x] PostgreSQL settings
 - [ ] PostgreSQL password in `.env` (waiting for the user)
 - [ ] Create the database `auto_salesproject` (CORE-013, waiting for a yes)
-- [ ] GitHub link (waiting for the user)
+- [x] GitHub link
 
 ## VPS check
 - [ ] System, CPU, RAM, disk (INF-001 to INF-004, waiting for the output)
