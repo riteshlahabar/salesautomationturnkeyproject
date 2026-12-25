@@ -6,11 +6,16 @@ Modules talk only through these. Do not change one without updating this file.
 |---|---|---|
 | Leads | `businesses` table, `Business` model | Research, Pricing, Proposal |
 | Leads | event `BusinessAdded` (after commit) | Research |
+| Leads | `BusinessUsage`: a module blocks the delete of a business it uses | all |
 | Ai | `AiClient::structured()`, monthly limit, usage log | Research, Pricing, Demo, Proposal |
 | Research | event `OpportunityQualified` with business id | Pricing |
+| Solution | event `SolutionReady` with solution id (can repeat) | Demo |
+| Demo | `DemoSpec`, and `DemoSpecSource` which Solution implements | Solution, Demo |
 | Demo | `DemoChecker::check(string $html): DemoReport` | Demo, Proposal |
-| IntentScore | `/api/v1` with its own token | Proposal, Dashboard |
+| IntentScore app | `/api/v1` with its own token; prices in whole rupees | IntentScore module |
+| IntentScore | `ProposalPublisher::publish()` and saved visits | Proposal, Dashboard |
 
 - A module adds its own migrations; it never edits another module's table.
-- Tests use a fake `AiClient`; they never call the paid API.
+- Tests use `FakeAiClient`; they never call the paid API.
+- Never call the AI inside a database transaction.
 - Access rights use the menu list in the Access module.
