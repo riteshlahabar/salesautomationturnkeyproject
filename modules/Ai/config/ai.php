@@ -31,6 +31,8 @@ return [
         'extract' => ['model' => $cheap, 'effort' => 'low', 'max_tokens' => 12000],
         'research' => ['model' => $strong, 'effort' => 'medium', 'max_tokens' => 16000],
         'score' => ['model' => $cheap, 'effort' => 'medium', 'max_tokens' => 8000],
+        // One long answer: needs, modules with hours, and the specification of the demo.
+        'solution' => ['model' => $strong, 'effort' => 'medium', 'max_tokens' => 24000],
     ],
 
     // A model must be listed here before a task can use it.

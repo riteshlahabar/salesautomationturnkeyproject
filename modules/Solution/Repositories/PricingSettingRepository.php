@@ -12,7 +12,7 @@ class PricingSettingRepository
     /** Uses the starting value for a setting that is not in the table yet. */
     public function rates(): PricingRates
     {
-        return new PricingRates(PricingSetting::query()->toBase()->pluck('value', 'key')->map(intval(...))->all());
+        return new PricingRates(PricingSetting::query()->toBase()->pluck('value', 'key')->map(fn (mixed $value): int => (int) $value)->all());
     }
 
     /** A value that exists is never changed. */

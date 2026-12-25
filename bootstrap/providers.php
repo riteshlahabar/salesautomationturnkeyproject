@@ -9,6 +9,7 @@ use Modules\Catalogue\Providers\CatalogueServiceProvider;
 use Modules\Leads\Providers\LeadsServiceProvider;
 use Modules\Research\Providers\ResearchServiceProvider;
 use Modules\Shared\Providers\SharedServiceProvider;
+use Modules\Solution\Providers\SolutionServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -19,5 +20,6 @@ return [
     AiServiceProvider::class,
     LeadsServiceProvider::class,
     ResearchServiceProvider::class,
+    SolutionServiceProvider::class,
     AdminPanelProvider::class,
 ];
