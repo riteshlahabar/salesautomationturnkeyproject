@@ -20,12 +20,11 @@ Updated: 25/12/2026. Details are in each module file.
 | [monitoring](modules/monitoring.md) | 6 | later | watch clients for changes |
 
 ## Waiting for the user
-- [x] Yes to create the database
-- [ ] Claude API key and monthly limit in `.env`
+- [~] Claude API key and limit in the server `.env`: check it
+- [ ] Next (26/12/2026): check the key, upload 2 businesses, see the cost
 - [ ] Confirm: the user approves each pilot proposal
 - [ ] Correct PostgreSQL password: the saved one is refused on this PC
 - [ ] IntentScore live update: token and cPanel command
-- [x] VPS RAM and disk output
 - [ ] Confirm the cost values used for prices
 - [ ] May a business be deleted when only its own research uses it?
 - [ ] The audit log shows cost changes to every role with the Audit log menu. Hide them?
