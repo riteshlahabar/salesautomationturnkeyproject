@@ -12,9 +12,8 @@ use Modules\Leads\Events\BusinessAdded;
 use Modules\Leads\Exceptions\RowNotInReview;
 use Modules\Leads\Models\Business;
 use Modules\Leads\Models\LeadImportRow;
-use Tests\TestCase;
 
-class ReviewRowTest extends TestCase
+class ReviewRowTest extends LeadsTestCase
 {
     use BuildsSheets, RefreshDatabase;
 

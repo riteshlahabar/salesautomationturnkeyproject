@@ -13,9 +13,8 @@ use Modules\Leads\Models\LeadImportRow;
 use Modules\Leads\Repositories\BusinessRepository;
 use Modules\Leads\Repositories\LeadImportRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Tests\TestCase;
 
-class LeadListsTest extends TestCase
+class LeadListsTest extends LeadsTestCase
 {
     use RefreshDatabase;
 
