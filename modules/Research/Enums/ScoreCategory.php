@@ -2,8 +2,13 @@
 
 namespace Modules\Research\Enums;
 
-enum ScoreCategory: string
+use Filament\Support\Contracts\HasLabel;
+use Modules\Shared\Support\LabelFromValue;
+
+enum ScoreCategory: string implements HasLabel
 {
+    use LabelFromValue;
+
     case HighPriority = 'high_priority';
     case Strong = 'strong';
     case Potential = 'potential';

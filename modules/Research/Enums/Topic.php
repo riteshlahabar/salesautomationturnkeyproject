@@ -2,8 +2,13 @@
 
 namespace Modules\Research\Enums;
 
-enum Topic: string
+use Filament\Support\Contracts\HasLabel;
+use Modules\Shared\Support\LabelFromValue;
+
+enum Topic: string implements HasLabel
 {
+    use LabelFromValue;
+
     case BusinessProfile = 'business_profile';
     case Industry = 'industry';
     case Location = 'location';

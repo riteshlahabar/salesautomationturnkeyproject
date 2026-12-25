@@ -2,7 +2,9 @@
 
 namespace Modules\Research\Enums;
 
-enum OpportunityCategory: string
+use Filament\Support\Contracts\HasLabel;
+
+enum OpportunityCategory: string implements HasLabel
 {
     case Website = 'website';
     case Ecommerce = 'ecommerce';
@@ -20,6 +22,19 @@ enum OpportunityCategory: string
     case AiSystem = 'ai_system';
     case IndustrySystem = 'industry_system';
     case BespokePlatform = 'bespoke_platform';
+
+    public function getLabel(): string
+    {
+        return match ($this) {
+            self::Ecommerce => 'E-commerce',
+            self::IosApp => 'iOS app',
+            self::Crm => 'CRM',
+            self::Erp => 'ERP',
+            self::Saas => 'SaaS',
+            self::AiSystem => 'AI system',
+            default => ucfirst(str_replace('_', ' ', $this->value)),
+        };
+    }
 
     /** When the AI may suggest it. */
     public function rule(): string

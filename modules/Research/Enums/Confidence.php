@@ -2,8 +2,13 @@
 
 namespace Modules\Research\Enums;
 
-enum Confidence: string
+use Filament\Support\Contracts\HasLabel;
+use Modules\Shared\Support\LabelFromValue;
+
+enum Confidence: string implements HasLabel
 {
+    use LabelFromValue;
+
     case High = 'high';
     case Medium = 'medium';
     case Low = 'low';
