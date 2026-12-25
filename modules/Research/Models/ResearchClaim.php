@@ -46,4 +46,10 @@ class ResearchClaim extends Model
     {
         return $this->belongsTo(ResearchSource::class);
     }
+
+    /** Competitors are compared only on facts from a page that we read. */
+    public function isCompetitorFact(): bool
+    {
+        return $this->topic === Topic::Competitor && $this->kind === ClaimKind::VerifiedFact;
+    }
 }

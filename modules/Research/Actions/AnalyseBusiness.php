@@ -60,7 +60,7 @@ class AnalyseBusiness
         $topic = Topic::from($conclusion['topic']);
         $evidence = $this->evidence->resolve($conclusion['basis'], $facts);
         $isUnprovenCompetitor = $topic === Topic::Competitor
-            && ! $facts->only($evidence->claimIds)->contains(fn (ResearchClaim $fact): bool => $this->isCompetitorFact($fact));
+            && ! $facts->only($evidence->claimIds)->contains(fn (ResearchClaim $fact): bool => $fact->isCompetitorFact());
 
         if ($isUnprovenCompetitor || trim($this->filter->clean($conclusion['statement'])) === '') {
             return;
@@ -129,14 +129,9 @@ class AnalyseBusiness
 
         return array_values(array_filter([
             $names === [] ? null : 'Nothing reliable was found about: '.implode(', ', $names).'.',
-            $claims->contains(fn (ResearchClaim $claim): bool => $this->isCompetitorFact($claim))
+            $claims->contains(fn (ResearchClaim $claim): bool => $claim->isCompetitorFact())
                 ? null
                 : 'No reliable information about competitors is available, so there is no comparison.',
         ]));
-    }
-
-    private function isCompetitorFact(ResearchClaim $claim): bool
-    {
-        return $claim->topic === Topic::Competitor && $claim->kind === ClaimKind::VerifiedFact;
     }
 }

@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\Ai;
 
+use GuzzleHttp\Exception\ResponseTransferException;
+use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -119,6 +122,29 @@ class ClaudeClientTest extends TestCase
             'wrong key' => [401, 'authentication_error', [], AiRejected::class, 1],
             'bad request' => [400, 'invalid_request_error', [], AiRejected::class, 1],
         ];
+    }
+
+    public function test_an_error_answer_that_breaks_off_is_logged_as_failed(): void
+    {
+        Http::fake([$this->url() => fn (Request $request) => Create::rejectionFor(
+            new ResponseTransferException('Broken off', $request->toPsrRequest(), new Response(503)),
+        )]);
+
+        $this->assertThrows(fn () => $this->ask(), AiUnavailable::class);
+
+        Http::assertSentCount(3);
+        $this->assertSame([AiCallStatus::Failed, 0], [AiUsage::sole()->status, $this->spent()]);
+    }
+
+    public function test_changed_capital_letters_in_a_fixed_value_are_put_right_and_not_paid_twice(): void
+    {
+        Http::fake([$this->url() => $this->answer('{"level":"High"}', 10, 10)]);
+        $schema = ['type' => 'object', 'properties' => ['level' => ['type' => 'string', 'enum' => ['high']]], 'required' => ['level'], 'additionalProperties' => false];
+
+        $result = app(AiClient::class)->structured(new AiRequest('score', 'v1', 'system', 'input', $schema));
+
+        $this->assertSame(['level' => 'high'], $result->data);
+        Http::assertSentCount(1);
     }
 
     public function test_the_spend_limit_of_the_claude_account_is_not_retried(): void

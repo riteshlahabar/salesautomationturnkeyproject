@@ -56,7 +56,10 @@ class ScoreCalculator
     private function dimension(string $name, array $part, Collection $claims): array
     {
         $evidence = $this->evidence->resolve($part['basis'], $claims);
-        $highest = $evidence->isSupported ? 100 : config('research.score.unsupported_maximum');
+        $isSupported = $name === 'competitive_gap'
+            ? $claims->only($evidence->claimIds)->contains(fn (ResearchClaim $claim): bool => $claim->isCompetitorFact())
+            : $evidence->isSupported;
+        $highest = $isSupported ? 100 : config('research.score.unsupported_maximum');
 
         return [
             'name' => $name,
@@ -65,7 +68,7 @@ class ScoreCalculator
             'reason' => Str::limit($part['reason'], 500),
             'evidence_claim_ids' => $evidence->claimIds,
             'is_based_on_upload' => $evidence->isBasedOnUpload,
-            'is_supported' => $evidence->isSupported,
+            'is_supported' => $isSupported,
         ];
     }
 
