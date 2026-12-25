@@ -20,4 +20,9 @@ return [
      */
     'similar_name_score' => 80,
 
+    /*
+     * Most businesses in one uploaded file.
+     */
+    'max_upload_rows' => 5000,
+
 ];

@@ -10,9 +10,11 @@ use PhpOffice\PhpSpreadsheet\Reader\IReadFilter;
  */
 class FirstRowsFilter implements IReadFilter
 {
+    public function __construct(private readonly int $maxRows = SheetLimits::MAX_ROWS) {}
+
     public function readCell(string $columnAddress, int $row, string $worksheetName = ''): bool
     {
-        return $row <= SheetLimits::MAX_ROWS + 2
+        return $row <= $this->maxRows + 2
             && Coordinate::columnIndexFromString($columnAddress) <= SheetLimits::MAX_COLUMNS + 1;
     }
 }

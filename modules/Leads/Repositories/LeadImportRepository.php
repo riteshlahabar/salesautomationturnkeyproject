@@ -35,6 +35,11 @@ class LeadImportRepository
         return $this->page($query, $options, self::BATCH_SORTABLE, 'created_at', true);
     }
 
+    public function hasRunning(): bool
+    {
+        return LeadImportBatch::query()->where('status', ImportStatus::Processing)->exists();
+    }
+
     /**
      * Rows of one upload, or of all uploads.
      *

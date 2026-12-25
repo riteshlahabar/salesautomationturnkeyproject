@@ -9,21 +9,27 @@ use Filament\Support\Icons\Heroicon;
  */
 enum Menu: string
 {
+    case Businesses = 'businesses';
+    case Research = 'research';
     case Users = 'users';
     case Roles = 'roles';
     case Services = 'services';
     case Components = 'components';
     case MinimumPrices = 'minimum_prices';
+    case Demos = 'demos';
     case AuditLog = 'audit_log';
 
     public function label(): string
     {
         return match ($this) {
+            self::Businesses => 'Businesses',
+            self::Research => 'Research',
             self::Users => 'Users',
             self::Roles => 'Roles',
             self::Services => 'Services',
             self::Components => 'Components',
             self::MinimumPrices => 'Minimum prices',
+            self::Demos => 'Demos',
             self::AuditLog => 'Audit log',
         };
     }
@@ -31,11 +37,14 @@ enum Menu: string
     public function icon(): Heroicon
     {
         return match ($this) {
+            self::Businesses => Heroicon::OutlinedBuildingOffice2,
+            self::Research => Heroicon::OutlinedLightBulb,
             self::Users => Heroicon::OutlinedUsers,
             self::Roles => Heroicon::OutlinedShieldCheck,
             self::Services => Heroicon::OutlinedBriefcase,
             self::Components => Heroicon::OutlinedPuzzlePiece,
             self::MinimumPrices => Heroicon::OutlinedCurrencyRupee,
+            self::Demos => Heroicon::OutlinedComputerDesktop,
             self::AuditLog => Heroicon::OutlinedClipboardDocumentList,
         };
     }

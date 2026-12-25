@@ -6,6 +6,7 @@ use Modules\Access\Providers\AccessServiceProvider;
 use Modules\Ai\Providers\AiServiceProvider;
 use Modules\Audit\Providers\AuditServiceProvider;
 use Modules\Catalogue\Providers\CatalogueServiceProvider;
+use Modules\Demo\Providers\DemoServiceProvider;
 use Modules\IntentScore\Providers\IntentScoreServiceProvider;
 use Modules\Leads\Providers\LeadsServiceProvider;
 use Modules\Research\Providers\ResearchServiceProvider;
@@ -23,5 +24,6 @@ return [
     ResearchServiceProvider::class,
     IntentScoreServiceProvider::class,
     SolutionServiceProvider::class,
+    DemoServiceProvider::class,
     AdminPanelProvider::class,
 ];

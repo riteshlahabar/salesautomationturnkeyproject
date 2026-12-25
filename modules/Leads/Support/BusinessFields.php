@@ -32,4 +32,17 @@ final class BusinessFields
     {
         return array_keys(self::LABELS);
     }
+
+    /**
+     * The headings of the Excel file, with * on the ones that must be filled.
+     *
+     * @return list<string>
+     */
+    public static function headings(): array
+    {
+        return array_map(
+            fn (string $field): string => self::LABELS[$field].(in_array($field, self::REQUIRED, true) ? '*' : ''),
+            self::keys(),
+        );
+    }
 }

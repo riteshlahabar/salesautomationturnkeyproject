@@ -20,6 +20,8 @@ use Tests\PanelTestCase;
 class MenuAccessTest extends PanelTestCase
 {
     private const array PATHS = [
+        'businesses' => '/admin/businesses',
+        'research' => '/admin/research',
         'users' => '/admin/users',
         'roles' => '/admin/roles',
         'services' => '/admin/services',
@@ -28,11 +30,14 @@ class MenuAccessTest extends PanelTestCase
         'audit_log' => '/admin/audit-log',
     ];
 
+    /** Only a preview so far; take it out here when its list is built. */
+    private const array WITHOUT_LIST = [Menu::Demos];
+
     public function test_super_administrator_can_open_every_menu(): void
     {
         $this->signInAsSuperAdministrator();
 
-        foreach (Menu::cases() as $menu) {
+        foreach (self::menus() as [$menu]) {
             $this->get(self::PATHS[$menu->value])->assertOk()->assertSee($menu->label());
         }
     }
@@ -54,7 +59,9 @@ class MenuAccessTest extends PanelTestCase
      */
     public static function menus(): array
     {
-        return array_column(array_map(fn (Menu $menu): array => [$menu->value, [$menu]], Menu::cases()), 1, 0);
+        $menus = array_filter(Menu::cases(), fn (Menu $menu): bool => ! in_array($menu, self::WITHOUT_LIST, true));
+
+        return array_column(array_map(fn (Menu $menu): array => [$menu->value, [$menu]], $menus), 1, 0);
     }
 
     public function test_create_and_edit_pages_are_refused_without_the_menu(): void

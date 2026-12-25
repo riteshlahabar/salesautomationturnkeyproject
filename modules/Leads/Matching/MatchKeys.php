@@ -10,6 +10,8 @@ use Modules\Leads\Support\WebsiteAddress;
  */
 class MatchKeys
 {
+    public const array COLUMNS = ['website_domain', 'name_key', 'name_block', 'city_key'];
+
     public function __construct(private readonly Repository $config) {}
 
     /**

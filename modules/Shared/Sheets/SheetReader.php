@@ -22,12 +22,12 @@ class SheetReader
     /**
      * @return array<int, list<string|null>> row number => cells; row 1 is the heading row
      */
-    public function read(string $path, string $fileName): array
+    public function read(string $path, string $fileName, int $maxRows = SheetLimits::MAX_ROWS): array
     {
         $format = $this->check->format($path, $fileName);
 
         try {
-            $reader = $this->reader($format);
+            $reader = $this->reader($format, $maxRows);
 
             if ($format !== SheetFormat::Csv) {
                 $reader->setLoadSheetsOnly([$reader->listWorksheetNames($path)[0]]);
@@ -39,13 +39,13 @@ class SheetReader
         }
 
         try {
-            return $this->rows($spreadsheet->getSheet(0));
+            return $this->rows($spreadsheet->getSheet(0), $maxRows);
         } finally {
             $spreadsheet->disconnectWorksheets();
         }
     }
 
-    private function reader(SheetFormat $format): BaseReader
+    private function reader(SheetFormat $format, int $maxRows): BaseReader
     {
         $reader = match ($format) {
             SheetFormat::Csv => (new Csv)->setInputEncoding(Csv::GUESS_ENCODING)->setValueBinder(new StringValueBinder),
@@ -57,13 +57,13 @@ class SheetReader
             ->setReadDataOnly(true)
             ->setReadEmptyCells(false)
             ->setAllowExternalImages(false)
-            ->setReadFilter(new FirstRowsFilter);
+            ->setReadFilter(new FirstRowsFilter($maxRows));
     }
 
     /**
      * @return array<int, list<string|null>>
      */
-    private function rows(Worksheet $sheet): array
+    private function rows(Worksheet $sheet, int $maxRows): array
     {
         $rows = [];
         $formulas = [];
@@ -90,7 +90,7 @@ class SheetReader
         }
 
         ksort($rows);
-        $this->check->size($rows);
+        $this->check->size($rows, $maxRows);
 
         return $this->align($rows);
     }

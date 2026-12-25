@@ -3,6 +3,7 @@
 namespace Modules\Leads\Repositories;
 
 use Modules\Leads\Data\RowDecision;
+use Modules\Leads\Matching\MatchKeys;
 use Modules\Leads\Models\Business;
 use Modules\Leads\Models\LeadImportBatch;
 use Modules\Leads\Models\LeadImportRow;
@@ -13,8 +14,6 @@ use Modules\Leads\Models\LeadImportRow;
  */
 class ImportPartRepository
 {
-    private const array MATCH_COLUMNS = ['website_domain', 'name_key', 'name_block', 'city_key'];
-
     /**
      * @param  list<RowDecision>  $decisions  rows to add; their candidates get the new id
      * @return array<int, int> id of each new business => row number
@@ -33,7 +32,7 @@ class ImportPartRepository
             $mobiles[] = $decision->row->data['mobile'];
             $records[] = [
                 ...$decision->row->data,
-                ...array_intersect_key($decision->candidate->values, array_flip(self::MATCH_COLUMNS)),
+                ...array_intersect_key($decision->candidate->values, array_flip(MatchKeys::COLUMNS)),
                 'is_active' => true,
                 'created_at' => $now,
                 'updated_at' => $now,

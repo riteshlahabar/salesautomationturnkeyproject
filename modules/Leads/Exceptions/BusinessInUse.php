@@ -2,10 +2,10 @@
 
 namespace Modules\Leads\Exceptions;
 
-use DomainException;
+use Modules\Shared\Exceptions\ActionRefused;
 use Throwable;
 
-class BusinessInUse extends DomainException
+class BusinessInUse extends ActionRefused
 {
     /**
      * @param  list<string>  $usedIn

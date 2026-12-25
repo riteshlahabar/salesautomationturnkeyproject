@@ -4,17 +4,24 @@ namespace Modules\Leads\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Modules\Audit\Concerns\RecordsAudit;
+use Modules\Audit\Contracts\Auditable;
 use Modules\Leads\Factories\BusinessFactory;
+use Modules\Leads\Matching\MatchKeys;
 use Modules\Leads\Observers\BusinessObserver;
+use Modules\Leads\Policies\BusinessPolicy;
 
 #[ObservedBy(BusinessObserver::class)]
 #[UseFactory(BusinessFactory::class)]
-class Business extends Model
+#[UsePolicy(BusinessPolicy::class)]
+class Business extends Model implements Auditable
 {
     /** @use HasFactory<BusinessFactory> */
-    use HasFactory;
+    use HasFactory, RecordsAudit;
 
     protected $fillable = [
         'business_name',
@@ -34,6 +41,17 @@ class Business extends Model
     ];
 
     protected $attributes = ['is_active' => true];
+
+    public function auditName(): string
+    {
+        return (string) $this->business_name;
+    }
+
+    /** The match columns are worked out from the fields, so they say nothing new. */
+    public function auditValues(array $values): array
+    {
+        return Arr::except($values, MatchKeys::COLUMNS);
+    }
 
     protected function casts(): array
     {
