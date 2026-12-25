@@ -11,7 +11,7 @@ trait RecordsAudit
 {
     public static function bootRecordsAudit(): void
     {
-        static::observe(AuditObserver::class);
+        static::whenBooted(fn () => static::observe(AuditObserver::class));
     }
 
     public function auditType(): string
