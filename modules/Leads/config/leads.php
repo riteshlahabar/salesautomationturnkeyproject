@@ -18,6 +18,6 @@ return [
     /*
      * How alike two names in the same city must be (0 to 100) to be sent for review.
      */
-    'similar_name_score' => 85,
+    'similar_name_score' => 80,
 
 ];
