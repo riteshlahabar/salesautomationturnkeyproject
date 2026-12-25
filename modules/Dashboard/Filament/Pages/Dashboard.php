@@ -91,7 +91,7 @@ class Dashboard extends Page
 
         return [
             'selected' => $period,
-            'steps' => $pipeline->since($period->from()),
+            'steps' => $pipeline->since($period->start()),
             'happened' => $pipeline->since($yesterday),
             'uploads' => $pipeline->uploads($yesterday),
             'yesterday' => $yesterday,

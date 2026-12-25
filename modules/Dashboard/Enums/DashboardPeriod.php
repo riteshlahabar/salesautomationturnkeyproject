@@ -24,16 +24,18 @@ enum DashboardPeriod: string
     }
 
     /** In UTC, as the database stores it. */
-    public function from(): CarbonImmutable
+    public function start(): CarbonImmutable
     {
         $today = self::startOfToday();
 
-        return match ($this) {
+        $from = match ($this) {
             self::Today => $today,
             self::SevenDays => $today->subDays(6),
             self::ThirtyDays => $today->subDays(29),
             self::ThisMonth => $today->startOfMonth(),
-        }->utc();
+        };
+
+        return $from->utc();
     }
 
     public static function yesterday(): CarbonImmutable

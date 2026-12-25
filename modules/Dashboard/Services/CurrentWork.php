@@ -62,11 +62,11 @@ class CurrentWork
 
     private function solutions(string $label, SolutionStatus $status): Count
     {
-        return new Count($label, $this->work->solutions($status), $this->links->list(Area::Solutions));
+        return new Count($label, $this->work->solutions($status), $this->links->list(Area::Solutions, $status->value));
     }
 
     private function demos(string $label, DemoStatus $status): Count
     {
-        return new Count($label, $this->work->demos($status), $this->links->list(Area::Demos));
+        return new Count($label, $this->work->demos($status), $this->links->list(Area::Demos, $status->value));
     }
 }
