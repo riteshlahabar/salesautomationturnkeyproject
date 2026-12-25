@@ -20,7 +20,7 @@ class SolutionPrompt
 {
     public const string TASK = 'solution';
 
-    private const string VERSION = 'solution-v1';
+    private const string VERSION = 'solution-v2';
 
     private const string SYSTEM = <<<'TEXT'
         You are the solution architect of Turnkey, an Indian software company. You design one solution for one business from research about it.
@@ -47,6 +47,8 @@ class SolutionPrompt
 
         Write "title", "summary", needs, modules, "impacts" and "demo" for the owner of the business: simple and concrete.
         These parts must not hold ids, prices, hours of work, internal doubts, or names of programming tools.
+        "title" and the names of modules must not hold the words database, API, backend, margin or cost: write "customer list",
+        "connection with Tally" or "profit report".
 
         TEXT;
 

@@ -26,6 +26,7 @@ class DesignChecker
         private readonly ImpactChecker $impacts,
         private readonly DemoChecker $demo,
         private readonly ClientText $text,
+        private readonly ClientName $name,
     ) {}
 
     /**
@@ -44,7 +45,7 @@ class DesignChecker
         $needs = $this->needs->check($answer['needs'], $claims, $opportunities, $flags);
         $modules = $this->modules($answer, array_column($needs, 'key'), $catalogue, $flags);
         $main = array_values(array_filter($modules, fn (array $module): bool => ! $module['is_optional']));
-        $title = $this->text->clean($answer['title'], 200) ?: Str::limit("Solution for {$dossier->business->business_name}", 200);
+        $title = $this->name->clean($answer['title'], 200) ?: Str::limit("Solution for {$dossier->business->business_name}", 200);
         $summary = $this->text->clean($answer['summary'], 2000);
 
         foreach (array_slice($answer['unrealistic_features'], 0, 10) as $feature) {
