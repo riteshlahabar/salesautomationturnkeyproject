@@ -4,7 +4,9 @@ namespace Modules\Ai\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Modules\Ai\Contracts\AiClient;
+use Modules\Ai\Repositories\OldAiRuns;
 use Modules\Ai\Services\ClaudeClient;
+use Modules\Audit\Contracts\TechnicalRecords;
 
 class AiServiceProvider extends ServiceProvider
 {
@@ -12,6 +14,7 @@ class AiServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/ai.php', 'ai');
         $this->app->bind(AiClient::class, ClaudeClient::class);
+        $this->app->tag([OldAiRuns::class], TechnicalRecords::class);
     }
 
     public function boot(): void

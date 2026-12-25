@@ -3,10 +3,13 @@
 namespace Modules\Demo\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Audit\Concerns\KeepsHistory;
 
 /** One test run of a version. Rows are only added, never changed. */
 class DemoTest extends Model
 {
+    use KeepsHistory;
+
     protected $fillable = [
         'checker_version',
         'critical_count',

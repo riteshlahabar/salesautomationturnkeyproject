@@ -32,6 +32,29 @@ class AuditRecorder
     }
 
     /**
+     * Which AI run made this version. The run itself holds the model, the prompt version, the time and the cost.
+     *
+     * @param  string  $result  What the AI made, such as "Facts"
+     */
+    public function madeByAi(Model&Auditable $record, string $result, int $usageId): void
+    {
+        $this->write(AuditAction::MadeByAi, null, [
+            'record_type' => $record->auditType(),
+            'record_id' => $record->getKey(),
+            'record_name' => $record->auditName(),
+            'new_values' => ['result' => $result, 'ai_run' => $usageId],
+        ]);
+    }
+
+    /**
+     * @param  array<string, int>  $counts  Number of deleted records by kind
+     */
+    public function cleanUp(array $counts): void
+    {
+        $this->write(AuditAction::CleanedUp, null, ['record_name' => 'Old technical records', 'new_values' => $counts]);
+    }
+
+    /**
      * @param  array<string, mixed>  $values
      * @param  Authenticatable|null  $user  who uploaded the file, when a queued job reads it
      */

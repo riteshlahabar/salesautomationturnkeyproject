@@ -3,6 +3,7 @@
 namespace Tests\Feature\Research;
 
 use Filament\Actions\Testing\TestAction;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 use Modules\Access\Menus\Menu;
@@ -71,13 +72,14 @@ class ResearchScreenTest extends ResearchTestCase
         $business = $this->researched();
         $dossier = $this->dossier();
         $evil = '<script>alert(1)</script>';
-        $dossier->update(['limitations' => [$evil], 'failure_reason' => $evil]);
-        $dossier->sources()->update(['url' => 'javascript:alert(2)', 'title' => $evil]);
-        $dossier->claims()->update(['statement' => $evil, 'quote' => $evil, 'downgrade_reason' => $evil]);
-        $dossier->opportunities()->update(['title' => $evil, 'description' => $evil, 'rationale' => $evil, 'impact' => $evil]);
-        $dossier->score->update(['explanation' => $evil, 'dimensions' => array_map(
+        // Straight into the tables, because the models refuse to change finished research.
+        DB::table('research_dossiers')->update(['limitations' => json_encode([$evil]), 'failure_reason' => $evil]);
+        DB::table('research_sources')->update(['url' => 'javascript:alert(2)', 'title' => $evil]);
+        DB::table('research_claims')->update(['statement' => $evil, 'quote' => $evil, 'downgrade_reason' => $evil]);
+        DB::table('technology_opportunities')->update(['title' => $evil, 'description' => $evil, 'rationale' => $evil, 'impact' => $evil]);
+        DB::table('opportunity_scores')->update(['explanation' => $evil, 'dimensions' => json_encode(array_map(
             fn (array $part): array => [...$part, 'reason' => $evil], $dossier->score->dimensions,
-        )]);
+        ))]);
         Business::query()->update(['business_name' => $evil, 'city_village' => $evil, 'website' => 'javascript:alert(3)']);
         $this->signInWith(Menu::Research, Menu::Businesses);
 

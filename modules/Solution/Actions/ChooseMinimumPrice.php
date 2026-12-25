@@ -38,8 +38,9 @@ class ChooseMinimumPrice
                 throw new ActionRefused('This solution is not waiting for a minimum price.');
             }
 
+            $previous = MinimumPrice::query()->find($solution->chosen_minimum_price_id);
             $solution->update(['chosen_minimum_price_id' => $minimumPrice->id]);
-            $this->audit->change(AuditAction::Updated, $solution, new: ['minimum_price' => $minimumPrice->solution]);
+            $this->audit->change(AuditAction::Updated, $solution, $previous === null ? [] : ['minimum_price' => $previous->solution], ['minimum_price' => $minimumPrice->solution]);
         });
 
         $this->run->handle($solutionId);

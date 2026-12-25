@@ -118,7 +118,7 @@ class SolutionActionsTest extends SolutionTestCase
 
         $this->assertSame(SolutionStatus::Ready, $solution->refresh()->status);
         Event::assertDispatched(SolutionReady::class);
-        $this->assertSame(1, AuditLog::query()->where('record_type', 'Solution')->count());
+        $this->assertSame(1, AuditLog::query()->where(['action' => 'updated', 'record_type' => 'Solution'])->count());
     }
 
     public function test_a_solution_without_a_main_module_does_not_ask_for_a_minimum_price(): void
@@ -148,7 +148,7 @@ class SolutionActionsTest extends SolutionTestCase
             ->assertSee('Designing');
 
         Queue::assertPushed(BuildSolution::class, 1);
-        $entry = AuditLog::query()->where('record_type', 'Solution')->sole();
+        $entry = AuditLog::query()->where(['action' => 'updated', 'record_type' => 'Solution'])->sole();
         $this->assertSame(
             [$user->id, 'Solution for Asha Dairy (version 1)', ['status' => 'Failed'], ['status' => 'Designing']],
             [$entry->user_id, $entry->record_name, $entry->old_values, $entry->new_values],
