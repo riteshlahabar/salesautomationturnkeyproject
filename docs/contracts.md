@@ -1,6 +1,6 @@
 # How the modules connect
 
-Modules talk only through these. Do not change one without updating this file.
+Modules talk only through these. Update this file with each change.
 
 | Owner | Contract | Used by |
 |---|---|---|
