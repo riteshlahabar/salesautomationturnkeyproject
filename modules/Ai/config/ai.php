@@ -34,6 +34,7 @@ return [
         // One long answer: needs, modules with hours, and the specification of the demo.
         'solution' => ['model' => $strong, 'effort' => 'medium', 'max_tokens' => 24000],
         'demo' => ['model' => $strong, 'effort' => 'medium', 'max_tokens' => 24000],
+        'proposal' => ['model' => $strong, 'effort' => 'medium', 'max_tokens' => 12000],
         'demo_repair' => ['model' => $cheap, 'effort' => 'medium', 'max_tokens' => 16000],
     ],
 

@@ -1,0 +1,59 @@
+<?php
+
+namespace Modules\Proposal\Models;
+
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Audit\Contracts\Auditable;
+use Modules\IntentScore\Models\SentProposal;
+use Modules\Leads\Models\Business;
+use Modules\Proposal\Policies\ProposalPolicy;
+
+/** The proposal of one business. Everything that changes is in its versions. */
+#[UsePolicy(ProposalPolicy::class)]
+class Proposal extends Model implements Auditable
+{
+    protected $fillable = ['business_id'];
+
+    /** @return BelongsTo<Business, $this> */
+    public function business(): BelongsTo
+    {
+        return $this->belongsTo(Business::class);
+    }
+
+    /** @return HasMany<ProposalVersion, $this> */
+    public function versions(): HasMany
+    {
+        return $this->hasMany(ProposalVersion::class);
+    }
+
+    /** @return HasOne<ProposalVersion, $this> */
+    public function latestVersion(): HasOne
+    {
+        return $this->hasOne(ProposalVersion::class)->ofMany('version', 'max');
+    }
+
+    /** @return HasOne<SentProposal, $this> The link and the sent versions, kept by the IntentScore module */
+    public function sent(): HasOne
+    {
+        return $this->hasOne(SentProposal::class);
+    }
+
+    public function auditType(): string
+    {
+        return 'Proposal';
+    }
+
+    public function auditName(): string
+    {
+        return $this->business->business_name;
+    }
+
+    public function auditValues(array $values): array
+    {
+        return $values;
+    }
+}

@@ -15,11 +15,12 @@ Modules talk only through these. Do not change one without updating this file.
 | Demo | `DemoSpec`, and `DemoSpecSource` which Solution implements | Solution, Demo |
 | Demo | `DemoChecker::check(string $html, ?DemoSpec $spec): DemoReport` | Demo |
 | Demo | `PublishableDemos::latestFor(int $solutionId)` | Proposal |
-| Demo | `RequestDemo::handle(demoId, newRound)`: a person starts or continues a demo | screens |
+| Demo | event `DemoReady` with solution id (can repeat) | Proposal |
+| IntentScore | `RequestSending::handle(proposalId, version)` | Proposal |
+| Proposal | `ProposalStates::newest($proposal)`: the status people see | all |
 | Dashboard | listens to `MeetingBooked` and `HighInterestReached`; reads only | - |
-| Solution | `RequestSolution::handle(user, solutionId)`: design again; `PriceRights::allows(user)`: may see cost | screens |
 | IntentScore app | `/api/v1` with its own token; prices in whole rupees | IntentScore module |
-| IntentScore | `ProposalSource` (Proposal implements it), job `SendProposal(id, version)` | Proposal |
+| IntentScore | `ProposalSource`: Proposal gives only approved, newest, up-to-date versions | Proposal |
 | IntentScore | `SentProposal`: link, numbers, events | Proposal, Dashboard |
 | IntentScore | events `MeetingBooked`, `HighInterestReached` (inside a transaction) | Dashboard |
 

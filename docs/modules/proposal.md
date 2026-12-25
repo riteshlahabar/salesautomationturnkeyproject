@@ -1,29 +1,30 @@
 # Proposal
 
-Phase 3, being built. Sending is Phase 4: see [intentscore.md](intentscore.md).
+Phase 3. Core and screens built and tested, not tried with the real AI or portal.
+A person approves every version; nothing is sent automatically. Sending is Phase 4: see [intentscore.md](intentscore.md).
 
 ## Content
-- [ ] Proposal data (DB-010, PROP-001)
-- [ ] Business understanding and digital check (PROP-002, PROP-003)
-- [ ] Opportunities and recommended solution (PROP-004, PROP-005)
-- [ ] Demo inside the proposal (PROP-006)
-- [ ] Benefits (PROP-007)
-- [ ] One indicative price, marked "subject to final scope" (PROP-008)
-- [ ] Timeline and next steps (PROP-009)
-- [ ] Optional extras shown separately (PROP-010)
+- [x] Proposal data (DB-010, PROP-001)
+- [x] Business understanding and digital check (PROP-002, PROP-003)
+- [x] Opportunities and recommended solution (PROP-004, PROP-005)
+- [x] Demo inside the proposal (PROP-006)
+- [x] Benefits (PROP-007)
+- [x] One indicative price, marked "subject to final scope" (PROP-008)
+- [x] Timeline and next steps (PROP-009)
+- [x] Optional extras shown separately (PROP-010)
 - [ ] Turnkey branding and client look (PROP-011, PROP-012)
 
 ## Confidentiality
-- [ ] Hide cost, margin, effort, database, API and technical design (PROP-013)
+- [x] Hide cost, margin, effort, database, API and technical design (PROP-013)
 
 ## Checks
-- [ ] Price and scope match the solution (PROP-014)
-- [ ] Every claim matches the research (PROP-015)
+- [x] Price and scope match the solution (PROP-014)
+- [x] Every claim matches the research (PROP-015)
 
 ## Versions
-- [ ] Keep version history (PROP-016)
+- [x] Keep version history (PROP-016)
 
 ## Approval
-- [ ] Ready-to-publish status (PROP-017)
-- [ ] Approval step (plan, Phase 3)
+- [x] Ready-to-publish status (PROP-017)
+- [x] Approval step (plan, Phase 3)
 - [ ] Not decided: does the user approve every pilot proposal? (waiting for the user)

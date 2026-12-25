@@ -20,7 +20,7 @@ class SolutionScreenTest extends SolutionTestCase
 {
     /** Cost, margin, target, lowest price and minimum of the solution in priced(), as shown and as stored. */
     private const array INTERNAL = [
-        '₹70,000', '7000000', '₹40,000', '4000000', '₹65,000', '6500000', '48.14', '4814',
+        '₹70,000', '7000000', '₹40,000', '4000000', '₹65,000', '6500000', '48.14',
         '₹1,29,000', '12900000', '₹1,22,000', '12200000', '₹1,00,000', '10000000', '₹80,000', '8000000',
         'CRM / ERP', 'Gross margin', 'Target close', 'Negotiation', 'Price history', 'Payment with the order',
         'cost_paise', 'gross_margin', 'minimum_price_paise', 'not realistic',
@@ -66,6 +66,9 @@ class SolutionScreenTest extends SolutionTestCase
         foreach (self::INTERNAL as $text) {
             $this->assertStringNotContainsString($text, $answer);
         }
+
+        // The margin as stored. On its own only: a random token or checksum in the page can hold these four digits.
+        $this->assertDoesNotMatchRegularExpression('/(?<![0-9a-z])4814(?![0-9a-z])/i', $answer);
     }
 
     public function test_the_page_shows_the_design_and_marks_what_is_internal(): void

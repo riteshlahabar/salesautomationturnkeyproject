@@ -20,6 +20,9 @@ enum AuditAction: string implements HasLabel
     case DemoStarted = 'demo_started';
     case MadeByAi = 'made_by_ai';
     case CleanedUp = 'cleaned_up';
+    case Approved = 'approved';
+    case SentBack = 'sent_back';
+    case SendingStarted = 'sending_started';
 
     public function getLabel(): string
     {
