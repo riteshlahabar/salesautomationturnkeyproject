@@ -4,6 +4,7 @@
 |---|---|
 | [plan.md](plan.md) | Decisions and phases; wins over the PDF |
 | [pending.md](pending.md) | What is left, and what waits for the user |
+| [agents.md](agents.md) | Which agent is doing which work |
 | [phase-1.md](phase-1.md) | Scope and status of Phase 1 |
 | [how-i-work.md](how-i-work.md) | How the user wants work done |
 | [contracts.md](contracts.md) | How the modules connect |
@@ -30,6 +31,6 @@ Status: `[x]` done, `[~]` in progress, `[ ]` pending. "Later" items have no box.
 IDs like OPP-016 are task numbers in the PDF.
 
 ## Rules
-- After every change, update the module file and `pending.md` in the same commit.
+- After every change, update the module file, `pending.md` and `agents.md` in the same commit.
 - Mark `[x]` only when it is built and tested.
 - One topic per file, under 2 KB each. List new files here.

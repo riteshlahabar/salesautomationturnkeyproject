@@ -9,6 +9,7 @@ Source: `../Sales Automation Turnkey .pdf` (98 pages). The points below replace 
   area/locality, city/village*, landmark, district, state, pincode (* = required).
 - AI: paid Claude API, with a monthly spending limit.
 - IntentScore (existing Laravel app) stays the proposal and tracking portal; joined by our own private API.
+- AI research reads each business's own website (confirmed by the user).
 - AI never replies to a client and never goes below a minimum price.
 - `openspout` is left out in `composer.json` (`replace`): security advisory GHSA-84qc-g7hh-cwgg, and the fix
   needs PHP 8.4. Never use Filament's built-in XLSX import/export; use PhpSpreadsheet. Remove the
