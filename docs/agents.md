@@ -1,6 +1,6 @@
 # Which agent is doing which work
 
-Checked: 25/12/2026 01:33 PM. "Written" is not counted as done until it is tested and merged.
+Checked: 25/12/2026 01:53 PM. "Written" is not counted as done until it is tested and merged.
 
 ## Running now
 Folders: `.claude/worktrees/<name>`, branches: `build/<name>`.
@@ -8,9 +8,9 @@ Folders: `.claude/worktrees/<name>`, branches: `build/<name>`.
 | Agent | Name | Work |
 |---|---|---|
 | Lead screens | `leads-screens` | business list, Excel upload, review, research view |
-| Solution and price | `solution` | [solution-pricing](modules/solution-pricing.md): core, no screens |
+| Solution screens | `solution-screens` | solutions, price change, cost settings |
 | HTML demo | `demo` | [demo](modules/demo.md): make, check, repair |
-| IntentScore link | `intentscore` | [intentscore](modules/intentscore.md): send proposal, read visits |
+| Proposal | `proposal` | [proposal](modules/proposal.md): content, versions, approval, sending |
 
 If they stop, continue in the same branch and folder. Never delete a folder with unsaved work.
 
@@ -22,7 +22,9 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Leads core | merged and pushed |
 | AI research core | merged and pushed |
 | Phase 1 | merged and pushed |
+| Solution and price core | merged and pushed |
+| IntentScore link core | merged and pushed |
 
 ## Next
-[Proposal](modules/proposal.md) and approval, screens for solution, price and demo,
+Screens for the demo,
 [dashboard](modules/dashboard.md), [deployment](modules/deployment.md).

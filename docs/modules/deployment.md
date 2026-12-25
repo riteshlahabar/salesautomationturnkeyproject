@@ -37,3 +37,6 @@ Redis and server backups are not in Phase 1.
 
 ## Not decided
 - Docker (INF-007, INF-011, INF-012): in the PDF, not in the plan
+
+## Scheduler
+- [ ] Cron every minute for `php artisan schedule:run`

@@ -10,10 +10,10 @@ Updated: 25/12/2026. Details are in each module file.
 | [shared](modules/shared.md) | 1 | done | - |
 | [leads](modules/leads.md) | 2 | in progress | core done; screens |
 | [research](modules/research.md) | 2 | in progress | core done; screens, real API try, competitors |
-| [solution-pricing](modules/solution-pricing.md) | 3 | in progress | solution, cost, price |
+| [solution-pricing](modules/solution-pricing.md) | 3 | in progress | core done; screens, confirm cost values |
 | [demo](modules/demo.md) | 3 | in progress | HTML demo, testing, repair |
-| [proposal](modules/proposal.md) | 3 | pending | content, versions, approval |
-| [intentscore](modules/intentscore.md) | 4 | in progress | API done; publish, link, visits left |
+| [proposal](modules/proposal.md) | 3 | in progress | content, versions, approval |
+| [intentscore](modules/intentscore.md) | 4 | in progress | core done; token, cron, queue worker on live |
 | [dashboard](modules/dashboard.md) | 5 | pending | numbers, briefing, pilot |
 | [deployment](modules/deployment.md) | before pilot | base install done | VPS check, Redis, HTTPS, backups |
 | [outreach](modules/outreach.md) | 6 | later | email, official WhatsApp |
@@ -26,4 +26,5 @@ Updated: 25/12/2026. Details are in each module file.
 - [ ] Correct PostgreSQL password: the saved one is refused on this PC
 - [ ] IntentScore live update: token and cPanel command
 - [ ] VPS RAM and disk output
+- [ ] Confirm the cost values used for prices
 - [ ] Services list
