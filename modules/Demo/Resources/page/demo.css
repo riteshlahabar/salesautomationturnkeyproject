@@ -15,7 +15,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand{display:flex;align-items:center;gap:12px;font-size:18px;line-height:1.3;min-width:0}
 .brand strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--radius-small);font-weight:700}
-.menu-button{display:none;background:transparent;border:1px solid currentColor;border-radius:var(--radius-small);color:inherit;padding:6px 14px}
+.menu-button{display:none;background:transparent;border:1px solid currentColor;border-radius:var(--radius-small);color:inherit;flex:none;white-space:nowrap;padding:6px 14px}
 .frame{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px 20px}
 .links{display:flex;flex-direction:column;gap:4px}
 nav button{border:0;border-radius:var(--radius-small);background:transparent;padding:9px 14px;text-align:left}
