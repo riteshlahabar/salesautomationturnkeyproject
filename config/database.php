@@ -97,6 +97,8 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // The values of a query, such as names and mobile numbers, are not written to the log or to failed jobs.
+            'mask_bindings_in_exception_messages' => ! env('APP_DEBUG', false),
         ],
 
         'sqlsrv' => [
