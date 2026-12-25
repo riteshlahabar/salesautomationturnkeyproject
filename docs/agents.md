@@ -8,6 +8,7 @@ Folders: `.claude/worktrees/<name>`, branches: `build/<name>`.
 | Agent | Name | Work |
 |---|---|---|
 | Sales results | `sales-results` | [dashboard](modules/dashboard.md): proposal values, daily target, won/lost, timeline |
+| Demo look | `demo-look` | [demo](modules/demo.md): PRO-002, PRO-003, QA-010, QA-011 |
 | Full flow test | `full-flow` | [dashboard](modules/dashboard.md): PILOT-001 to PILOT-017, with a fake AI and portal |
 | Deployment files | `deployment` | [deployment](modules/deployment.md): scripts, backup, health check, steps |
 
