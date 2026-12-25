@@ -2,8 +2,13 @@
 
 namespace Modules\Solution\Enums;
 
-enum FlagKind: string
+use Filament\Support\Contracts\HasLabel;
+use Modules\Shared\Support\LabelFromValue;
+
+enum FlagKind: string implements HasLabel
 {
+    use LabelFromValue;
+
     case EmptyCatalogue = 'empty_catalogue';
     /** The AI named something that is not in the catalogue or is switched off. */
     case RefusedId = 'refused_id';

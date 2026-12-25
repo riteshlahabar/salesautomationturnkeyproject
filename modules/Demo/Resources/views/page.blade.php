@@ -30,6 +30,7 @@
 <section id="start" class="screen" data-screen="start" data-part="start">
 <h1 tabindex="-1">Welcome to <span data-business="name">{{ $business }}</span></h1>
 <p class="intro">{{ $welcome }}</p>
+<h2>What you can try</h2>
 <div class="cards">
 @foreach ($screens as $id => $screen)
 <div class="card" data-part="{{ $id }}">
@@ -42,7 +43,7 @@
 @if ($simulated !== [])
 <div class="block">
 <div class="block-head"><h2>Only imitated in this demo</h2><span class="tag" data-label="simulated">Simulated</span></div>
-<ul>
+<ul class="list">
 @foreach ($simulated as $id => $feature)
 <li data-feature="{{ $id }}" data-part="{{ $id }}">{{ $feature }}</li>
 @endforeach

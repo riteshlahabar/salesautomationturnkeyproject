@@ -3,7 +3,10 @@
 namespace Modules\Solution\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use LogicException;
+use Modules\Access\Models\User;
+use Modules\Catalogue\Models\MinimumPrice;
 use Modules\Solution\Enums\CalculationKind;
 
 /** One line of the price history, with everything it was worked out from. The newest one counts. Internal. */
@@ -38,6 +41,26 @@ class PriceCalculation extends Model
 
         static::updating($refuse);
         static::deleting($refuse);
+    }
+
+    /** Without floats: 4152 basis points => "41.52" */
+    public function marginPercent(): string
+    {
+        $points = $this->gross_margin_basis_points;
+
+        return ($points < 0 ? '-' : '').intdiv(abs($points), 100).'.'.str_pad((string) (abs($points) % 100), 2, '0', STR_PAD_LEFT);
+    }
+
+    /** @return BelongsTo<User, $this> Null when the system worked it out */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /** @return BelongsTo<MinimumPrice, $this> */
+    public function minimumPrice(): BelongsTo
+    {
+        return $this->belongsTo(MinimumPrice::class);
     }
 
     protected function casts(): array
