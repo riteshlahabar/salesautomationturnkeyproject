@@ -43,10 +43,10 @@ enum Menu: string
     public function icon(): Heroicon
     {
         return match ($this) {
-            self::Dashboard => Heroicon::OutlinedHome,
+            self::Dashboard => Heroicon::OutlinedSquares2x2,
             self::Businesses => Heroicon::OutlinedBuildingOffice2,
-            self::Research => Heroicon::OutlinedLightBulb,
-            self::Solutions => Heroicon::OutlinedRectangleStack,
+            self::Research => Heroicon::OutlinedMagnifyingGlassCircle,
+            self::Solutions => Heroicon::OutlinedLightBulb,
             self::Users => Heroicon::OutlinedUsers,
             self::Roles => Heroicon::OutlinedShieldCheck,
             self::Services => Heroicon::OutlinedBriefcase,
@@ -55,6 +55,17 @@ enum Menu: string
             self::Demos => Heroicon::OutlinedComputerDesktop,
             self::Proposals => Heroicon::OutlinedDocumentText,
             self::AuditLog => Heroicon::OutlinedClipboardDocumentList,
+        };
+    }
+
+    /** Heading above the menu in the sidebar. The groups follow the order of their first menu. */
+    public function group(): ?string
+    {
+        return match ($this) {
+            self::Dashboard => null,
+            self::Businesses, self::Research, self::Solutions, self::Demos, self::Proposals => 'Sales',
+            self::Users, self::Roles, self::AuditLog => 'Administration',
+            self::Services, self::Components, self::MinimumPrices => 'Catalogue',
         };
     }
 

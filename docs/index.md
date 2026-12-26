@@ -17,7 +17,7 @@
 | [access](modules/access.md) | Login, users, roles |
 | [catalogue](modules/catalogue.md) | Services, components, minimum prices |
 | [audit](modules/audit.md) | Audit log, AI and sales history |
-| [shared](modules/shared.md) | Excel import/export, date and money formats |
+| [shared](modules/shared.md) | Excel import/export, date and money formats, admin design |
 | [leads](modules/leads.md) | Excel upload, validation, duplicates |
 | [research](modules/research.md) | AI research, competitors, scoring |
 | [solution-pricing](modules/solution-pricing.md) | Solution, cost, price |

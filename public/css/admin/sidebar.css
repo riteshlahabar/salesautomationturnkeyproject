@@ -1,0 +1,208 @@
+/* The sidebar is its own dark surface in light and dark mode. The brand part of the top bar has the same
+   background and the same edge, so one line runs from the top of the window to the bottom. */
+.fi-body {
+    --side-bg: #0f1c3a;
+    --side-edge: #0a1429;
+    --side-line: rgb(255 255 255 / 0.1);
+    --side-hover: rgb(255 255 255 / 0.08);
+    --side-text: #d3dcec;
+    --side-quiet: #9aabc8;
+    --side-shadow: 4px 0 14px -4px rgb(15 28 58 / 0.35);
+}
+
+.dark .fi-body {
+    --side-bg: #172849;
+    --side-edge: #4a608f;
+    --side-shadow: 4px 0 16px -2px rgb(0 0 0 / 0.7);
+}
+
+.fi-body .fi-sidebar.fi-main-sidebar {
+    background-color: var(--side-bg);
+    border-inline-end: 1px solid var(--side-edge);
+    box-shadow: none;
+}
+
+/* Not while it is closed on a phone: the shadow would show at the side of the page. */
+.fi-body .fi-sidebar.fi-main-sidebar.fi-sidebar-open {
+    box-shadow: var(--side-shadow);
+}
+
+/* Brand: in the top bar on a computer, inside the open sidebar on a phone. */
+.fi-body-has-topbar .fi-sidebar-header {
+    padding-inline: 1.5rem;
+    background-color: var(--side-bg);
+    border-bottom: 1px solid var(--side-line);
+    box-shadow: none;
+}
+
+.fi-sidebar-header-logo-ctn {
+    min-width: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    height: 100%;
+}
+
+.brand-mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    background-color: var(--primary-600);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.brand-name {
+    overflow: hidden;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Filament moves the brand a little to the side; here it stands above the menu icons. */
+.fi-topbar-start .fi-logo,
+.fi-sidebar-header .fi-logo {
+    margin-inline-start: 0;
+}
+
+.fi-sidebar .brand-name,
+.fi-topbar .brand-name {
+    color: #fff;
+}
+
+.fi-sidebar-header a,
+.fi-topbar-start a {
+    display: block;
+    min-width: 0;
+    border-radius: 0.625rem;
+}
+
+/* Menu */
+.fi-main-sidebar .fi-sidebar-nav {
+    gap: 1.5rem;
+    padding: 1.25rem 1.25rem 2rem;
+    scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+    scrollbar-gutter: auto;
+    scrollbar-width: thin;
+}
+
+.fi-main-sidebar .fi-sidebar-nav-groups {
+    gap: 1.125rem;
+}
+
+.fi-main-sidebar .fi-sidebar-group-items,
+.fi-main-sidebar .fi-sidebar-sub-group-items {
+    gap: 0.125rem;
+}
+
+.fi-main-sidebar .fi-sidebar-group-btn {
+    padding: 0 0.75rem 0.25rem;
+}
+
+.fi-main-sidebar .fi-sidebar-group-label {
+    color: var(--side-quiet);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1rem;
+    text-transform: uppercase;
+}
+
+.fi-main-sidebar .fi-sidebar-item-btn {
+    min-height: 2.375rem;
+    padding: 0.375rem 0.75rem;
+}
+
+.fi-main-sidebar .fi-sidebar-item-btn > .fi-icon {
+    color: var(--side-quiet);
+}
+
+.fi-main-sidebar .fi-sidebar-item-label {
+    color: var(--side-text);
+}
+
+.fi-main-sidebar .fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-main-sidebar .fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
+    background-color: var(--side-hover);
+}
+
+.fi-main-sidebar .fi-sidebar-item-btn:hover > .fi-icon,
+.fi-main-sidebar .fi-sidebar-item-btn:hover > .fi-sidebar-item-label {
+    color: #fff;
+}
+
+.fi-main-sidebar .fi-sidebar-item-btn:focus-visible,
+.fi-sidebar-header a:focus-visible,
+.fi-topbar-start a:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--primary-600);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover {
+    background-color: var(--primary-700);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: #fff;
+}
+
+/* A menu below another menu: a dot on a line. The menu above it stays marked while it is open. */
+.fi-main-sidebar .fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-icon,
+.fi-main-sidebar .fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: #fff;
+}
+
+.fi-main-sidebar .fi-sidebar-item-grouped-border-part {
+    background-color: var(--side-quiet);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-grouped-border-part {
+    background-color: #fff;
+}
+
+.fi-main-sidebar .fi-sidebar-item-badge-ctn .fi-badge {
+    background-color: #fff;
+    box-shadow: none;
+    color: #0f1c3a;
+}
+
+@media (min-width: 64rem) {
+    .fi-body .fi-sidebar.fi-main-sidebar {
+        box-shadow: var(--side-shadow);
+    }
+
+    .fi-topbar-start {
+        box-sizing: border-box;
+        align-self: stretch;
+        width: var(--sidebar-width);
+        margin-inline: -1rem 1.5rem;
+        padding-inline: 1.5rem;
+        background-color: var(--side-bg);
+        border-inline-end: 1px solid var(--side-edge);
+        /* The second line covers the line of the top bar. The clip keeps the shadow off the menu below. */
+        clip-path: inset(0 -1.5rem -1px 0);
+        box-shadow: inset 0 -1px 0 var(--side-line), 0 1px 0 var(--side-bg), var(--side-shadow);
+    }
+
+    .fi-topbar-start a {
+        width: 100%;
+    }
+}

@@ -1,13 +1,13 @@
 # Pending work
 
-Updated: 25/12/2026. Details are in each module file.
+Updated: 26/12/2026. Details: module files
 
 | Module | Phase | Status | What is left |
 |---|---|---|---|
 | [access](modules/access.md) | 1 | done | - |
 | [catalogue](modules/catalogue.md) | 1 | done | enter the real services and components |
 | [audit](modules/audit.md) | 1-4 | done | - |
-| [shared](modules/shared.md) | 1 | done | - |
+| [shared](modules/shared.md) | 1 | done | admin design: go live |
 | [leads](modules/leads.md) | 2 | done | - |
 | [research](modules/research.md) | 2 | done | real API try, competitors (waits for a yes) |
 | [solution-pricing](modules/solution-pricing.md) | 3 | built | confirm cost values, real API try |
@@ -21,7 +21,7 @@ Updated: 25/12/2026. Details are in each module file.
 
 ## Waiting for the user
 - [~] Claude API key and limit in the server `.env`: check it
-- [ ] Next (26/12/2026): check the key, upload 2 businesses, see the cost
+- [ ] Next: check the key, upload 2 businesses, see the cost
 - [ ] Confirm: the user approves each pilot proposal
 - [ ] Correct PostgreSQL password: the saved one is refused on this PC
 - [ ] IntentScore live update: token and cPanel command

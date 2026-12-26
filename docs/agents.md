@@ -1,6 +1,6 @@
 # Which agent is doing which work
 
-Checked: 25/12/2026 03:30 PM. "Written" is not counted as done until it is tested and merged.
+Checked: 26/12/2026 02:00 PM. "Written" is not counted as done until it is tested and merged.
 
 ## Running now
 Folders: `.claude/worktrees/<name>`, branches: `build/<name>`.
@@ -33,6 +33,7 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Deployment files | merged and pushed |
 | Demo look | merged and pushed |
 | Full flow test | merged and pushed |
+| Admin design | built and tested in `build/admin-design`, waits for the merge |
 
 ## Next
 The answers in [pending](pending.md), then the [pilot](pilot.md). The app is live since 25/12/2026.
