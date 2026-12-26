@@ -30,6 +30,11 @@ abstract class MenuResource extends Resource
         return static::menu()->icon();
     }
 
+    public static function getNavigationGroup(): ?string
+    {
+        return static::menu()->group();
+    }
+
     public static function getNavigationSort(): ?int
     {
         return static::menu()->sort();

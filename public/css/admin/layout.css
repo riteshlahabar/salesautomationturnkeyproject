@@ -1,0 +1,101 @@
+/* Page background, top bar, page heading and login page. */
+.fi-body {
+    --surface: #fff;
+    --line: var(--gray-200);
+    --card-shadow: 0 1px 2px rgb(15 28 58 / 0.05), 0 1px 3px rgb(15 28 58 / 0.05);
+    background-color: #f3f6fb;
+}
+
+.dark .fi-body {
+    --surface: var(--gray-900);
+    --line: rgb(255 255 255 / 0.12);
+    --card-shadow: none;
+    background-color: var(--gray-950);
+}
+
+.fi-topbar {
+    background-color: var(--surface);
+    box-shadow: 0 1px 0 var(--line);
+}
+
+.fi-topbar .fi-user-menu-trigger {
+    border-radius: 9999px;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line);
+}
+
+.fi-topbar .fi-user-menu-trigger:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 3px;
+}
+
+.fi-page-header-main-ctn {
+    gap: 1.5rem;
+    padding-block: 1.75rem 2.5rem;
+}
+
+.fi-page-content {
+    row-gap: 1.5rem;
+}
+
+.fi-header-heading {
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 2rem;
+}
+
+.fi-header-subheading {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+}
+
+.fi-breadcrumbs ol li {
+    font-size: 0.8125rem;
+}
+
+.fi-body:not(.dark *) .fi-breadcrumbs ol li {
+    color: var(--gray-600);
+}
+
+@media (min-width: 64rem) {
+    .fi-main {
+        padding-inline: 2.5rem;
+    }
+}
+
+/* Login: the colour of the sidebar behind one card. */
+.fi-body:has(> .fi-simple-layout) {
+    background: radial-gradient(60rem 40rem at 50% -10%, #223a70, transparent 70%) #0f1c3a;
+}
+
+.dark .fi-body:has(> .fi-simple-layout) {
+    background: radial-gradient(60rem 40rem at 50% -10%, #1a2c55, transparent 70%) var(--gray-950);
+}
+
+.fi-simple-main-ctn {
+    padding-inline: 1rem;
+}
+
+.fi-simple-main {
+    max-width: 27rem;
+    padding: 2.5rem 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--surface);
+    box-shadow: 0 0 0 1px var(--line), 0 24px 48px -16px rgb(0 0 0 / 0.45);
+}
+
+.fi-simple-header .fi-logo {
+    margin-bottom: 1.25rem;
+}
+
+.fi-simple-header-heading {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+}
+
+@media (min-width: 40rem) {
+    .fi-simple-main {
+        padding: 2.5rem;
+    }
+}

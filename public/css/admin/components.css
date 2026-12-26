@@ -1,0 +1,124 @@
+/* Cards, tables, forms and buttons. They use --surface, --line and --card-shadow of layout.css. */
+.fi-section:not(.fi-section-not-contained):not(.fi-aside):not(.fi-secondary),
+.fi-section.fi-aside:not(.fi-section-not-contained):not(.fi-secondary) > .fi-section-content-ctn,
+.fi-ta-ctn,
+.fi-tabs:not(.fi-contained) {
+    background-color: var(--surface);
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 1px var(--line), var(--card-shadow);
+}
+
+.dark .fi-section:not(.fi-section-not-contained):not(.fi-aside):not(.fi-secondary),
+.dark .fi-section.fi-aside:not(.fi-section-not-contained):not(.fi-secondary) > .fi-section-content-ctn,
+.dark .fi-ta-ctn,
+.dark .fi-tabs:not(.fi-contained) {
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Tables: the header row stays highlighted. */
+.fi-ta-table > thead > tr > th {
+    background-color: var(--primary-100);
+    border-bottom: 2px solid var(--primary-500);
+}
+
+.dark .fi-ta-table > thead > tr > th {
+    background-color: color-mix(in oklab, var(--primary-500) 25%, transparent);
+}
+
+.fi-ta-header-cell {
+    padding-block: 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.fi-ta-header-cell:not(.fi-ta-header-cell-sorted) .fi-icon {
+    color: var(--gray-500);
+}
+
+.dark .fi-ta-header-cell:not(.fi-ta-header-cell-sorted) .fi-icon {
+    color: var(--gray-400);
+}
+
+.fi-ta-row.fi-clickable:hover,
+.fi-ta-table > tbody > .fi-ta-row:not(.fi-selected):hover {
+    background-color: color-mix(in oklab, var(--primary-500) 5%, transparent);
+}
+
+.fi-ta-cell .fi-ta-placeholder {
+    color: var(--gray-500);
+}
+
+.dark .fi-ta-cell .fi-ta-placeholder {
+    color: var(--gray-400);
+}
+
+@media (max-width: 39.99rem) {
+    .fi-ta-header-cell:first-of-type {
+        padding-inline-start: 1rem;
+    }
+}
+
+/* An empty left side of the toolbar takes a whole line on a phone. */
+.fi-ta-header-toolbar > :first-child:not(:has(*)) {
+    display: none;
+}
+
+/* Forms. One without cards of its own gets a card around it. */
+.fi-page-content .fi-sc-form:not(:has(.fi-section)) {
+    padding: 1.5rem;
+    background-color: var(--surface);
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 1px var(--line), var(--card-shadow);
+}
+
+.dark .fi-page-content .fi-sc-form:not(:has(.fi-section)) {
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.fi-input-wrp:not(.fi-invalid):not(:focus-within) {
+    box-shadow: 0 0 0 1px var(--gray-300), 0 1px 2px rgb(15 28 58 / 0.04);
+}
+
+.dark .fi-input-wrp:not(.fi-invalid):not(:focus-within) {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+.fi-input::placeholder {
+    color: var(--gray-500);
+}
+
+.dark .fi-input::placeholder {
+    color: var(--gray-400);
+}
+
+/* A field with an error, see the script in panel-head.blade.php. */
+[data-field-wrapper]:has([data-validation-error]) {
+    scroll-margin-top: 6rem;
+    border-radius: 0.5rem;
+    background-color: color-mix(in oklab, var(--danger-500) 8%, transparent);
+    box-shadow: 0 0 0 0.5rem color-mix(in oklab, var(--danger-500) 8%, transparent);
+}
+
+/* Buttons */
+.fi-btn {
+    font-weight: 600;
+}
+
+.fi-btn.fi-color:not(.fi-outlined):not(label):not([aria-pressed]):not(:focus-visible) {
+    box-shadow: 0 1px 2px rgb(15 28 58 / 0.18);
+}
+
+.fi-btn:focus-visible,
+.fi-icon-btn:focus-visible,
+.fi-link:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+}
+
+/* The small text is a little see-through, so its links need a stronger colour to stay easy to read. */
+.fi-page :is(.dash-small, .research-small, .proposal-small) a {
+    color: var(--primary-800);
+}
+
+.dark .fi-page :is(.dash-small, .research-small, .proposal-small) a {
+    color: var(--primary-200);
+}

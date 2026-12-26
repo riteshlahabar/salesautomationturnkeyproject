@@ -14,6 +14,13 @@ Used by every module. Phase 1, built and tested. Scope: [phase-1.md](../phase-1.
 ## Money format
 - [x] Store whole paise, show rupees. No floats
 
+## Admin design
+- [x] Dark sidebar with a clear edge, menu groups, top bar, cards, tables, forms, login page
+- [x] Light and dark mode, computer and phone width
+- Plain CSS in `public/css/admin/`: `sidebar`, `layout`, `components`. No build, no package.
+  `shared::panel-head` links them with the time of the file, so browsers take a new version
+- Menu icons and groups are in `Modules\Access\Menus\Menu`
+
 ## Later
 - Remove the `openspout` line under `replace` in `composer.json`, once Filament supports a
   fixed version

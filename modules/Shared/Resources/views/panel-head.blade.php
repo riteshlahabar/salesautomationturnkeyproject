@@ -1,20 +1,7 @@
-<style>
-    .fi-ta-table > thead > tr > th {
-        background-color: var(--primary-100);
-        border-bottom: 2px solid var(--primary-500);
-    }
-
-    .dark .fi-ta-table > thead > tr > th {
-        background-color: color-mix(in oklab, var(--primary-500) 25%, transparent);
-    }
-
-    [data-field-wrapper]:has([data-validation-error]) {
-        scroll-margin-top: 6rem;
-        border-radius: 0.5rem;
-        background-color: color-mix(in oklab, var(--danger-500) 8%, transparent);
-        box-shadow: 0 0 0 0.5rem color-mix(in oklab, var(--danger-500) 8%, transparent);
-    }
-</style>
+{{-- Plain CSS, no build. The time of the file in the address makes browsers take a changed file. --}}
+@foreach (['sidebar', 'layout', 'components'] as $sheet)
+    <link rel="stylesheet" href="{{ asset("css/admin/{$sheet}.css") }}?v={{ filemtime(public_path("css/admin/{$sheet}.css")) }}" />
+@endforeach
 <script>
     // Without this the browser stops the form with its own bubble, and the messages under the fields never show.
     document.addEventListener('click', (event) => {

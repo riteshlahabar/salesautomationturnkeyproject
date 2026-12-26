@@ -55,6 +55,17 @@ class MenuAccessTest extends PanelTestCase
         $this->get('/admin')->assertRedirect(self::PATHS[$allowed->value]);
     }
 
+    public function test_the_sidebar_shows_only_groups_with_an_allowed_menu(): void
+    {
+        $this->signInWithMenus(Menu::Demos, Menu::Users);
+
+        $this->get('/admin')->assertRedirect('/admin/users');
+        $this->get('/admin/users')
+            ->assertSee('data-group-label="Administration"', false)
+            ->assertSee('data-group-label="Sales"', false)
+            ->assertDontSee('data-group-label="Catalogue"', false);
+    }
+
     /**
      * @return array<string, array{Menu}>
      */
