@@ -20,8 +20,8 @@ Updated: 26/12/2026. Details: module files
 | [monitoring](modules/monitoring.md) | 6 | later | watch clients for changes |
 
 ## Waiting for the user
-- [~] Claude API key and limit in the server `.env`: check it
-- [ ] Next: check the key, upload 2 businesses, see the cost
+- [x] Claude API key and limit in the server `.env`: checked 26/12/2026, credit not tried yet
+- [ ] Next: upload 2 businesses, see the cost
 - [ ] Confirm: the user approves each pilot proposal
 - [ ] Correct PostgreSQL password: the saved one is refused on this PC
 - [ ] IntentScore live update: token and cPanel command

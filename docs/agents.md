@@ -33,7 +33,7 @@ If they stop, continue in the same branch and folder. Never delete a folder with
 | Deployment files | merged and pushed |
 | Demo look | merged and pushed |
 | Full flow test | merged and pushed |
-| Admin design | built and tested in `build/admin-design`, waits for the merge |
+| Admin design | merged and pushed |
 
 ## Next
 The answers in [pending](pending.md), then the [pilot](pilot.md). The app is live since 25/12/2026.
