@@ -14,7 +14,7 @@ app must not share one portal: both would use `proposal-1`.
 - [x] API contract (PORT-008): `docs/private-api.md` in the IntentScore repo
 - [x] Secure API login (PORT-009)
 - [x] Safe retry, no duplicate proposals (PORT-017)
-- [ ] Live update, and token in both `.env` files (the user)
+- [x] Live and connected on 26/12/2026; first real sending not tried yet
 - API prices are whole rupees; this app stores paise, so convert. The event cursor is text.
 
 ## Publish and link
